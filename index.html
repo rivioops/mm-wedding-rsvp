@@ -3,623 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mike &amp; Meg — 22 May 2027 | Wedding Invitation &amp; RSVP</title>
-  <meta name="description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Singapore." />
-  <link rel="icon" href="assets/images/monogram-mm.jpg" type="image/jpeg" />
+  <title>Mike &amp; Meg · 22 May 2027</title>
+  <meta name="description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 in Singapore." />
+  <meta property="og:title" content="Mike &amp; Meg · 22 May 2027" />
+  <meta property="og:description" content="You have mail! Join us for our wedding in Singapore." />
+  <meta name="theme-color" content="#fbf8f3" />
+  <link rel="icon" href="assets/images/monogram-m.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- ========================================================================
-       Floating Navigation Bar (visible after opening invitation)
-       ======================================================================== -->
-  <nav class="floating-nav hidden" id="floatingNav" aria-label="Wedding Sections">
-    <button type="button" id="reopenCoverBtn" title="View Cover Invitation">Cover</button>
-    <a href="#save-the-date">Details</a>
-    <a href="#entourage">Entourage</a>
-    <a href="#dress-code">Attire</a>
-    <a href="#gifts">Gifts</a>
-    <a href="#kindly-note">Reminders</a>
-    <a href="#rsvp" class="nav-rsvp-pill">RSVP</a>
-  </nav>
+  <!-- ===================== COVER: "You have mail" ===================== -->
+  <section class="cover" id="cover" aria-label="Invitation envelope">
+    <div class="cover-inner">
+      <p class="eyebrow">You have mail from</p>
+      <h1 class="cover-names">Mike <span>&amp;</span> Meg</h1>
 
-  <!-- ========================================================================
-       Page 0: Splash Invitation Cover ("You are Invited!")
-       ======================================================================== -->
-  <section class="splash-overlay" id="splashOverlay" aria-label="Wedding Invitation Cover">
-    <img src="assets/media/floral-branch.png" alt="" class="splash-floral-top" />
-    <img src="assets/media/floral-accent-light.png" alt="" class="splash-floral-bottom-left" />
-    <img src="assets/media/floral-accent-light.png" alt="" class="splash-floral-bottom-right" />
+      <button type="button" class="envelope" id="envelope" aria-label="Open the invitation">
+        <span class="env-back"></span>
+        <span class="env-letter">
+          <img src="assets/images/monogram-m.jpg" alt="" />
+        </span>
+        <span class="env-pocket"></span>
+        <span class="env-flap"></span>
+        <span class="wax-seal" aria-hidden="true"><span>M</span></span>
+      </button>
 
-    <div class="splash-content">
-      <div class="splash-monogram-badge">
-        <img src="assets/images/monogram-mm.jpg" alt="Mike and Meg Monogram" />
-      </div>
-
-      <p class="splash-pretitle">Your Stay Begins Here • The Wedding Of</p>
-
-      <div class="splash-names">
-        <span class="name-primary">Mike</span>
-        <span class="name-and">and</span>
-        <span class="name-primary">Meg</span>
-      </div>
-
-      <p class="splash-subtitle">Are Getting Married</p>
-      <p class="splash-date-venue">22 May 2027 &nbsp;|&nbsp; Singapore</p>
-
-      <div class="splash-invite-btn-wrap">
-        <button type="button" class="splash-invite-btn" id="openInvitationBtn">
-          You Are Invited
-        </button>
-        <span class="splash-tap-hint">Tap to open invitation.</span>
-      </div>
+      <p class="eyebrow cover-hint">Tap the envelope to open</p>
     </div>
   </section>
 
-  <!-- ========================================================================
-       Page 1: Main Wedding Invitation & RSVP Experience
-       ======================================================================== -->
-  <main class="main-invitation" id="top">
+  <!-- ===================== FLOATING NAV ===================== -->
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#details">Details</a>
+    <a href="#entourage">Entourage</a>
+    <a href="#attire">Attire</a>
+    <a href="#rsvp" class="nav-rsvp">RSVP</a>
+  </nav>
 
-    <!-- SECTION 1: Hero, Monogram & Countdown to Forever -->
-    <section class="hero-section" id="hero">
-      <div class="section-container">
-        <div class="hero-monogram-wrapper">
-          <img src="assets/images/monogram-mm.jpg" alt="Mike &amp; Meg Floral Monogram" />
+  <main id="top">
+
+    <!-- ===================== HERO COLLAGE ===================== -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="collage reveal">
+          <div class="pe">
+            <span class="pe-flap"></span>
+            <span class="pe-back"></span>
+            <div class="pe-photo">
+              <img src="assets/photos/mike-meg-hallway-standing.jpg" alt="Mike and Meg standing in an arched hallway" />
+            </div>
+            <span class="pe-pocket"></span>
+          </div>
+
+          <div class="oval">
+            <p class="oval-eyebrow">Join us for<br />the wedding of</p>
+            <p class="oval-names">Mike<br />&amp; Meg</p>
+            <p class="oval-meta">22 May 2027<br />Singapore</p>
+          </div>
+
+          <img class="collage-flower" src="assets/media/red-flower.png" alt="" />
+
+          <figure class="polaroid polaroid--a">
+            <img src="assets/photos/mike-meg-floral-wall.jpg" alt="Mike and Meg in front of a floral wall" />
+          </figure>
+          <figure class="polaroid polaroid--b">
+            <img src="assets/photos/mike-meg-staircase-seated.jpg" alt="Mike and Meg seated on a staircase" />
+          </figure>
         </div>
 
-        <h1 class="hero-couple-title">Mike &amp; Meg</h1>
-        <p class="hero-wedding-date-pill">22 May 2027 &nbsp;•&nbsp; Singapore</p>
-
-        <div class="countdown-block">
-          <h2 class="countdown-heading">Countdown to Forever</h2>
-          <div class="countdown-grid" id="countdownTimer" aria-live="polite">
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdDays">000</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdHours">00</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdMinutes">00</span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdSeconds">00</span>
-              <span class="countdown-label">Seconds</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="paper-tear-bottom" aria-hidden="true"></div>
-    </section>
-
-    <!-- SECTION 2: Welcome Message ("We are getting married!") -->
-    <section class="welcome-section" id="welcome">
-      <div class="section-container">
-        <div class="welcome-collage">
-          <img src="assets/media/floral-small.png" alt="" class="welcome-floral-badge" />
-
-          <div class="polaroid-card card-left">
-            <img src="assets/images/monogram-mm.jpg" alt="Mike and Meg Monogram Emblem" />
-          </div>
-
-          <div class="polaroid-card card-right">
-            <img src="assets/images/invitation-card.jpg" alt="Your Stay Begins Here — The Wedding of Mike &amp; Meg — 22 May 2027" />
-          </div>
-
-          <img src="assets/media/wax-seal.png" alt="" class="welcome-wax-seal" />
-        </div>
-
-        <div class="welcome-text-Wrap">
-          <h2 class="script-heading welcome-heading">We are getting married!</h2>
-          <p class="welcome-body">
-            After all the moments that have brought us here, we are excited to begin this beautiful new chapter together.
-          </p>
-          <p class="welcome-body">
-            We would be honored to have you with us as we exchange our vows, celebrate our love, and give thanks for the people who have been part of our journey.
-          </p>
-
-          <div class="welcome-signoff">
-            <span class="with-love">With love,</span>
-            <span class="signature-names">Mike &amp; Meg</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: Save the Date (Ceremony & Reception) -->
-    <section class="save-the-date-section" id="save-the-date">
-      <div class="section-container">
-        <h2 class="script-heading">Save the Date</h2>
-        <p class="std-date">22 May 2027</p>
-        <p class="std-time">2:00 P.M.</p>
-
-        <!-- Ceremony -->
-        <div class="venue-block">
-          <div class="venue-icon">
-            <img src="assets/media/church-icon.svg" alt="Church of St Teresa Icon" class="invert-to-cream" />
-          </div>
-          <h3 class="venue-type">Ceremony</h3>
-          <p class="venue-name">Church of St Teresa</p>
-          <p class="venue-address">
-            510 Kampong Bahru Road<br />
-            Singapore 099446
-          </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Church+of+St+Teresa+510+Kampong+Bahru+Road+Singapore+099446"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="outline-btn"
-          >
-            View Location
+        <!-- Tap-to-jump tiles -->
+        <div class="hub">
+          <a href="#details" class="tile tile--clover reveal">
+            <svg class="tile-shape" viewBox="0 0 200 200" aria-hidden="true">
+              <g fill="currentColor">
+                <circle cx="100" cy="56" r="48" /><circle cx="56" cy="100" r="48" />
+                <circle cx="144" cy="100" r="48" /><circle cx="100" cy="144" r="48" />
+              </g>
+            </svg>
+            <span class="tile-label">
+              <span class="tile-title">Details</span>
+              <svg class="tile-icon" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="18" cy="12" r="7" />
+                <circle cx="30" cy="12" r="7" />
+              </svg>
+              <span class="tile-cta">Click here</span>
+            </span>
           </a>
-        </div>
 
-        <div class="venue-divider" aria-hidden="true"></div>
+          <a href="#entourage" class="tile tile--scallop reveal">
+            <svg class="tile-shape" viewBox="0 0 200 200" aria-hidden="true">
+              <g fill="currentColor">
+                <circle cx="100" cy="100" r="80" />
+                <circle cx="180" cy="100" r="18" /><circle cx="173.9" cy="130.6" r="18" />
+                <circle cx="156.6" cy="156.6" r="18" /><circle cx="130.6" cy="173.9" r="18" />
+                <circle cx="100" cy="180" r="18" /><circle cx="69.4" cy="173.9" r="18" />
+                <circle cx="43.4" cy="156.6" r="18" /><circle cx="26.1" cy="130.6" r="18" />
+                <circle cx="20" cy="100" r="18" /><circle cx="26.1" cy="69.4" r="18" />
+                <circle cx="43.4" cy="43.4" r="18" /><circle cx="69.4" cy="26.1" r="18" />
+                <circle cx="100" cy="20" r="18" /><circle cx="130.6" cy="26.1" r="18" />
+                <circle cx="156.6" cy="43.4" r="18" /><circle cx="173.9" cy="69.4" r="18" />
+              </g>
+            </svg>
+            <span class="tile-label">
+              <span class="tile-title">Entourage</span>
+              <span class="tile-cta">Click here</span>
+            </span>
+          </a>
 
-        <!-- Reception -->
-        <div class="venue-block">
-          <div class="venue-icon">
-            <img src="assets/media/reception-icon.png" alt="Reception Toast Icon" class="invert-to-cream" />
-          </div>
-          <h3 class="venue-type">Reception</h3>
-          <p class="venue-name">JW Marriott NCO Club, Britannia Level 3</p>
-          <p class="venue-address">
-            32 Beach Road<br />
-            Singapore 189764
-          </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Singapore+South+Beach+NCO+Club+32+Beach+Road+Singapore+189764"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="outline-btn"
-          >
-            View Location
+          <a href="#attire" class="tile tile--arch reveal">
+            <span class="tile-shape"></span>
+            <span class="wax-seal tile-wax" aria-hidden="true"><span>M</span></span>
+            <span class="tile-label">
+              <span class="tile-title">Dress Code</span>
+              <span class="tile-cta">Click here</span>
+            </span>
+          </a>
+
+          <a href="#rsvp" class="tile tile--envelope reveal">
+            <span class="tile-shape"></span>
+            <span class="tile-label">
+              <span class="tile-title">Kindly Rsvp</span>
+              <span class="tile-cta">Click here</span>
+            </span>
           </a>
         </div>
       </div>
+    </header>
+
+    <!-- ===================== COUNTDOWN ===================== -->
+    <section class="section section--tint" id="countdown">
+      <div class="wrap reveal">
+        <p class="eyebrow">Counting down to</p>
+        <h2 class="heading">Forever</h2>
+        <div class="countdown" aria-live="polite">
+          <div class="cd-item"><span class="cd-num" id="cdDays">000</span><span class="cd-label">Days</span></div>
+          <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
+          <div class="cd-item"><span class="cd-num" id="cdMinutes">00</span><span class="cd-label">Mins</span></div>
+          <div class="cd-item"><span class="cd-num" id="cdSeconds">00</span><span class="cd-label">Secs</span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- SECTION 4: The Entourage -->
-    <section class="entourage-section" id="entourage">
-      <div class="section-container">
-        <div class="entourage-monogram">
-          <img src="assets/images/monogram-mm.jpg" alt="MM Monogram" />
+    <!-- ===================== OUR STORY + GALLERY ===================== -->
+    <section class="section" id="story">
+      <div class="wrap reveal">
+        <p class="eyebrow">A note from us</p>
+        <h2 class="heading">We're getting married!</h2>
+        <hr class="rule" />
+        <div class="prose">
+          <p>After all the moments that have brought us here, we are excited to begin this beautiful new chapter together.</p>
+          <p>We would be honored to have you with us as we exchange our vows, celebrate our love, and give thanks for the people who have been part of our journey.</p>
+        </div>
+        <p class="signoff">With love,</p>
+        <p class="signoff-names">Mike &amp; Meg</p>
+      </div>
+
+      <div class="gallery reveal" aria-label="Photos of Mike and Meg">
+        <figure class="snap" style="--r:-2deg"><img src="assets/photos/mike-meg-floral-wall.jpg" alt="Mike and Meg by a floral wall" loading="lazy" /></figure>
+        <figure class="snap" style="--r:1.5deg"><img src="assets/photos/mike-meg-seated-portrait.jpg" alt="Meg seated with Mike standing beside her" loading="lazy" /></figure>
+        <figure class="snap" style="--r:-1deg"><img src="assets/photos/mike-meg-grand-lobby.jpg" alt="Mike and Meg in a grand lobby" loading="lazy" /></figure>
+        <figure class="snap" style="--r:2deg"><img src="assets/photos/mike-meg-staircase-standing.jpg" alt="Mike and Meg on a wooden staircase" loading="lazy" /></figure>
+        <figure class="snap" style="--r:-1.5deg"><img src="assets/photos/mike-meg-lounge-chairs.jpg" alt="Mike and Meg seated on teal armchairs" loading="lazy" /></figure>
+        <figure class="snap" style="--r:1deg"><img src="assets/photos/mike-meg-staircase-seated.jpg" alt="Mike and Meg seated on a red-carpeted staircase" loading="lazy" /></figure>
+      </div>
+      <p class="eyebrow gallery-hint">Swipe to see more</p>
+    </section>
+
+    <!-- ===================== DETAILS ===================== -->
+    <section class="section section--tint" id="details">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Save the date</p>
+          <h2 class="heading">The Details</h2>
         </div>
 
-        <h2 class="script-heading">The Entourage</h2>
+        <div class="date-block reveal">
+          <p class="date-big">22 · 05 · 2027</p>
+          <p class="eyebrow date-sub">Saturday &nbsp;·&nbsp; 2:00 in the afternoon</p>
+        </div>
 
-        <!-- Parents -->
-        <div class="entourage-group">
-          <h3 class="entourage-role-heading">With the Blessing of Our Parents</h3>
-          <div class="entourage-two-col">
-            <div class="entourage-col">
-              <p class="entourage-name">Enrique B. Cadelina <span class="memorial-cross">(+)</span></p>
-              <p class="entourage-name">Adelina A. Cadelina <span class="memorial-cross">(+)</span></p>
-              <p class="entourage-sublabel">Represented by:</p>
-              <p class="entourage-name">Alan Henry Cadelina</p>
-              <p class="entourage-name">Maria Fara Cadelina</p>
+        <div class="venues">
+          <article class="venue reveal">
+            <img class="venue-icon" src="assets/media/church-icon.svg" alt="" />
+            <p class="eyebrow">Ceremony</p>
+            <h3 class="venue-name">Church of St Teresa</h3>
+            <p class="venue-address">510 Kampong Bahru Road<br />Singapore 099446</p>
+            <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Church+of+St+Teresa+510+Kampong+Bahru+Road+Singapore+099446" target="_blank" rel="noopener noreferrer">View map</a>
+          </article>
+
+          <article class="venue reveal">
+            <svg class="venue-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g transform="rotate(8 21 46)">
+                <path d="M14 10H28C28 22 25 30 21 30C17 30 14 22 14 10Z" /><path d="M15 16H27" /><path d="M21 30V46" /><path d="M15 46H27" />
+              </g>
+              <g transform="rotate(-8 43 46)">
+                <path d="M36 10H50C50 22 47 30 43 30C39 30 36 22 36 10Z" /><path d="M37 16H49" /><path d="M43 30V46" /><path d="M37 46H49" />
+              </g>
+              <path d="M32 1V5M26 3L28 6.5M38 3L36 6.5" />
+            </svg>
+            <p class="eyebrow">Reception</p>
+            <h3 class="venue-name">JW Marriott NCO Club<br /><span>Britannia, Level 3</span></h3>
+            <p class="venue-address">32 Beach Road<br />Singapore 189764</p>
+            <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=JW+Marriott+Hotel+Singapore+South+Beach+32+Beach+Road+Singapore+189764" target="_blank" rel="noopener noreferrer">View map</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENTOURAGE ===================== -->
+    <section class="section" id="entourage">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <img class="section-monogram" src="assets/images/monogram-m.jpg" alt="" />
+          <h2 class="heading">The Entourage</h2>
+        </div>
+
+        <div class="ent-group reveal">
+          <h3 class="ent-label">With the blessing of our parents</h3>
+          <div class="ent-cols">
+            <ul class="ent-names">
+              <li>Enrique B. Cadelina <span class="deceased">(+)</span></li>
+              <li>Adelina A. Cadelina <span class="deceased">(+)</span></li>
+              <li class="ent-note">Represented by</li>
+              <li>Alan Henry Cadelina</li>
+              <li>Maria Fara Cadelina</li>
+            </ul>
+            <ul class="ent-names">
+              <li>Eduardo Maaba <span class="deceased">(+)</span></li>
+              <li>Lourdes Lunod <span class="deceased">(+)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ent-group reveal">
+          <h3 class="ent-label">Principal Sponsors</h3>
+          <div class="ent-cols">
+            <ul class="ent-names"><li>Seraphin Averion</li><li>Rosa Averion</li></ul>
+            <ul class="ent-names"><li>Noel Cruz</li><li>Filipina Cruz</li></ul>
+            <ul class="ent-names"><li>Dick Cercado</li><li>Elaine Cercado</li></ul>
+            <ul class="ent-names"><li>Roland Pagdanganan</li><li>Marge Pagdanganan</li></ul>
+          </div>
+        </div>
+
+        <div class="ent-group reveal">
+          <div class="ent-cols">
+            <div>
+              <h3 class="ent-label">Best Man</h3>
+              <ul class="ent-names"><li>Eric Cantorna</li></ul>
             </div>
-            <div class="entourage-col">
-              <p class="entourage-name">Eduardo Maaba <span class="memorial-cross">(+)</span></p>
-              <p class="entourage-name">Lourdes Lunod <span class="memorial-cross">(+)</span></p>
+            <div>
+              <h3 class="ent-label">Matron of Honor</h3>
+              <ul class="ent-names"><li>Chell Camba</li></ul>
             </div>
           </div>
         </div>
 
-        <!-- Principal Sponsors -->
-        <div class="entourage-group">
-          <h3 class="entourage-role-heading">Principal Sponsors</h3>
-          <div class="sponsors-pair-grid">
-            <div class="entourage-col">
-              <p class="entourage-name">Seraphin Averion</p>
-              <p class="entourage-name">Noel Cruz</p>
-              <p class="entourage-name">Dick Cercado</p>
-              <p class="entourage-name">Roland Pagdanganan</p>
+        <div class="ent-group reveal">
+          <div class="ent-cols">
+            <div>
+              <h3 class="ent-label">Groomsmen</h3>
+              <ul class="ent-names">
+                <li>Michael Gabriel Maaba</li>
+                <li>Amgad Isaiah Cadelina</li>
+                <li>John Matthew Maaba Vinuya</li>
+                <li>Luke Marcus Maaba Vinuya</li>
+                <li>Ethan Justine Dealan Calija Maaba</li>
+              </ul>
             </div>
-            <div class="entourage-col">
-              <p class="entourage-name">Rosa Averion</p>
-              <p class="entourage-name">Filipina Cruz</p>
-              <p class="entourage-name">Elaine Cercado</p>
-              <p class="entourage-name">Marge Pagdanganan</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Best Man & Matron of Honor -->
-        <div class="entourage-group">
-          <div class="entourage-two-col">
-            <div class="entourage-col">
-              <h3 class="entourage-role-heading">Best Man</h3>
-              <p class="entourage-name">Eric Cantorna</p>
-            </div>
-            <div class="entourage-col">
-              <h3 class="entourage-role-heading">Matron of Honor</h3>
-              <p class="entourage-name">Chell Camba</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Groomsmen & Bridesmaid -->
-        <div class="entourage-group" style="margin-bottom: 0;">
-          <div class="entourage-two-col">
-            <div class="entourage-col">
-              <h3 class="entourage-role-heading">Groomsmen</h3>
-              <p class="entourage-name">Michael Gabriel Maaba</p>
-              <p class="entourage-name">Amgad Isaiah Cadelina</p>
-              <p class="entourage-name">John Matthew Maaba Vinuya</p>
-              <p class="entourage-name">Luke Marcus Maaba Vinuya</p>
-              <p class="entourage-name">Ethan Justine Dealan Calija Maaba</p>
-            </div>
-            <div class="entourage-col">
-              <h3 class="entourage-role-heading">Bridesmaid</h3>
-              <p class="entourage-name">Stefie Danes Cadelina</p>
-              <p class="entourage-name">Julian Leigh Maaba</p>
-              <p class="entourage-name">Regina Angeli Cadelina</p>
-              <p class="entourage-name">Zhabrina Anjennette Lustre</p>
-              <p class="entourage-name">Precious Sophia Alexandra Maaba</p>
+            <div>
+              <h3 class="ent-label">Bridesmaids</h3>
+              <ul class="ent-names">
+                <li>Stefie Danes Cadelina</li>
+                <li>Julian Leigh Maaba</li>
+                <li>Regina Angeli Cadelina</li>
+                <li>Zhabrina Anjennette Lustre</li>
+                <li>Precious Sophia Alexandra Maaba</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: Dress to Celebrate (Attire Guide) -->
-    <section class="dress-section" id="dress-code">
-      <div class="section-container">
-        <h2 class="script-heading">Dress to Celebrate</h2>
-        <p class="dress-intro">
-          We invite you to dress in your elegant best as we celebrate this special day.
-        </p>
+    <!-- ===================== DRESS CODE ===================== -->
+    <section class="section section--tint" id="attire">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Attire</p>
+          <h2 class="heading">Dress to Celebrate</h2>
+          <p class="lead">We invite you to dress in your elegant best as we celebrate this special day.</p>
+        </div>
 
-        <!-- Principal Sponsors Attire Card -->
-        <div class="attire-card">
-          <h3 class="attire-card-title">Principal Sponsors</h3>
-          <div class="attire-roles-grid">
-            <div class="attire-role-box">
-              <h4 class="attire-role-label">Ninang</h4>
-              <p class="attire-role-desc">
-                Formal or semi-formal attire in <strong>Dusty Pink, Mauve Pink, Burgundy, Crimson, or Deep Wine</strong>. Elegant gowns or cocktail dresses are encouraged to complement the wedding motif.
-              </p>
-              <div class="swatch-row" style="justify-content: flex-start; margin-top: 1.15rem;">
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #d8a1a6;"></span>
-                  <span class="swatch-name">Dusty Pink</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #b97a8b;"></span>
-                  <span class="swatch-name">Mauve Pink</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #6b1d2f;"></span>
-                  <span class="swatch-name">Burgundy</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #8b1e2f;"></span>
-                  <span class="swatch-name">Crimson</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #4a0e1c;"></span>
-                  <span class="swatch-name">Deep Wine</span>
-                </div>
-              </div>
+        <div class="attire-block reveal">
+          <h3 class="sub-heading">Principal Sponsors</h3>
+          <div class="attire-roles">
+            <div class="role">
+              <p class="role-name">Ninang</p>
+              <p class="role-desc">Formal or semi-formal attire. Elegant gowns or cocktail dresses are encouraged to complement the wedding motif.</p>
+              <ul class="swatches">
+                <li class="swatch"><span class="swatch-dot" style="background:#d8a1a6"></span><span class="swatch-name">Dusty Pink</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#b97a8b"></span><span class="swatch-name">Mauve Pink</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#6b1d2f"></span><span class="swatch-name">Burgundy</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#8b1e2f"></span><span class="swatch-name">Crimson</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#4a0e1c"></span><span class="swatch-name">Deep Wine</span></li>
+              </ul>
             </div>
-
-            <div class="attire-role-box">
-              <h4 class="attire-role-label">Ninong</h4>
-              <p class="attire-role-desc">
-                Formal or semi-formal attire in <strong>black or other dark colours</strong> (navy blue, charcoal, or deep neutrals).
-              </p>
-              <div class="swatch-row" style="justify-content: flex-start; margin-top: 1.15rem;">
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #181818;"></span>
-                  <span class="swatch-name">Black</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #1f2a44;"></span>
-                  <span class="swatch-name">Navy Blue</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #3b3e42;"></span>
-                  <span class="swatch-name">Charcoal</span>
-                </div>
-                <div class="swatch-item">
-                  <span class="swatch-circle" style="background: #4b3d33;"></span>
-                  <span class="swatch-name">Deep Neutral</span>
-                </div>
-              </div>
+            <div class="role">
+              <p class="role-name">Ninong</p>
+              <p class="role-desc">Formal or semi-formal attire in black or other dark colours.</p>
+              <ul class="swatches">
+                <li class="swatch"><span class="swatch-dot" style="background:#1b1b1b"></span><span class="swatch-name">Black</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#1f2a44"></span><span class="swatch-name">Navy Blue</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#3b3e42"></span><span class="swatch-name">Charcoal</span></li>
+                <li class="swatch"><span class="swatch-dot" style="background:#4b3d33"></span><span class="swatch-name">Deep Neutral</span></li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <!-- Guests Attire Card -->
-        <div class="attire-card">
-          <h3 class="attire-card-title">Guests</h3>
-          <p class="attire-card-subtitle">Chic &amp; Elegant &nbsp;•&nbsp; Modern Semi-Formal</p>
-
-          <div class="attire-roles-grid">
-            <div class="attire-role-box">
-              <h4 class="attire-role-label">Gentlemen</h4>
-              <p class="attire-role-desc">
-                Modern suits, tailored blazers, dress shirts, and smart trousers.
-              </p>
+        <div class="attire-block reveal">
+          <h3 class="sub-heading">Guests</h3>
+          <p class="attire-style">Chic &amp; Elegant</p>
+          <p class="eyebrow">Modern semi-formal</p>
+          <div class="attire-roles">
+            <div class="role">
+              <p class="role-name">Gentlemen</p>
+              <p class="role-desc">Modern suits, tailored blazers, dress shirts, and smart trousers.</p>
             </div>
-            <div class="attire-role-box">
-              <h4 class="attire-role-label">Ladies</h4>
-              <p class="attire-role-desc">
-                Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire.
-              </p>
+            <div class="role">
+              <p class="role-name">Ladies</p>
+              <p class="role-desc">Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire.</p>
             </div>
           </div>
-
-          <p style="margin-top: 1.75rem; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--burgundy-rich); font-weight: 700;">
-            Colours: Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Sage Green, Eucalypt, Champagne
-          </p>
-
-          <div class="swatch-row">
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #c98a94;"></span>
-              <span class="swatch-name">Dusty Rose</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #b37282;"></span>
-              <span class="swatch-name">Mauve Pink</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #681827;"></span>
-              <span class="swatch-name">Burgundy</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #8c1d2e;"></span>
-              <span class="swatch-name">Crimson</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #450c18;"></span>
-              <span class="swatch-name">Deep Wine</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #9caf88;"></span>
-              <span class="swatch-name">Sage Green</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #5f7153;"></span>
-              <span class="swatch-name">Eucalypt</span>
-            </div>
-            <div class="swatch-item">
-              <span class="swatch-circle" style="background: #e8d8c0;"></span>
-              <span class="swatch-name">Champagne</span>
-            </div>
-          </div>
+          <ul class="swatches swatches--wide">
+            <li class="swatch"><span class="swatch-dot" style="background:#c98a94"></span><span class="swatch-name">Dusty Rose</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#b37282"></span><span class="swatch-name">Mauve Pink</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#681827"></span><span class="swatch-name">Burgundy</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#8c1d2e"></span><span class="swatch-name">Crimson</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#450c18"></span><span class="swatch-name">Deep Wine</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#9caf88"></span><span class="swatch-name">Sage Green</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#5f7153"></span><span class="swatch-name">Eucalypt</span></li>
+            <li class="swatch"><span class="swatch-dot" style="background:#e8d8c0"></span><span class="swatch-name">Champagne</span></li>
+          </ul>
         </div>
 
-        <!-- Sample Dress & Outfit Lookbook -->
-        <div class="lookbook-showcase">
-          <h3 class="lookbook-heading">Sample Attire &amp; Style Inspiration</h3>
-          <p class="lookbook-sub">Tap any lookbook card to view full-size attire inspiration.</p>
-
-          <div class="lookbook-grid">
-            <div class="lookbook-card" data-open-lookbook="0">
-              <img src="assets/images/dress-code-1.jpg" alt="Dress Code Inspiration — Burgundy, Green, Pink &amp; Champagne" />
-              <div class="lookbook-caption">Burgundy, Sage &amp; Champagne Palette I</div>
-            </div>
-            <div class="lookbook-card" data-open-lookbook="1">
-              <img src="assets/images/dress-code-2.jpg" alt="Dress Code Inspiration — Ladies Gowns &amp; Gentlemen Suits" />
-              <div class="lookbook-caption">Burgundy, Sage &amp; Mauve Palette II</div>
-            </div>
-            <div class="lookbook-card" data-open-lookbook="2">
-              <img src="assets/images/dress-code-collage.jpg" alt="Chic &amp; Elegant Cocktail, Midi &amp; Suit Inspiration" />
-              <div class="lookbook-caption">Chic &amp; Elegant Guest Attire Lookbook</div>
-            </div>
-            <div class="lookbook-card" data-open-lookbook="3">
-              <img src="assets/images/dress-code-men.jpg" alt="Gentlemen Smart Trousers &amp; Dress Shirts Color Theme" />
-              <div class="lookbook-caption">Gentlemen's Color Theme Inspiration</div>
-            </div>
-          </div>
-
-          <button type="button" class="solid-burgundy-btn" id="openAttireGuideBtn">
-            View Full Attire Guide
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: Gifts -->
-    <section class="gifts-section" id="gifts">
-      <img src="assets/media/floral-accent.png" alt="" class="gifts-floral-tl" />
-      <img src="assets/media/floral-accent.png" alt="" class="gifts-floral-br" />
-
-      <div class="section-container">
-        <h2 class="script-heading">Gifts</h2>
-        <h3 class="gifts-subtitle">
-          Your Presence Is Our<br />
-          Greatest Gift
-        </h3>
-        <p class="gifts-body">
-          Having you celebrate with us is already more than enough. Should you wish to bless us further, a monetary gift toward our new beginning would be sincerely appreciated.
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 7: Kindly Note (Important Reminders) -->
-    <section class="kindly-note-section" id="kindly-note">
-      <div class="section-container">
-        <h2 class="script-heading">Kindly Note</h2>
-        <p class="kindly-note-sub">A few important reminders for our celebration</p>
-
-        <div class="reminders-grid">
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">RSVP Is Required</h3>
-            <p class="reminder-desc">
-              Your RSVP is required to reserve your seat. As our guest list is carefully prepared, we kindly ask that only confirmed guests attend.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Dress Code Is Strictly Observed</h3>
-            <p class="reminder-desc">
-              Please wear attire in the colours indicated in our invitation. We kindly ask that you stay within the prescribed colour palette.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">No Plus-Ones</h3>
-            <p class="reminder-desc">
-              Due to our limited seating, we kindly ask that only invited guests attend the celebration. We appreciate your understanding.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Please Arrive On Time</h3>
-            <p class="reminder-desc">
-              The ceremony at Church of St Teresa will begin promptly at 2:00 P.M. We would love for you to be there from the very beginning and witness every special moment.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Unplugged Ceremony</h3>
-            <p class="reminder-desc">
-              During the ceremony, we kindly ask that you keep your phones and cameras away and allow our photographers to capture these precious moments.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Our Little Guests</h3>
-            <p class="reminder-desc">
-              We kindly ask parents and guardians to keep children close and supervised throughout the celebration.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Please Keep The Aisle Clear</h3>
-            <p class="reminder-desc">
-              Once the processional begins, kindly remain seated and allow our entourage to walk uninterrupted. Most importantly, let the bride have her moment—no spoilers!
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Come Ready To Celebrate</h3>
-            <p class="reminder-desc">
-              Eat well, raise a glass, dance freely, and celebrate with us at JW Marriott NCO Club as we begin this beautiful new chapter together!
-            </p>
+        <div class="attire-block reveal">
+          <h3 class="sub-heading">Attire Inspiration</h3>
+          <p class="hint">Tap a photo to view it larger.</p>
+          <div class="looks">
+            <button type="button" class="look" data-lightbox="assets/images/dress-code-1.jpg"><img src="assets/images/dress-code-1.jpg" alt="Dress code inspiration in burgundy, green and pink" loading="lazy" /></button>
+            <button type="button" class="look" data-lightbox="assets/images/dress-code-2.jpg"><img src="assets/images/dress-code-2.jpg" alt="Gowns and suits in the wedding palette" loading="lazy" /></button>
+            <button type="button" class="look" data-lightbox="assets/images/dress-code-collage.jpg"><img src="assets/images/dress-code-collage.jpg" alt="Chic and elegant guest outfit ideas" loading="lazy" /></button>
+            <button type="button" class="look" data-lightbox="assets/images/dress-code-men.jpg"><img src="assets/images/dress-code-men.jpg" alt="Gentlemen outfit ideas" loading="lazy" /></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8: RSVP -->
-    <section class="rsvp-section" id="rsvp">
-      <div class="section-container">
-        <h2 class="rsvp-title">RSVP</h2>
-        <p class="rsvp-script-sub">We’d love to celebrate with you.</p>
-        <p class="rsvp-desc">
-          We hope you can join us as we begin this beautiful new chapter together on <strong>22 May 2027</strong> in Singapore. Kindly confirm your attendance below.
-        </p>
+    <!-- ===================== GIFTS ===================== -->
+    <section class="section section--wine" id="gifts">
+      <div class="wrap reveal">
+        <p class="eyebrow">Gifts</p>
+        <h2 class="heading">With Gratitude</h2>
+        <p class="gift-line">Your presence is our<br />greatest gift</p>
+        <div class="prose">
+          <p>Having you celebrate with us is already more than enough. Should you wish to bless us further, a monetary gift toward our new beginning would be sincerely appreciated.</p>
+        </div>
+      </div>
+    </section>
 
-        <form class="rsvp-form-card" id="rsvpForm">
-          <div class="form-group">
-            <label for="guestName">Full Name(s)</label>
-            <input type="text" id="guestName" name="guestName" class="form-control" placeholder="Enter your full name" required />
+    <!-- ===================== KINDLY NOTE ===================== -->
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">A few reminders</p>
+          <h2 class="heading">Kindly Note</h2>
+        </div>
+        <ol class="notes">
+          <li class="note reveal"><div><h3>RSVP is required</h3><p>Your RSVP reserves your seat. As our guest list is carefully prepared, we kindly ask that only confirmed guests attend.</p></div></li>
+          <li class="note reveal"><div><h3>Dress code</h3><p>Please wear attire in the colours indicated in our invitation and stay within the palette.</p></div></li>
+          <li class="note reveal"><div><h3>No plus-ones</h3><p>Due to limited seating, we kindly ask that only invited guests attend. Thank you for understanding.</p></div></li>
+          <li class="note reveal"><div><h3>Please arrive on time</h3><p>The ceremony begins promptly at 2:00 PM. We'd love for you to witness every moment from the very start.</p></div></li>
+          <li class="note reveal"><div><h3>Unplugged ceremony</h3><p>During the ceremony, please keep phones and cameras away and let our photographers capture these moments.</p></div></li>
+          <li class="note reveal"><div><h3>Our little guests</h3><p>We kindly ask parents and guardians to keep children close and supervised throughout the celebration.</p></div></li>
+          <li class="note reveal"><div><h3>Keep the aisle clear</h3><p>Once the processional begins, kindly remain seated. Let the bride have her moment — no spoilers!</p></div></li>
+          <li class="note reveal"><div><h3>Come ready to celebrate</h3><p>Eat well, raise a glass, and dance freely with us as we begin this beautiful new chapter.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== RSVP ===================== -->
+    <section class="section section--tint" id="rsvp">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">We'd love to celebrate with you</p>
+          <h2 class="heading">Kindly RSVP</h2>
+          <p class="lead">Please let us know if you can join us on 22 May 2027.</p>
+        </div>
+
+        <form class="rsvp-card reveal" id="rsvpForm">
+          <span class="wax-seal wax-seal--small" aria-hidden="true"><span>M</span></span>
+
+          <div class="field">
+            <label for="guestName">Full name</label>
+            <input type="text" id="guestName" name="guestName" autocomplete="name" required />
           </div>
-
-          <div class="form-group">
-            <label for="guestEmail">Email or Contact Number</label>
-            <input type="text" id="guestEmail" name="guestEmail" class="form-control" placeholder="e.g. +65 9123 4567 or email@example.com" required />
+          <div class="field">
+            <label for="guestContact">Email or mobile number</label>
+            <input type="text" id="guestContact" name="guestContact" required />
           </div>
-
-          <div class="form-group">
-            <label for="attendance">Will you be attending?</label>
-            <select id="attendance" name="attendance" class="form-control" required>
-              <option value="Joyfully Accepts">Joyfully Accepts — Ceremony &amp; Reception</option>
-              <option value="Ceremony Only">Attending Ceremony Only (Church of St Teresa)</option>
-              <option value="Reception Only">Attending Reception Only (JW Marriott NCO Club)</option>
-              <option value="Regretfully Declines">Regretfully Declines</option>
+          <div class="field">
+            <label for="attendance">Will you attend?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="Joyfully accepts">Joyfully accepts</option>
+              <option value="Ceremony only">Ceremony only</option>
+              <option value="Reception only">Reception only</option>
+              <option value="Regretfully declines">Regretfully declines</option>
             </select>
           </div>
-
-          <div class="form-group">
-            <label for="dietary">Dietary Restrictions / Allergies (Optional)</label>
-            <input type="text" id="dietary" name="dietary" class="form-control" placeholder="Any dietary requirements?" />
+          <div class="field">
+            <label for="dietary">Dietary requirements <em>(optional)</em></label>
+            <input type="text" id="dietary" name="dietary" />
+          </div>
+          <div class="field">
+            <label for="message">A message for us <em>(optional)</em></label>
+            <textarea id="message" name="message" rows="3"></textarea>
           </div>
 
-          <div class="form-group">
-            <label for="message">Message for Mike &amp; Meg (Optional)</label>
-            <textarea id="message" name="message" rows="3" class="form-control" placeholder="Write your wishes for the couple..."></textarea>
-          </div>
-
-          <button type="submit" class="rsvp-submit-btn">RSVP Now</button>
-
-          <div class="rsvp-success-msg" id="rsvpSuccessMsg">
-            Thank you for your RSVP! We have recorded your response and look forward to celebrating with you on 22 May 2027.
-          </div>
+          <button type="submit" class="btn-primary">Send RSVP</button>
+          <p class="form-success" id="rsvpSuccess" role="status">Thank you! We can't wait to celebrate with you.</p>
         </form>
       </div>
     </section>
 
-    <!-- SECTION 9: Footer ("See you!") -->
-    <footer class="footer-section">
-      <div class="section-container">
-        <div class="footer-monogram">
-          <img src="assets/images/monogram-mm.jpg" alt="Mike &amp; Meg Monogram" />
-        </div>
-        <p class="footer-see-you">See you!</p>
-        <p class="footer-names-date">MIKE &amp; MEG &nbsp;|&nbsp; 22.05.2027</p>
-        <a href="#top" class="back-to-top">Back to Top</a>
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="wrap reveal">
+        <img class="footer-monogram" src="assets/images/monogram-m.jpg" alt="Mike and Meg monogram" />
+        <p class="footer-script">See you!</p>
+        <p class="eyebrow">Mike &amp; Meg &nbsp;·&nbsp; 22.05.2027</p>
+        <a class="back-top" href="#top">Back to top</a>
       </div>
     </footer>
-
   </main>
 
-  <!-- ========================================================================
-       Page 2 Modal: Full Sample Attire Lookbook
-       ======================================================================== -->
-  <div class="attire-modal-backdrop" id="attireModal" aria-hidden="true" role="dialog" aria-label="Full Attire Lookbook">
-    <div class="attire-modal-content">
-      <button type="button" class="modal-close-btn" id="closeAttireModalBtn" aria-label="Close Attire Guide">&times;</button>
-      <h2 class="script-heading" style="font-size: clamp(2.6rem, 6vw, 4rem);">Attire Lookbook</h2>
-      <p style="color: var(--text-muted); margin-top: 0.35rem;">
-        Dusty Rose • Mauve Pink • Burgundy • Crimson • Deep Wine • Sage Green • Eucalypt • Champagne
-      </p>
-
-      <div class="modal-gallery-stack">
-        <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-1.jpg" alt="Dress Code Sample 1" />
-          <h4>Formal &amp; Semi-Formal Motif Lookbook I</h4>
-        </div>
-        <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-2.jpg" alt="Dress Code Sample 2" />
-          <h4>Formal &amp; Semi-Formal Motif Lookbook II</h4>
-        </div>
-        <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-collage.jpg" alt="Guests Chic &amp; Elegant Sample Outfits" />
-          <h4>Guests — Chic &amp; Elegant Cocktail, Midi &amp; Suit Inspiration</h4>
-        </div>
-        <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-men.jpg" alt="Gentlemen Color Theme Sample Outfits" />
-          <h4>Gentlemen — Smart Trousers &amp; Dress Shirts Inspiration</h4>
-        </div>
-      </div>
-
-      <button type="button" class="solid-burgundy-btn" id="backFromModalBtn">
-        Back to Invitation
-      </button>
-    </div>
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Attire inspiration" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Attire inspiration" />
   </div>
 
   <script src="script.js"></script>
 </body>
 </html>
-
