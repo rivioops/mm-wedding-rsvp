@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mike &amp; Meg — 22 May 2027 | Wedding Invitation &amp; RSVP</title>
-  <meta name="description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Singapore." />
+  <meta name="description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Britannia, Singapore." />
   <link rel="icon" href="assets/images/monogram-m.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
   </nav>
 
   <!-- ========================================================================
-       Page 0: Splash Invitation Cover ("You are Invited!")
+       Page 0: Splash Invitation Cover (Interactive Lace Wedding Envelope)
        ======================================================================== -->
   <section class="splash-overlay" id="splashOverlay" aria-label="Wedding Invitation Cover">
     <img src="assets/media/floral-branch.png" alt="" class="splash-floral-top" />
@@ -35,27 +35,162 @@
     <img src="assets/media/floral-accent-light.png" alt="" class="splash-floral-bottom-right" />
 
     <div class="splash-content">
-      <div class="splash-monogram-badge">
-        <img src="assets/images/monogram-m.jpg" alt="Mike and Meg Monogram" />
-      </div>
+      <p class="splash-pretitle">The Wedding Of</p>
 
-      <p class="splash-pretitle">Your Stay Begins Here &nbsp;•&nbsp; The Wedding Of</p>
+      <h1 class="splash-names-inline">
+        Mike <span class="name-amp">&amp;</span> Meg
+      </h1>
 
-      <div class="splash-names">
-        <span class="name-primary">Mike</span>
-        <span class="name-and">and</span>
-        <span class="name-primary">Meg</span>
-      </div>
+      <!-- Interactive 3D Lace-Trimmed Ivory Envelope -->
+      <div class="envelope-stage">
+        <button
+          type="button"
+          class="envelope-scene"
+          id="openInvitationBtn"
+          aria-label="Open wedding invitation envelope"
+        >
+          <span class="envelope-body">
+            <!-- Envelope Interior Back Wall -->
+            <span class="envelope-back" aria-hidden="true"></span>
 
-      <p class="splash-subtitle">Are Getting Married</p>
-      <p class="splash-date-venue">22 May 2027 &nbsp;|&nbsp; Singapore</p>
+            <!-- Inner Wedding Invitation Card (rises smoothly out when opened) -->
+            <span class="envelope-letter" aria-hidden="true">
+              <span class="envelope-letter-frame">
+                <span class="letter-eyebrow">Your Stay Begins Here</span>
+                <span class="letter-monogram">
+                  <img src="assets/images/monogram-m.jpg" alt="" />
+                </span>
+                <span class="letter-names">Mike &amp; Meg</span>
+                <span class="letter-date">22 May 2027 &nbsp;&middot;&nbsp; Singapore</span>
+              </span>
+            </span>
 
-      <div class="splash-invite-btn-wrap">
-        <button type="button" class="splash-invite-btn" id="openInvitationBtn">
-          You Are Invited
+            <!-- Envelope Front Pocket Folds (Left, Right & Bottom Paper Creases) -->
+            <svg class="envelope-pocket" viewBox="0 0 480 320" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="envSideL" x1="0%" y1="0%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#f5eee3" />
+                  <stop offset="100%" stop-color="#ece2d3" />
+                </linearGradient>
+                <linearGradient id="envSideR" x1="100%" y1="0%" x2="0%" y2="50%">
+                  <stop offset="0%" stop-color="#f5eee3" />
+                  <stop offset="100%" stop-color="#e9dfd0" />
+                </linearGradient>
+                <linearGradient id="envBottom" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#f9f3e9" />
+                  <stop offset="100%" stop-color="#efe6d7" />
+                </linearGradient>
+                <filter id="foldShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#5c3d34" flood-opacity="0.16" />
+                </filter>
+              </defs>
+              <!-- Left side fold -->
+              <polygon points="0,0 240,178 0,320" fill="url(#envSideL)" />
+              <!-- Right side fold -->
+              <polygon points="480,0 240,178 480,320" fill="url(#envSideR)" />
+              <!-- Subtle diagonal crease lines -->
+              <line x1="0" y1="0" x2="240" y2="178" stroke="rgba(120, 92, 78, 0.12)" stroke-width="1" />
+              <line x1="480" y1="0" x2="240" y2="178" stroke="rgba(120, 92, 78, 0.12)" stroke-width="1" />
+              <!-- Bottom overlapping fold -->
+              <path d="M 0,320 L 210,164 Q 240,144 270,164 L 480,320 Z" fill="url(#envBottom)" filter="url(#foldShadow)" />
+              <path d="M 0,320 L 210,164 Q 240,144 270,164 L 480,320" fill="none" stroke="rgba(130, 102, 86, 0.16)" stroke-width="1" />
+            </svg>
+
+            <!-- 3D Flipping Top Lace-Trimmed Flap -->
+            <span class="envelope-flap-wrap" aria-hidden="true">
+              <span class="envelope-flap-face envelope-flap-front">
+                <!-- Scalloped Ivory Lace Trim + Cotton V-Flap SVG -->
+                <svg class="envelope-flap-svg" viewBox="0 0 480 232" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="flapPaper" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#fcf8f1" />
+                      <stop offset="70%" stop-color="#f7f0e4" />
+                      <stop offset="100%" stop-color="#f1e8d9" />
+                    </linearGradient>
+                    <linearGradient id="laceCream" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.96" />
+                      <stop offset="100%" stop-color="#efe4d2" stop-opacity="0.92" />
+                    </linearGradient>
+                    <filter id="flapDropShadow" x="-10%" y="-10%" width="120%" height="130%">
+                      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#472822" flood-opacity="0.22" />
+                    </filter>
+                    <filter id="laceSoftShadow" x="-10%" y="-10%" width="120%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5c3d32" flood-opacity="0.16" />
+                    </filter>
+                  </defs>
+
+                  <!-- Scalloped Lace Outer Trim along V-edges (extending softly past the paper triangle) -->
+                  <path
+                    d="M 0,0 L 480,0 L 480,14
+                       Q 468,36 452,36 Q 444,58 424,58 Q 416,80 396,80 Q 388,102 368,102
+                       Q 360,124 340,124 Q 332,146 312,146 Q 304,168 284,168
+                       Q 270,192 254,196 Q 240,210 226,196 Q 210,192 196,168
+                       Q 176,168 168,146 Q 148,146 140,124 Q 120,124 112,102
+                       Q 92,102 84,80 Q 64,80 56,58 Q 36,58 28,36 Q 12,36 0,14 Z"
+                    fill="url(#laceCream)"
+                    stroke="rgba(196, 174, 146, 0.55)"
+                    stroke-width="1"
+                    filter="url(#laceSoftShadow)"
+                  />
+
+                  <!-- Delicate Lace Filigree Eyelets along Left & Right Scallops -->
+                  <g fill="none" stroke="rgba(182, 156, 126, 0.45)" stroke-width="1">
+                    <!-- Left lace eyelets -->
+                    <circle cx="18" cy="24" r="4.5" /><circle cx="46" cy="46" r="4.5" />
+                    <circle cx="74" cy="68" r="4.5" /><circle cx="102" cy="90" r="4.5" />
+                    <circle cx="130" cy="112" r="4.5" /><circle cx="158" cy="134" r="4.5" />
+                    <circle cx="186" cy="156" r="4.5" /><circle cx="214" cy="178" r="4.5" />
+                    <!-- Right lace eyelets -->
+                    <circle cx="462" cy="24" r="4.5" /><circle cx="434" cy="46" r="4.5" />
+                    <circle cx="406" cy="68" r="4.5" /><circle cx="378" cy="90" r="4.5" />
+                    <circle cx="350" cy="112" r="4.5" /><circle cx="322" cy="134" r="4.5" />
+                    <circle cx="294" cy="156" r="4.5" /><circle cx="266" cy="178" r="4.5" />
+                  </g>
+
+                  <!-- Crisp Ivory Cotton Main V-Flap -->
+                  <path
+                    d="M 0,0 L 480,0 L 256,174 Q 240,186 224,174 Z"
+                    fill="url(#flapPaper)"
+                    stroke="rgba(160, 134, 112, 0.2)"
+                    stroke-width="1"
+                    filter="url(#flapDropShadow)"
+                  />
+
+                  <!-- Fine Lace Embroidery Stitch along Inner V Seam -->
+                  <path
+                    d="M 10,4 L 226,170 Q 240,180 254,170 L 470,4"
+                    fill="none"
+                    stroke="rgba(185, 160, 132, 0.42)"
+                    stroke-width="1"
+                    stroke-dasharray="2.5 3.5"
+                  />
+                </svg>
+
+                <!-- Mike & Meg Embossed Crimson & Gold Monogram Wax Seal at the V-Tip -->
+                <span class="envelope-wax-seal">
+                  <img src="assets/media/monogram-wax-seal.png" alt="Mike &amp; Meg Wax Seal" />
+                </span>
+              </span>
+
+              <!-- Back Side of Flap (base welded at y=232 so after rotateX(180deg) it hinges seamlessly at y=0 and points UP when opened!) -->
+              <span class="envelope-flap-face envelope-flap-back">
+                <svg class="envelope-flap-svg" viewBox="0 0 480 232" preserveAspectRatio="none">
+                  <path
+                    d="M 0,232 L 480,232 L 256,58 Q 240,46 224,58 Z"
+                    fill="#ebe0cf"
+                    stroke="rgba(140, 112, 92, 0.22)"
+                    stroke-width="1"
+                  />
+                </svg>
+              </span>
+            </span>
+          </span>
         </button>
-        <span class="splash-tap-hint">Tap to open invitation.</span>
       </div>
+
+      <button type="button" class="splash-open-label" id="openEnvelopeTextBtn">
+        Open Envelope to Begin
+      </button>
     </div>
   </section>
 
@@ -64,34 +199,37 @@
        ======================================================================== -->
   <main class="main-invitation" id="top">
 
-    <!-- SECTION 1: Hero, Monogram & Countdown to Forever -->
+    <!-- SECTION 1: Hero & Countdown to Forever -->
     <section class="hero-section" id="hero">
-      <div class="section-container">
-        <div class="hero-monogram-wrapper">
-          <img src="assets/images/monogram-m.jpg" alt="Mike &amp; Meg Floral Monogram" />
-        </div>
+      <div class="section-container hero-content">
+        <div class="hero-editorial-col">
+          <p class="hero-eyebrow">&#10022; &nbsp;The Wedding Of&nbsp; &#10022;</p>
+          <h1 class="hero-couple-title">Mike <span class="hero-amp">&amp;</span> Meg</h1>
+          <div class="hero-date-row">
+            <span class="hero-date-line" aria-hidden="true"></span>
+            <p class="hero-wedding-date-pill">22 May 2027 &nbsp;&bull;&nbsp; Singapore</p>
+            <span class="hero-date-line" aria-hidden="true"></span>
+          </div>
 
-        <h1 class="hero-couple-title">Mike &amp; Meg</h1>
-        <p class="hero-wedding-date-pill">22 May 2027 &nbsp;•&nbsp; Singapore</p>
-
-        <div class="countdown-block">
-          <h2 class="countdown-heading">Countdown to Forever</h2>
-          <div class="countdown-grid" id="countdownTimer" aria-live="polite">
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdDays">000</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdHours">00</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdMinutes">00</span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" id="cdSeconds">00</span>
-              <span class="countdown-label">Seconds</span>
+          <div class="countdown-block">
+            <h2 class="countdown-heading">Countdown to Forever</h2>
+            <div class="countdown-grid" id="countdownTimer" aria-live="polite">
+              <div class="countdown-item">
+                <span class="countdown-number" id="cdDays">000</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-number" id="cdHours">00</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-number" id="cdMinutes">00</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-number" id="cdSeconds">00</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
             </div>
           </div>
         </div>
@@ -106,11 +244,11 @@
           <img src="assets/media/floral-small.png" alt="" class="welcome-floral-badge" />
 
           <div class="polaroid-card card-left">
-            <img src="assets/images/monogram-m.jpg" alt="Mike and Meg Monogram Emblem" />
+            <img src="assets/images/welcome-couple-lobby.jpg" alt="Mike and Meg seated together in the grand lobby" />
           </div>
 
           <div class="polaroid-card card-right">
-            <img src="assets/images/invitation-card.jpg" alt="Your Stay Begins Here — The Wedding of Mike &amp; Meg — 22 May 2027" />
+            <img src="assets/images/welcome-couple-floral.jpg" alt="Mike and Meg standing together in front of the floral wall" />
           </div>
 
           <img src="assets/media/wax-seal.png" alt="" class="welcome-wax-seal" />
@@ -119,10 +257,10 @@
         <div class="welcome-text-Wrap">
           <h2 class="script-heading welcome-heading">We are getting married!</h2>
           <p class="welcome-body">
-            After all the moments that have brought us here, we are excited to begin this beautiful new chapter together.
+            By God’s grace and in His perfect time, our journey has led us here—and we are overjoyed to begin our forever together.
           </p>
           <p class="welcome-body">
-            We would be honored to have you with us as we exchange our vows, celebrate our love, and give thanks for the people who have been part of our journey.
+            We would be truly blessed to celebrate with you as we exchange our vows, give thanks for God’s goodness, and share this joyful day with the people we love most.
           </p>
 
           <div class="welcome-signoff">
@@ -131,10 +269,20 @@
           </div>
         </div>
       </div>
+
+      <figure class="polaroid-card welcome-side-polaroid">
+        <img src="assets/images/welcome-couple-staircase.jpg" alt="Mike and Meg by the staircase with orchids" />
+      </figure>
     </section>
 
     <!-- SECTION 3: Save the Date (Ceremony & Reception) -->
     <section class="save-the-date-section" id="save-the-date">
+      <!-- Subtle Botanical Line-Art Floral Accents (matching Gifts & Cover aesthetic) -->
+      <img src="assets/media/floral-accent.png" alt="" class="details-floral details-floral-tl" aria-hidden="true" />
+      <img src="assets/media/floral-accent.png" alt="" class="details-floral details-floral-mr" aria-hidden="true" />
+      <img src="assets/media/floral-accent.png" alt="" class="details-floral details-floral-ml" aria-hidden="true" />
+      <img src="assets/media/floral-accent.png" alt="" class="details-floral details-floral-br" aria-hidden="true" />
+
       <div class="section-container">
         <h2 class="script-heading">Save the Date</h2>
         <p class="std-date">22 May 2027</p>
@@ -142,8 +290,13 @@
 
         <!-- Ceremony -->
         <div class="venue-block">
-          <div class="venue-icon">
-            <img src="assets/media/church-icon.svg" alt="Church of St Teresa Icon" class="invert-to-cream" />
+          <div class="venue-polaroids" aria-label="Church of St Teresa Photos">
+            <figure class="venue-polaroid polaroid-left">
+              <img src="assets/images/venue-ceremony-exterior.jpg" alt="Church of St Teresa Exterior" />
+            </figure>
+            <figure class="venue-polaroid polaroid-right">
+              <img src="assets/images/venue-ceremony-interior.jpg" alt="Church of St Teresa Sanctuary Aisle" />
+            </figure>
           </div>
           <h3 class="venue-type">Ceremony</h3>
           <p class="venue-name">Church of St Teresa</p>
@@ -165,8 +318,13 @@
 
         <!-- Reception -->
         <div class="venue-block">
-          <div class="venue-icon">
-            <img src="assets/media/reception-icon.png" alt="Reception Toast Icon" class="invert-to-cream" />
+          <div class="venue-polaroids" aria-label="JW Marriott NCO Club Photos">
+            <figure class="venue-polaroid polaroid-left">
+              <img src="assets/images/venue-reception-entrance.jpg" alt="The NCO Club Red Carpet Entrance" />
+            </figure>
+            <figure class="venue-polaroid polaroid-right">
+              <img src="assets/images/venue-reception-exterior.jpg" alt="JW Marriott NCO Club Night Exterior" />
+            </figure>
           </div>
           <h3 class="venue-type">Reception</h3>
           <p class="venue-name">JW Marriott NCO Club, Britannia Level 3</p>
@@ -175,7 +333,7 @@
             Singapore 189764
           </p>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Singapore+South+Beach+NCO+Club+32+Beach+Road+Singapore+189764"
+            href="https://maps.app.goo.gl/d1Ug2caPCuSnuKLt7"
             target="_blank"
             rel="noopener noreferrer"
             class="outline-btn"
@@ -200,11 +358,11 @@
           <h3 class="entourage-role-heading">With the Blessing of Our Parents</h3>
           <div class="entourage-two-col">
             <div class="entourage-col">
-              <p class="entourage-name">Enrique B. Cadelina <span class="memorial-cross">(+)</span></p>
-              <p class="entourage-name">Adelina A. Cadelina <span class="memorial-cross">(+)</span></p>
+              <p class="entourage-name">Enrique B. Cadeliña <span class="memorial-cross">(+)</span></p>
+              <p class="entourage-name">Adelina A. Cadeliña <span class="memorial-cross">(+)</span></p>
               <p class="entourage-sublabel">Represented by:</p>
-              <p class="entourage-name">Alan Henry Cadelina</p>
-              <p class="entourage-name">Maria Fara Cadelina</p>
+              <p class="entourage-name">Alan Henry Cadeliña</p>
+              <p class="entourage-name">Maria Fara Cadeliña</p>
             </div>
             <div class="entourage-col">
               <p class="entourage-name">Eduardo Maaba <span class="memorial-cross">(+)</span></p>
@@ -252,16 +410,16 @@
             <div class="entourage-col">
               <h3 class="entourage-role-heading">Groomsmen</h3>
               <p class="entourage-name">Michael Gabriel Maaba</p>
-              <p class="entourage-name">Amgad Isaiah Cadelina</p>
+              <p class="entourage-name">Amgad Isaiah Cadeliña</p>
               <p class="entourage-name">John Matthew Maaba Vinuya</p>
               <p class="entourage-name">Luke Marcus Maaba Vinuya</p>
               <p class="entourage-name">Ethan Justine Dealan Calija Maaba</p>
             </div>
             <div class="entourage-col">
               <h3 class="entourage-role-heading">Bridesmaid</h3>
-              <p class="entourage-name">Stefie Danes Cadelina</p>
+              <p class="entourage-name">Stefie Danes Cadeliña</p>
               <p class="entourage-name">Julian Leigh Maaba</p>
-              <p class="entourage-name">Regina Angeli Cadelina</p>
+              <p class="entourage-name">Regina Angeli Cadeliña</p>
               <p class="entourage-name">Zhabrina Anjennette Lustre</p>
               <p class="entourage-name">Precious Sophia Alexandra Maaba</p>
             </div>
@@ -269,6 +427,60 @@
         </div>
       </div>
     </section>
+
+    <!-- Creative Crimson Velvet & Gold Filigree Border between Entourage & Dress to Celebrate -->
+    <div class="section-crimson-ribbon" aria-hidden="true">
+      <div class="crimson-ribbon-scallop crimson-ribbon-scallop-top"></div>
+      <div class="crimson-ribbon-band">
+        <div class="crimson-ribbon-stitch crimson-ribbon-stitch-top"></div>
+        <div class="crimson-ribbon-crest">
+          <svg class="crimson-crest-svg" viewBox="0 0 360 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#DFC27D" stop-opacity="0.1" />
+                <stop offset="22%" stop-color="#E7CE92" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#FFF0C7" stop-opacity="1" />
+                <stop offset="78%" stop-color="#E7CE92" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#DFC27D" stop-opacity="0.1" />
+              </linearGradient>
+              <radialGradient id="crestSeal" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#9A2036" />
+                <stop offset="55%" stop-color="#6A1122" />
+                <stop offset="100%" stop-color="#3E0712" />
+              </radialGradient>
+            </defs>
+
+            <!-- Left & right tapering gold filigree hairlines -->
+            <line x1="6" y1="32" x2="132" y2="32" stroke="url(#crestGold)" stroke-width="1" />
+            <line x1="228" y1="32" x2="354" y2="32" stroke="url(#crestGold)" stroke-width="1" />
+
+            <!-- Delicate botanical scrollwork left -->
+            <path d="M134 32 C122 22, 108 18, 95 25 C88 29, 91 37, 99 35 C104 34, 104 28, 99 27" stroke="#E7CE92" stroke-width="1.1" stroke-linecap="round" opacity="0.88" />
+            <path d="M134 32 C122 42, 108 46, 95 39 C88 35, 91 27, 99 29" stroke="#E7CE92" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+            <path d="M84 32 L78 27 L72 32 L78 37 Z" fill="#E7CE92" opacity="0.82" />
+            <circle cx="56" cy="32" r="1.8" fill="#E7CE92" opacity="0.65" />
+
+            <!-- Delicate botanical scrollwork right (mirrored) -->
+            <path d="M226 32 C238 22, 252 18, 265 25 C272 29, 269 37, 261 35 C256 34, 256 28, 261 27" stroke="#E7CE92" stroke-width="1.1" stroke-linecap="round" opacity="0.88" />
+            <path d="M226 32 C238 42, 252 46, 265 39 C272 35, 269 27, 261 29" stroke="#E7CE92" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+            <path d="M276 32 L282 27 L288 32 L282 37 Z" fill="#E7CE92" opacity="0.82" />
+            <circle cx="304" cy="32" r="1.8" fill="#E7CE92" opacity="0.65" />
+
+            <!-- Center raised crimson & gold scalloped diamond medallion -->
+            <path d="M180 6 L224 32 L180 58 L136 32 Z" fill="url(#crestSeal)" stroke="#E7CE92" stroke-width="1.25" />
+            <path d="M180 12 L214 32 L180 52 L146 32 Z" fill="none" stroke="#E7CE92" stroke-width="0.7" stroke-opacity="0.7" />
+
+            <!-- Center 4-petal rose/star blossom -->
+            <path d="M180 19 C182.5 26, 186 29.5, 193 32 C186 34.5, 182.5 38, 180 45 C177.5 38, 174 34.5, 167 32 C174 29.5, 177.5 26, 180 19 Z" fill="#F2DCA6" />
+            <circle cx="180" cy="32" r="2.6" fill="#6A1122" />
+            <circle cx="155" cy="32" r="1.5" fill="#F2DCA6" />
+            <circle cx="205" cy="32" r="1.5" fill="#F2DCA6" />
+          </svg>
+        </div>
+        <div class="crimson-ribbon-stitch crimson-ribbon-stitch-bottom"></div>
+      </div>
+      <div class="crimson-ribbon-scallop crimson-ribbon-scallop-bottom"></div>
+    </div>
 
     <!-- SECTION 5: Dress to Celebrate (Unified Attire Guide & Interactive Clothes Racks) -->
     <section class="dress-section" id="dress-code">
@@ -289,8 +501,8 @@
               <div class="rail-filter-bar" role="tablist" aria-label="Filter attire racks by role">
                 <button type="button" class="rail-filter-pill active" data-rail-filter="all" role="tab" aria-selected="true">All Racks</button>
                 <button type="button" class="rail-filter-pill" data-rail-filter="ninang" role="tab" aria-selected="false">Ninang</button>
-                <button type="button" class="rail-filter-pill" data-rail-filter="ladies" role="tab" aria-selected="false">Ladies</button>
                 <button type="button" class="rail-filter-pill" data-rail-filter="ninong" role="tab" aria-selected="false">Ninong</button>
+                <button type="button" class="rail-filter-pill" data-rail-filter="ladies" role="tab" aria-selected="false">Ladies</button>
                 <button type="button" class="rail-filter-pill" data-rail-filter="gentlemen" role="tab" aria-selected="false">Gentlemen</button>
               </div>
             </div>
@@ -308,8 +520,8 @@
                 <span class="rail-deck-status" id="railDeckStatus">01 / 04 &nbsp;&middot;&nbsp; Ninang</span>
                 <div class="rail-deck-dots" id="railDeckDots" role="tablist" aria-label="Rack pages">
                   <button type="button" class="rail-deck-dot active" data-deck-index="0" aria-label="Go to Ninang rack" aria-selected="true"></button>
-                  <button type="button" class="rail-deck-dot" data-deck-index="1" aria-label="Go to Ladies rack" aria-selected="false"></button>
-                  <button type="button" class="rail-deck-dot" data-deck-index="2" aria-label="Go to Ninong rack" aria-selected="false"></button>
+                  <button type="button" class="rail-deck-dot" data-deck-index="1" aria-label="Go to Ninong rack" aria-selected="false"></button>
+                  <button type="button" class="rail-deck-dot" data-deck-index="2" aria-label="Go to Ladies rack" aria-selected="false"></button>
                   <button type="button" class="rail-deck-dot" data-deck-index="3" aria-label="Go to Gentlemen rack" aria-selected="false"></button>
                 </div>
               </div>
@@ -326,7 +538,10 @@
             <h3 class="church-attire-title">Important Note &nbsp;•&nbsp; Church Ceremony</h3>
             <p class="church-attire-sub">Church of St Teresa &nbsp;•&nbsp; Covered Attire Required</p>
             <p class="church-attire-desc">
-              All guests are kindly requested to wear <strong>covered, modest attire</strong> inside <strong>Church of St Teresa</strong>. Ladies wearing sleeveless gowns or dresses are encouraged to pair them with a <strong>tailored blazer, shawl, pashmina, or bolero</strong> during the ceremony, or to opt for a <strong>short-sleeved or cape</strong> silhouette.
+              All guests are kindly requested to wear <strong>covered, modest attire</strong> inside <strong>Church of St Teresa</strong>. Ladies wearing sleeveless gowns or dresses are encouraged to pair them with a <strong>tailored blazer, shawl, pashmina, or bolero</strong> during the ceremony, or to opt for a <strong>short-sleeved or long-sleeved</strong> silhouette.
+            </p>
+            <p class="church-attire-desc" style="margin-top: 0.85rem;">
+              We also kindly ask guests to refrain from wearing <strong>white, ivory, off-white, or similar shades</strong>, as these are reserved for the bride.
             </p>
           </aside>
 
@@ -364,7 +579,7 @@
 
         <div class="reminders-grid">
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-rsvp.png" alt="RSVP Icon" class="reminder-icon" />
             <h3 class="reminder-title">RSVP Is Required</h3>
             <p class="reminder-desc">
               Please reply on or before <strong>28 February 2027</strong> to reserve your seat. As our guest list is carefully prepared, we kindly ask that only confirmed guests attend.
@@ -372,15 +587,15 @@
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-dress.png" alt="Dress Code Icon" class="reminder-icon" />
             <h3 class="reminder-title">Dress Code Is Strictly Observed</h3>
             <p class="reminder-desc">
-              Please wear attire in the colours indicated in our invitation. All guests are kindly requested to wear <strong>covered attire inside Church of St Teresa</strong>—please bring a blazer or shawl for sleeveless dresses during Mass.
+              Please wear attire in the colours indicated in our invitation, and kindly refrain from wearing <strong>white, ivory, or off-white shades</strong> as these are reserved for the bride. All guests are requested to wear <strong>covered attire inside Church of St Teresa</strong>—please bring a blazer, shawl, or bolero for sleeveless dresses during Mass.
             </p>
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-guests.png" alt="Invited Guests Icon" class="reminder-icon" />
             <h3 class="reminder-title">No Plus-Ones</h3>
             <p class="reminder-desc">
               Due to our limited seating, we kindly ask that only invited guests attend the celebration. We appreciate your understanding.
@@ -388,7 +603,7 @@
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-time.png" alt="Clock Icon" class="reminder-icon" />
             <h3 class="reminder-title">Please Arrive On Time</h3>
             <p class="reminder-desc">
               The ceremony at Church of St Teresa will begin promptly at 2:00 P.M. We would love for you to be there from the very beginning and witness every special moment.
@@ -396,15 +611,7 @@
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
-            <h3 class="reminder-title">Unplugged Ceremony</h3>
-            <p class="reminder-desc">
-              During the ceremony, we kindly ask that you keep your phones and cameras away and allow our photographers to capture these precious moments.
-            </p>
-          </div>
-
-          <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-kids.png" alt="Little Guests Icon" class="reminder-icon" />
             <h3 class="reminder-title">Our Little Guests</h3>
             <p class="reminder-desc">
               We kindly ask parents and guardians to keep children close and supervised throughout the celebration.
@@ -412,18 +619,26 @@
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-aisle.png" alt="Church Aisle Icon" class="reminder-icon" />
             <h3 class="reminder-title">Please Keep The Aisle Clear</h3>
             <p class="reminder-desc">
-              Once the processional begins, kindly remain seated and allow our entourage to walk uninterrupted. Most importantly, let the bride have her moment—no spoilers!
+              Once the processional begins, kindly allow our entourage to walk uninterrupted. Most importantly, let the bride have her moment—no spoilers!
             </p>
           </div>
 
           <div class="reminder-item">
-            <img src="assets/media/reminder-icon.png" alt="" class="reminder-icon" />
+            <img src="assets/media/reminder-pictorial.png" alt="Post-Ceremony Pictorial Camera Icon" class="reminder-icon" />
+            <h3 class="reminder-title">Post-Ceremony Pictorial</h3>
+            <p class="reminder-desc">
+              Please don’t leave just yet after the wedding ceremony! Our group pictorial will take place right outside Church of St Teresa, and we’d love to capture a photo with you before heading to the reception.
+            </p>
+          </div>
+
+          <div class="reminder-item">
+            <img src="assets/media/reminder-celebrate.png" alt="Celebration Toast Icon" class="reminder-icon" />
             <h3 class="reminder-title">Come Ready To Celebrate</h3>
             <p class="reminder-desc">
-              Eat well, raise a glass, dance freely, and celebrate with us at JW Marriott NCO Club as we begin this beautiful new chapter together!
+              After the wedding ceremony and pictorial, join us at JW Marriott NCO Club, Britannia to eat well, raise a glass, dance freely, and celebrate with us as we begin this beautiful new chapter together!
             </p>
           </div>
         </div>
@@ -440,7 +655,7 @@
         </p>
 
         <!-- Prominent RSVP Deadline Banner -->
-        <div class="rsvp-deadline-banner" role="note" aria-label="RSVP Deadline">
+        <div class="rsvp-deadline-banner" id="rsvpDeadlineBanner" role="note" aria-label="RSVP Deadline">
           <span class="deadline-pill">
             <span class="deadline-star" aria-hidden="true">&#10022;</span>
             Kindly reply on or before <strong>28 February 2027</strong>
@@ -478,7 +693,7 @@
               <input type="text" id="guestCountry" name="guestCountry" class="form-control" placeholder="e.g. Philippines, Australia, United States..." maxlength="60" />
             </div>
 
-            <div class="form-row-two">
+            <div class="form-row-two" id="accommodationRow">
               <div class="form-group">
                 <label for="accommodationType">Accommodation Type</label>
                 <select id="accommodationType" name="accommodationType" class="form-control">
@@ -489,9 +704,9 @@
                 </select>
               </div>
 
-              <div class="form-group">
-                <label for="accommodationLocation">Hotel or Area (Optional)</label>
-                <input type="text" id="accommodationLocation" name="accommodationLocation" class="form-control" placeholder="e.g. JW Marriott, Orchard, etc." maxlength="60" />
+              <div class="form-group" id="accommodationLocationGroup">
+                <label for="accommodationLocation">Hotel or Address</label>
+                <input type="text" id="accommodationLocation" name="accommodationLocation" class="form-control" placeholder="e.g. JW Marriott, Orchard Road, etc." maxlength="80" />
               </div>
             </div>
 
@@ -503,9 +718,9 @@
 
           <div class="rsvp-form-divider" aria-hidden="true"></div>
 
-          <!-- Dynamic Guest Names Stack with 60-char Limit -->
+          <!-- Dynamic Guest Names Stack with 60-char Limit (Max 4 Guests) -->
           <div class="form-group" id="guestsContainerGroup">
-            <label>Guest Full Name(s) <span class="form-label-hint">(Max 60 characters each)</span></label>
+            <label>Guest Full Name(s) <span class="form-label-hint">(Up to 4 guests &bull; Max 60 characters each)</span></label>
             <div id="guestList" class="guest-inputs-stack">
               <div class="guest-input-row" data-guest-index="1">
                 <div class="guest-input-wrap">
@@ -531,7 +746,7 @@
                 id="messengerName"
                 name="messengerName"
                 class="form-control"
-                placeholder="e.g. Maria Santos or m.me/mariasantos"
+                placeholder="e.g. Guest Name or m.me/guestname"
                 maxlength="60"
                 required
                 autocomplete="off"
@@ -543,13 +758,24 @@
             </p>
           </div>
 
-          <!-- Optional Alternative Contact -->
+          <!-- Optional Email for RSVP Confirmation Receipt -->
           <div class="form-group">
             <label for="guestEmail">
-              Email or Mobile Number
-              <span class="form-label-hint">(Optional alternative)</span>
+              Email Address
+              <span class="form-label-hint">(Optional — for your RSVP confirmation)</span>
             </label>
-            <input type="text" id="guestEmail" name="guestEmail" class="form-control" placeholder="e.g. +65 9123 4567 or email@example.com" maxlength="60" />
+            <input
+              type="email"
+              id="guestEmail"
+              name="guestEmail"
+              class="form-control"
+              placeholder="e.g. guestname@example.com"
+              maxlength="80"
+              autocomplete="email"
+            />
+            <p class="form-field-msg">
+              Enter your email to receive your RSVP confirmation receipt.
+            </p>
           </div>
 
           <div class="form-group">
@@ -557,17 +783,56 @@
             <select id="attendance" name="attendance" class="form-control" required>
               <option value="Joyfully Accepts">Joyfully Accepts — Ceremony &amp; Reception</option>
               <option value="Ceremony Only">Attending Ceremony Only (Church of St Teresa)</option>
-              <option value="Reception Only">Attending Reception Only (JW Marriott NCO Club)</option>
+              <option value="Reception Only">Attending Reception Only (JW Marriott NCO Club, Britannia)</option>
               <option value="Regretfully Declines">Regretfully Declines</option>
             </select>
           </div>
 
           <button type="submit" class="rsvp-submit-btn">RSVP Now</button>
-
-          <div class="rsvp-success-msg" id="rsvpSuccessMsg">
-            Thank you for your RSVP! We have recorded your response and look forward to celebrating with you on 22 May 2027.
-          </div>
         </form>
+
+        <div class="rsvp-success-card is-hidden" id="rsvpSuccessCard" role="status" aria-live="polite">
+          <div class="rsvp-success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.5 14.5L11.75 19.75L21.5 9.25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="rsvp-success-title" id="rsvpSuccessTitle">RSVP Confirmed</h3>
+          <p class="rsvp-success-msg" id="rsvpSuccessMsg">
+            Thank you for your RSVP! We have recorded your response and look forward to celebrating with you on 22 May 2027.
+          </p>
+          <p class="rsvp-receipt-note is-hidden" id="rsvpReceiptNote"></p>
+          <p class="rsvp-success-meta">22 May 2027 &nbsp;&bull;&nbsp; Singapore</p>
+
+          <div class="rsvp-concern-area" id="rsvpConcernArea">
+            <button type="button" class="rsvp-concern-toggle-btn" id="rsvpConcernToggleBtn">
+              Submit a Concern
+            </button>
+
+            <form class="rsvp-concern-form is-hidden" id="rsvpConcernForm">
+              <label for="rsvpConcernMessage" class="rsvp-concern-label">
+                Need to correct a detail or share a concern?
+              </label>
+              <textarea
+                id="rsvpConcernMessage"
+                name="concernMessage"
+                rows="3"
+                class="form-control"
+                placeholder="Share any corrections, guest updates, or questions for Mike &amp; Meg..."
+                maxlength="500"
+                required
+              ></textarea>
+              <div class="rsvp-concern-actions">
+                <button type="button" class="rsvp-concern-cancel-btn" id="rsvpConcernCancelBtn">Cancel</button>
+                <button type="submit" class="rsvp-concern-send-btn">Send Concern</button>
+              </div>
+            </form>
+
+            <p class="rsvp-concern-sent is-hidden" id="rsvpConcernSent">
+              Thank you — your message has been recorded for Mike &amp; Meg. We’ll get back to you shortly.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -593,17 +858,17 @@
       <button type="button" class="modal-close-btn" id="closeAttireModalBtn" aria-label="Close Attire Guide">&times;</button>
       <h2 class="script-heading" style="font-size: clamp(2.6rem, 6vw, 4rem);">Attire Lookbook</h2>
       <p style="color: var(--text-muted); margin-top: 0.75rem; letter-spacing: 0.08em;">
-        Dusty Rose • Mauve Pink • Burgundy • Crimson • Deep Wine • Sage Green • Eucalypt • Champagne
+        Dusty Rose • Mauve Pink • Burgundy • Crimson • Deep Wine • Sage Green • Eucalypt
       </p>
 
       <div class="modal-gallery-stack">
         <div class="modal-gallery-item">
           <img src="assets/images/dress-code-1.jpg" alt="Dress Code Sample 1" />
-          <h4>Formal &amp; Semi-Formal Motif Lookbook I</h4>
+          <h4>Chic &amp; Elegant · Modern Semi-Formal Lookbook I</h4>
         </div>
         <div class="modal-gallery-item">
           <img src="assets/images/dress-code-2.jpg" alt="Dress Code Sample 2" />
-          <h4>Formal &amp; Semi-Formal Motif Lookbook II</h4>
+          <h4>Chic &amp; Elegant · Modern Semi-Formal Lookbook II</h4>
         </div>
         <div class="modal-gallery-item">
           <img src="assets/images/dress-code-collage.jpg" alt="Guests Chic &amp; Elegant Sample Outfits" />

@@ -3,10 +3,21 @@
 
   const splashOverlay = document.getElementById('splashOverlay');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
+  const openEnvelopeTextBtn = document.getElementById('openEnvelopeTextBtn');
   const reopenCoverBtn = document.getElementById('reopenCoverBtn');
   const floatingNav = document.getElementById('floatingNav');
+  const reduceSplashMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function openInvitation() {
+  let splashTimers = [];
+  let isEnvelopeAnimating = false;
+
+  function clearSplashTimers() {
+    splashTimers.forEach(function (id) { clearTimeout(id); });
+    splashTimers = [];
+    isEnvelopeAnimating = false;
+  }
+
+  function finishOpenInvitation() {
     if (splashOverlay) {
       splashOverlay.classList.add('opened');
     }
@@ -14,11 +25,42 @@
       floatingNav.classList.remove('hidden');
     }
     document.body.style.overflow = '';
+    isEnvelopeAnimating = false;
+  }
+
+  function openInvitation(instant) {
+    if (!splashOverlay) return;
+    if (instant || reduceSplashMotion) {
+      clearSplashTimers();
+      finishOpenInvitation();
+      return;
+    }
+    if (isEnvelopeAnimating || splashOverlay.classList.contains('opened')) return;
+    isEnvelopeAnimating = true;
+
+    // Step 1: Flip the 3D lace envelope flap open
+    splashOverlay.classList.add('is-opening');
+
+    // Step 2: Once flap crosses 90deg, hand off z-index behind the rising letter
+    splashTimers.push(setTimeout(function () {
+      splashOverlay.classList.add('flap-behind');
+    }, 260));
+
+    // Step 3: Glide the invitation card gracefully up out of the envelope pocket
+    splashTimers.push(setTimeout(function () {
+      splashOverlay.classList.add('letter-rising');
+    }, 360));
+
+    // Step 4: Dissolve seamlessly into the main wedding invitation page
+    splashTimers.push(setTimeout(function () {
+      finishOpenInvitation();
+    }, 1220));
   }
 
   function showCover() {
+    clearSplashTimers();
     if (splashOverlay) {
-      splashOverlay.classList.remove('opened');
+      splashOverlay.classList.remove('opened', 'is-opening', 'flap-behind', 'letter-rising');
     }
     if (floatingNav) {
       floatingNav.classList.add('hidden');
@@ -27,13 +69,17 @@
   }
 
   if (openInvitationBtn) {
-    openInvitationBtn.addEventListener('click', openInvitation);
+    openInvitationBtn.addEventListener('click', function () { openInvitation(false); });
+  }
+
+  if (openEnvelopeTextBtn) {
+    openEnvelopeTextBtn.addEventListener('click', function () { openInvitation(false); });
   }
 
   if (splashOverlay) {
     splashOverlay.addEventListener('click', function (e) {
-      if (e.target === splashOverlay || e.target.classList.contains('splash-tap-hint')) {
-        openInvitation();
+      if (e.target === splashOverlay) {
+        openInvitation(false);
       }
     });
   }
@@ -42,9 +88,9 @@
     reopenCoverBtn.addEventListener('click', showCover);
   }
 
-  // Auto-open if URL has a section hash
+  // Auto-open immediately if URL has a section hash
   if (window.location.hash && window.location.hash !== '#cover') {
-    openInvitation();
+    openInvitation(true);
   }
 
   // =========================================================================
@@ -84,14 +130,14 @@
       prime: true,
       badge: '01 · Principal Sponsors',
       name: 'Ninang',
-      subtitle: 'Formal or Semi-Formal Attire',
-      description: 'Formal or semi-formal attire in <strong>Dusty Pink, Mauve Pink, Burgundy, Crimson, or Champagne</strong>. Elegant gowns or cocktail dresses are encouraged to complement the wedding motif.',
+      subtitle: 'Chic & Elegant · Modern Semi-Formal',
+      description: 'Chic &amp; elegant modern semi-formal attire — elegant gowns, cocktail dresses, or sophisticated evening attire in <strong>Dusty Pink, Mauve Pink, Burgundy, Crimson, or Deep Wine</strong>.',
       palette: [
         { name: 'Dusty Pink', hex: '#D8A1A6' },
         { name: 'Mauve Pink', hex: '#B97A8B' },
         { name: 'Burgundy', hex: '#6B1D2F' },
         { name: 'Crimson', hex: '#8B1E2F' },
-        { name: 'Champagne', hex: '#E8D8C0' }
+        { name: 'Deep Wine', hex: '#4B101E' }
       ],
       slotClass: 'slot-gown',
       items: [
@@ -99,15 +145,15 @@
           role: 'Ninang',
           color: 'Dusty Pink',
           hex: '#D8A1A6',
-          cut: 'Chiffon Cape Gown',
-          img: 'assets/attire/ninang-dusty-pink-cape.png'
+          cut: 'Short-Sleeve Silk',
+          img: 'assets/attire/ninang-dusty-pink-sleeve.png'
         },
         {
           role: 'Ninang',
           color: 'Mauve Pink',
           hex: '#B97A8B',
-          cut: 'Pleated Chiffon',
-          img: 'assets/attire/ninang-mauve-pink.png'
+          cut: 'Long-Sleeve Wrap',
+          img: 'assets/attire/ninang-mauve-wrap.png'
         },
         {
           role: 'Ninang',
@@ -127,96 +173,34 @@
           role: 'Ninang',
           color: 'Crimson',
           hex: '#8B1E2F',
-          cut: 'Velvet Column',
-          img: 'assets/attire/ninang-crimson.png'
+          cut: 'Bolero + Velvet Gown',
+          img: 'assets/attire/ninang-crimson-bolero-set.png'
         },
         {
           role: 'Ninang',
-          color: 'Champagne',
-          hex: '#E6D3B3',
-          cut: 'Short-Sleeve Silk',
-          img: 'assets/attire/ninang-champagne.png'
-        }
-      ]
-    },
-    {
-      id: 'ladies',
-      prime: false,
-      badge: '02 · Guests',
-      name: 'Ladies',
-      subtitle: 'Chic & Elegant · Modern Semi-Formal',
-      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Sage Green, Eucalypt, or Champagne</strong>.',
-      palette: [
-        { name: 'Dusty Rose', hex: '#C98A94' },
-        { name: 'Mauve Pink', hex: '#B37282' },
-        { name: 'Burgundy', hex: '#681827' },
-        { name: 'Crimson', hex: '#8C1D2E' },
-        { name: 'Sage Green', hex: '#9CAF88' },
-        { name: 'Eucalypt', hex: '#5F7153' },
-        { name: 'Champagne', hex: '#E8D8C0' }
-      ],
-      slotClass: 'slot-midi',
-      items: [
-        {
-          role: 'Ladies',
-          color: 'Dusty Rose',
+          color: 'Dusty Pink',
           hex: '#C98A94',
-          cut: 'Cowl Satin Midi',
-          img: 'assets/attire/ladies-dusty-rose.png'
+          cut: 'Cashmere Pashmina',
+          slotClass: 'slot-shawl',
+          img: 'assets/attire/ladies-rose-pashmina.png'
         },
         {
-          role: 'Ladies',
-          color: 'Mauve Pink',
-          hex: '#B37282',
-          cut: 'Pleated Midi',
-          img: 'assets/attire/ladies-mauve.png'
-        },
-        {
-          role: 'Ladies',
+          role: 'Ninang',
           color: 'Burgundy',
-          hex: '#681827',
-          cut: 'Satin Evening Midi',
-          img: 'assets/attire/ladies-burgundy.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Crimson',
-          hex: '#8C1D2E',
-          cut: 'Bias V-Neck Midi',
-          img: 'assets/attire/ladies-crimson.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Sage Green',
-          hex: '#9CAF88',
-          cut: 'Short-Sleeve Dress',
-          slotClass: 'slot-gown',
-          img: 'assets/attire/ladies-sage-sleeve.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Eucalypt',
-          hex: '#5F7153',
-          cut: 'Structured Midi',
-          img: 'assets/attire/ladies-eucalypt.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Champagne & Espresso',
-          hex: '#E8D8C0',
-          cut: 'Blazer + Slip Dress',
-          slotClass: 'slot-gown',
-          img: 'assets/attire/ladies-champagne-blazer-set.png'
+          hex: '#6B1D2F',
+          cut: 'Satin Evening Bolero',
+          slotClass: 'slot-bolero',
+          img: 'assets/attire/ninang-burgundy-bolero.png'
         }
       ]
     },
     {
       id: 'ninong',
       prime: false,
-      badge: '03 · Principal Sponsors',
+      badge: '02 · Principal Sponsors',
       name: 'Ninong',
-      subtitle: 'Formal or Semi-Formal Dark Attire',
-      description: 'Formal or semi-formal attire in <strong>black or other dark colours</strong> (navy blue, charcoal, or deep neutrals).',
+      subtitle: 'Chic & Elegant · Modern Semi-Formal',
+      description: 'Modern suits, tailored blazers, dress shirts, refined knit polos, and smart trousers in <strong>black or other dark colours</strong> (navy blue, charcoal, or deep neutrals).',
       palette: [
         { name: 'Black', hex: '#181818' },
         { name: 'Navy Blue', hex: '#1F2A44' },
@@ -241,10 +225,24 @@
         },
         {
           role: 'Ninong',
+          color: 'Navy Blue',
+          hex: '#1F2A44',
+          cut: 'Linen Dress Shirt',
+          img: 'assets/attire/ninong-navy-shirt.png'
+        },
+        {
+          role: 'Ninong',
           color: 'Charcoal',
           hex: '#3B3E42',
           cut: 'Structured Suit',
           img: 'assets/attire/ninong-charcoal.png'
+        },
+        {
+          role: 'Ninong',
+          color: 'Charcoal',
+          hex: '#3B3E42',
+          cut: 'Fine-Knit Long Polo',
+          img: 'assets/attire/ninong-charcoal-polo.png'
         },
         {
           role: 'Ninong',
@@ -256,17 +254,98 @@
       ]
     },
     {
+      id: 'ladies',
+      prime: false,
+      badge: '03 · Guests',
+      name: 'Ladies',
+      subtitle: 'Chic & Elegant · Modern Semi-Formal',
+      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Sage Green, or Eucalypt</strong>.',
+      palette: [
+        { name: 'Dusty Rose', hex: '#C98A94' },
+        { name: 'Mauve Pink', hex: '#B37282' },
+        { name: 'Burgundy', hex: '#681827' },
+        { name: 'Crimson', hex: '#8C1D2E' },
+        { name: 'Deep Wine', hex: '#4B101E' },
+        { name: 'Sage Green', hex: '#9CAF88' },
+        { name: 'Eucalypt', hex: '#5F7153' }
+      ],
+      slotClass: 'slot-midi',
+      items: [
+        {
+          role: 'Ladies',
+          color: 'Dusty Rose',
+          hex: '#C98A94',
+          cut: 'Cowl Satin Midi',
+          img: 'assets/attire/ladies-dusty-rose.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Mauve Pink',
+          hex: '#B37282',
+          cut: 'Pleated Midi',
+          img: 'assets/attire/ladies-mauve.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Burgundy',
+          hex: '#681827',
+          cut: 'Long-Sleeve Wrap',
+          slotClass: 'slot-gown',
+          img: 'assets/attire/ladies-burgundy-long-sleeve.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Crimson',
+          hex: '#8C1D2E',
+          cut: 'Bias V-Neck Midi',
+          img: 'assets/attire/ladies-crimson.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Sage Green',
+          hex: '#9CAF88',
+          cut: 'Short-Sleeve Dress',
+          slotClass: 'slot-gown',
+          img: 'assets/attire/ladies-sage-sleeve.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Sage Green',
+          hex: '#9CAF88',
+          cut: 'Cropped Bolero',
+          slotClass: 'slot-bolero',
+          img: 'assets/attire/ladies-sage-bolero.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Eucalypt',
+          hex: '#5F7153',
+          cut: 'Structured Midi',
+          img: 'assets/attire/ladies-eucalypt.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Dusty Rose',
+          hex: '#C98A94',
+          cut: 'Cashmere Pashmina',
+          slotClass: 'slot-shawl',
+          img: 'assets/attire/ladies-rose-pashmina.png'
+        }
+      ]
+    },
+    {
       id: 'gentlemen',
       prime: false,
       badge: '04 · Guests',
       name: 'Gentlemen',
       subtitle: 'Chic & Elegant · Modern Semi-Formal',
-      description: 'Modern suits, tailored blazers, dress shirts, and smart trousers in classic dark or refined neutral tones.',
+      description: 'Modern suits, tailored blazers, dress shirts, and smart trousers in <strong>black, charcoal, navy, sage green, or warm neutrals</strong>.',
       palette: [
         { name: 'Jet Black', hex: '#1E1E1E' },
         { name: 'Slate Charcoal', hex: '#4A4F57' },
         { name: 'Modern Navy', hex: '#233554' },
-        { name: 'Warm Neutral', hex: '#9E8E7E' }
+        { name: 'Sage Green', hex: '#9CAF88' },
+        { name: 'Warm Neutral', hex: '#C6B39A' }
       ],
       slotClass: 'slot-suit',
       items: [
@@ -290,6 +369,20 @@
           hex: '#233554',
           cut: 'Smart Blazer',
           img: 'assets/attire/gents-navy.png'
+        },
+        {
+          role: 'Gentlemen',
+          color: 'Modern Navy',
+          hex: '#233554',
+          cut: 'Linen-Knit Polo',
+          img: 'assets/attire/gents-navy-polo.png'
+        },
+        {
+          role: 'Gentlemen',
+          color: 'Sage Green',
+          hex: '#9CAF88',
+          cut: 'Tailored Linen Shirt',
+          img: 'assets/attire/gents-sage-shirt.png'
         },
         {
           role: 'Gentlemen',
@@ -438,14 +531,15 @@
         slots.push(slot);
       });
 
-      // Exact Catenary Curve Geometry + 4-Garments-At-A-Time Sizing on Desktop
+      // Exact Catenary Curve Geometry + 5-Garments-At-A-Time Sizing on Desktop
       function updateWireAndHooks() {
         const vpW = viewport.clientWidth;
         if (vpW >= 768) {
-          // Size every slot so exactly 4 garments display at a time across the rack (matching Ninong & Gentlemen)
-          const trackPad = 64; // 2rem left + 2rem right
-          const gap = 24;      // 1.5rem gap between slots
-          const slotW = Math.max(190, Math.min(280, Math.floor((vpW - trackPad - gap * 3) / 4)));
+          // Size every slot so exactly 5 garments display at a time across every rack
+          const trackPad = 56; // 1.75rem left + 1.75rem right
+          const gap = 18;      // ~1.15rem gap between slots
+          const visibleCount = 5;
+          const slotW = Math.max(132, Math.min(240, Math.floor((vpW - trackPad - gap * (visibleCount - 1)) / visibleCount)));
           slots.forEach(function (slot) {
             slot.style.width = slotW + 'px';
           });
@@ -803,11 +897,24 @@
   // RSVP Form: Origin Toggle, Dynamic Guest List & Messenger Validator
   // =========================================================================
   const rsvpForm = document.getElementById('rsvpForm');
+  const rsvpDeadlineBanner = document.getElementById('rsvpDeadlineBanner');
+  const rsvpSuccessCard = document.getElementById('rsvpSuccessCard');
+  const rsvpSuccessTitle = document.getElementById('rsvpSuccessTitle');
   const rsvpSuccessMsg = document.getElementById('rsvpSuccessMsg');
+  const rsvpReceiptNote = document.getElementById('rsvpReceiptNote');
+  const rsvpConcernToggleBtn = document.getElementById('rsvpConcernToggleBtn');
+  const rsvpConcernForm = document.getElementById('rsvpConcernForm');
+  const rsvpConcernMessage = document.getElementById('rsvpConcernMessage');
+  const rsvpConcernCancelBtn = document.getElementById('rsvpConcernCancelBtn');
+  const rsvpConcernSent = document.getElementById('rsvpConcernSent');
   const rsvpClosedCard = document.getElementById('rsvpClosedCard');
+  let lastSubmittedRsvp = null;
   const outsideSingaporeBlock = document.getElementById('outsideSingaporeBlock');
   const guestCountryInput = document.getElementById('guestCountry');
+  const accommodationRow = document.getElementById('accommodationRow');
   const accommodationTypeSelect = document.getElementById('accommodationType');
+  const accommodationLocationGroup = document.getElementById('accommodationLocationGroup');
+  const accommodationLocationInput = document.getElementById('accommodationLocation');
   const originRadios = document.querySelectorAll('input[name="guestOrigin"]');
 
   // RSVP Availability Enforcement: Open until 28 February 2027, 23:59:59 (Singapore UTC+8)
@@ -817,6 +924,24 @@
   if (isRsvpClosed) {
     if (rsvpForm) rsvpForm.style.display = 'none';
     if (rsvpClosedCard) rsvpClosedCard.classList.remove('is-hidden');
+  }
+
+  function syncAccommodationLocationUI(isOutside) {
+    const isStillPlanning = accommodationTypeSelect && accommodationTypeSelect.value === 'Still Planning';
+    const showLocation = isOutside && !isStillPlanning;
+
+    if (accommodationLocationGroup) {
+      accommodationLocationGroup.classList.toggle('is-hidden', !showLocation);
+    }
+    if (accommodationRow) {
+      accommodationRow.classList.toggle('is-single-col', isStillPlanning);
+    }
+    if (accommodationLocationInput) {
+      accommodationLocationInput.required = showLocation;
+      if (!showLocation) {
+        accommodationLocationInput.value = '';
+      }
+    }
   }
 
   // Origin Toggle: Show Travel & Accommodation ONLY if Outside Singapore
@@ -844,6 +969,17 @@
     if (accommodationTypeSelect && isOutside && accommodationTypeSelect.value === 'Residential') {
       accommodationTypeSelect.value = 'Hotel';
     }
+    syncAccommodationLocationUI(isOutside);
+  }
+
+  if (accommodationTypeSelect) {
+    accommodationTypeSelect.addEventListener('change', function () {
+      let isOutside = false;
+      originRadios.forEach(function (radio) {
+        if (radio.checked && radio.value === 'Outside Singapore') isOutside = true;
+      });
+      syncAccommodationLocationUI(isOutside);
+    });
   }
 
   if (originRadios.length) {
@@ -853,10 +989,21 @@
     syncGuestOriginUI();
   }
 
-  // Dynamic Guest List with 60-character limit
+  // Dynamic Guest List with 60-character limit (max 4 entries)
   const guestList = document.getElementById('guestList');
   const addGuestBtn = document.getElementById('addGuestBtn');
-  const MAX_GUESTS = 6;
+  const MAX_GUESTS = 4;
+
+  function syncAddGuestBtn() {
+    if (!addGuestBtn || !guestList) return;
+    const count = guestList.querySelectorAll('.guest-input-row').length;
+    const isMax = count >= MAX_GUESTS;
+    addGuestBtn.disabled = isMax;
+    addGuestBtn.classList.toggle('is-maxed', isMax);
+    addGuestBtn.innerHTML = isMax
+      ? 'Maximum of 4 Guests Reached'
+      : '<span class="plus-icon">+</span> Add Another Person';
+  }
 
   function bindCharCounter(row) {
     const input = row.querySelector('.guest-name-input');
@@ -874,13 +1021,14 @@
   if (guestList) {
     const initialRows = guestList.querySelectorAll('.guest-input-row');
     initialRows.forEach(bindCharCounter);
+    syncAddGuestBtn();
   }
 
   if (addGuestBtn && guestList) {
     addGuestBtn.addEventListener('click', function () {
       const currentRows = guestList.querySelectorAll('.guest-input-row');
       if (currentRows.length >= MAX_GUESTS) {
-        alert('You can add up to ' + MAX_GUESTS + ' guests per response.');
+        syncAddGuestBtn();
         return;
       }
 
@@ -894,7 +1042,11 @@
           '<input type="text" name="guestName" class="form-control guest-name-input" placeholder="Guest ' + nextNum + ' full name" maxlength="60" required />' +
           '<span class="char-count">0/60</span>' +
         '</div>' +
-        '<button type="button" class="remove-guest-btn" aria-label="Remove guest ' + nextNum + '">&times;</button>';
+        '<button type="button" class="remove-guest-btn" title="Remove guest" aria-label="Remove guest ' + nextNum + '">' +
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+            '<path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />' +
+          '</svg>' +
+        '</button>';
 
       const removeBtn = newRow.querySelector('.remove-guest-btn');
       removeBtn.addEventListener('click', function () {
@@ -909,10 +1061,12 @@
             inp.placeholder = 'Guest ' + (idx + 1) + ' full name';
           }
         });
+        syncAddGuestBtn();
       });
 
       guestList.appendChild(newRow);
       bindCharCounter(newRow);
+      syncAddGuestBtn();
       newRow.querySelector('.guest-name-input').focus();
     });
   }
@@ -949,7 +1103,7 @@
 
     return {
       valid: false,
-      msg: 'Please enter a valid Facebook name (e.g. Maria Santos) or Messenger link (e.g. m.me/mariasantos).'
+      msg: 'Please enter a valid Facebook name (e.g. Guest Name) or Messenger link (e.g. m.me/guestname).'
     };
   }
 
@@ -1019,6 +1173,8 @@
       const origin = formData.get('guestOrigin') || 'From Singapore';
       const isOutside = origin === 'Outside Singapore';
 
+      const guestEmailVal = (formData.get('guestEmail') || '').trim();
+
       const entry = {
         origin: origin,
         country: isOutside ? (formData.get('guestCountry') || '') : 'Singapore',
@@ -1029,10 +1185,11 @@
         primaryName: guestNames[0],
         additionalGuests: guestNames.slice(1),
         messengerName: (formData.get('messengerName') || '').trim(),
-        contact: (formData.get('guestEmail') || '').trim(),
+        email: guestEmailVal,
         attendance: formData.get('attendance'),
         submittedAt: new Date().toISOString()
       };
+      lastSubmittedRsvp = entry;
 
       try {
         const existing = JSON.parse(localStorage.getItem('mike_meg_rsvps') || '[]');
@@ -1042,11 +1199,31 @@
         // Ignore storage errors in private browsing
       }
 
-      if (rsvpSuccessMsg) {
-        rsvpSuccessMsg.style.display = 'block';
-        rsvpSuccessMsg.textContent =
-          'Thank you, ' + guestNames.join(' & ') + '! Your RSVP has been confirmed for 22 May 2027. We look forward to celebrating with you!';
+      const isDeclining = entry.attendance === 'Regretfully Declines';
+
+      if (rsvpSuccessTitle) {
+        rsvpSuccessTitle.textContent = isDeclining ? 'Response Received' : 'RSVP Confirmed';
       }
+      if (rsvpSuccessMsg) {
+        rsvpSuccessMsg.textContent = isDeclining
+          ? 'Thank you, ' + guestNames.join(' & ') + ', for letting us know. We will miss having you with us on 22 May 2027, and we are so grateful for your warm wishes.'
+          : 'Thank you, ' + guestNames.join(' & ') + '! Your RSVP has been confirmed for 22 May 2027. We look forward to celebrating with you!';
+      }
+      if (rsvpReceiptNote) {
+        if (guestEmailVal) {
+          rsvpReceiptNote.textContent = '';
+          rsvpReceiptNote.appendChild(document.createTextNode('A confirmation receipt will be sent to '));
+          const emailStrong = document.createElement('strong');
+          emailStrong.textContent = guestEmailVal;
+          rsvpReceiptNote.appendChild(emailStrong);
+          rsvpReceiptNote.appendChild(document.createTextNode('.'));
+          rsvpReceiptNote.classList.remove('is-hidden');
+        } else {
+          rsvpReceiptNote.textContent = '';
+          rsvpReceiptNote.classList.add('is-hidden');
+        }
+      }
+
       rsvpForm.reset();
       syncGuestOriginUI();
 
@@ -1069,6 +1246,68 @@
       if (messengerFeedback) {
         messengerFeedback.className = 'form-field-msg';
         messengerFeedback.textContent = 'Please enter your Facebook display name or Messenger link (2–60 characters).';
+      }
+
+      // Replace the form and deadline banner with the confirmation card (preventing duplicate RSVP entries)
+      rsvpForm.classList.add('is-hidden');
+      if (rsvpDeadlineBanner) {
+        rsvpDeadlineBanner.classList.add('is-hidden');
+      }
+      if (rsvpSuccessCard) {
+        rsvpSuccessCard.classList.remove('is-hidden');
+        rsvpSuccessCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
+  // Post-RSVP Concern / Change Request Handler
+  if (rsvpConcernToggleBtn && rsvpConcernForm) {
+    rsvpConcernToggleBtn.addEventListener('click', function () {
+      rsvpConcernToggleBtn.classList.add('is-hidden');
+      rsvpConcernForm.classList.remove('is-hidden');
+      if (rsvpConcernSent) rsvpConcernSent.classList.add('is-hidden');
+      if (rsvpConcernMessage) rsvpConcernMessage.focus();
+    });
+  }
+
+  if (rsvpConcernCancelBtn && rsvpConcernForm && rsvpConcernToggleBtn) {
+    rsvpConcernCancelBtn.addEventListener('click', function () {
+      rsvpConcernForm.reset();
+      rsvpConcernForm.classList.add('is-hidden');
+      rsvpConcernToggleBtn.classList.remove('is-hidden');
+    });
+  }
+
+  if (rsvpConcernForm) {
+    rsvpConcernForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const message = rsvpConcernMessage ? rsvpConcernMessage.value.trim() : '';
+      if (!message) {
+        if (rsvpConcernMessage) rsvpConcernMessage.focus();
+        return;
+      }
+
+      const concernEntry = {
+        primaryName: lastSubmittedRsvp ? lastSubmittedRsvp.primaryName : '',
+        guestNames: lastSubmittedRsvp ? lastSubmittedRsvp.guestNames : [],
+        messengerName: lastSubmittedRsvp ? lastSubmittedRsvp.messengerName : '',
+        email: lastSubmittedRsvp ? lastSubmittedRsvp.email : '',
+        message: message,
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        const existingConcerns = JSON.parse(localStorage.getItem('mike_meg_rsvp_concerns') || '[]');
+        existingConcerns.push(concernEntry);
+        localStorage.setItem('mike_meg_rsvp_concerns', JSON.stringify(existingConcerns));
+      } catch (_) {
+        // Ignore storage errors in private browsing
+      }
+
+      rsvpConcernForm.reset();
+      rsvpConcernForm.classList.add('is-hidden');
+      if (rsvpConcernSent) {
+        rsvpConcernSent.classList.remove('is-hidden');
       }
     });
   }
