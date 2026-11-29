@@ -1238,7 +1238,13 @@
   const rsvpConcernCancelBtn = document.getElementById('rsvpConcernCancelBtn');
   const rsvpConcernSent = document.getElementById('rsvpConcernSent');
   const rsvpClosedCard = document.getElementById('rsvpClosedCard');
+  const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+  const rsvpSubmitError = document.getElementById('rsvpSubmitError');
+  const rsvpConcernSendBtn = document.getElementById('rsvpConcernSendBtn');
+  const rsvpConcernError = document.getElementById('rsvpConcernError');
   let lastSubmittedRsvp = null;
+  let isSubmittingRsvp = false;
+  let isSubmittingConcern = false;
   const outsideSingaporeBlock = document.getElementById('outsideSingaporeBlock');
   const guestCountryInput = document.getElementById('guestCountry');
   const accommodationRow = document.getElementById('accommodationRow');
@@ -1247,13 +1253,33 @@
   const accommodationLocationInput = document.getElementById('accommodationLocation');
   const originRadios = document.querySelectorAll('input[name="guestOrigin"]');
 
+  function applyRsvpAvailabilityUI(isClosed) {
+    if (rsvpForm) {
+      rsvpForm.style.display = isClosed ? 'none' : '';
+    }
+    if (rsvpClosedCard) {
+      rsvpClosedCard.classList.toggle('is-hidden', !isClosed);
+    }
+  }
+
   // RSVP Availability Enforcement: Open until 28 February 2027, 23:59:59 (Singapore UTC+8)
   const RSVP_DEADLINE = new Date('2027-02-28T23:59:59+08:00').getTime();
-  const isRsvpClosed = Date.now() > RSVP_DEADLINE;
+  applyRsvpAvailabilityUI(Date.now() > RSVP_DEADLINE);
 
-  if (isRsvpClosed) {
-    if (rsvpForm) rsvpForm.style.display = 'none';
-    if (rsvpClosedCard) rsvpClosedCard.classList.remove('is-hidden');
+  // Sync live RSVP availability from backend (supports manual admin open/close toggle)
+  if (typeof window.fetch === 'function') {
+    fetch('/api/status')
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (status) {
+        if (status && typeof status.isOpen === 'boolean') {
+          applyRsvpAvailabilityUI(!status.isOpen);
+        }
+      })
+      .catch(function () {
+        // Keep client deadline fallback when running offline/static
+      });
   }
 
   function syncAccommodationLocationUI(isOutside) {
@@ -1467,10 +1493,24 @@
     });
   }
 
+  function showFormError(el, msg) {
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('is-hidden');
+    } else {
+      el.textContent = '';
+      el.classList.add('is-hidden');
+    }
+  }
+
   // Form Submit Handler
   if (rsvpForm) {
-    rsvpForm.addEventListener('submit', function (e) {
+    rsvpForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (isSubmittingRsvp) return;
+
+      showFormError(rsvpSubmitError, '');
 
       // Enforce Messenger validation on submit
       const isMessengerOk = messengerInput ? validateMessenger(messengerInput.value).valid : true;
@@ -1495,7 +1535,7 @@
       });
 
       if (!guestNames.length) {
-        alert('Please enter at least one guest name.');
+        showFormError(rsvpSubmitError, 'Please enter at least one guest full name.');
         return;
       }
 
@@ -1519,6 +1559,41 @@
         attendance: formData.get('attendance'),
         submittedAt: new Date().toISOString()
       };
+
+      isSubmittingRsvp = true;
+      if (rsvpSubmitBtn) {
+        rsvpSubmitBtn.disabled = true;
+        rsvpSubmitBtn.textContent = 'Sending RSVP...';
+      }
+
+      let apiData = null;
+      try {
+        const res = await fetch('/api/rsvp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+        apiData = await res.json().catch(function () {
+          return null;
+        });
+
+        if (!res.ok || !apiData || !apiData.ok) {
+          const errMsg = (apiData && apiData.error) || 'Unable to submit your RSVP right now. Please try again in a moment.';
+          showFormError(rsvpSubmitError, errMsg);
+          return;
+        }
+      } catch (_) {
+        showFormError(rsvpSubmitError, 'Connection issue while saving your RSVP. Please check your internet connection and try again.');
+        return;
+      } finally {
+        isSubmittingRsvp = false;
+        if (rsvpSubmitBtn) {
+          rsvpSubmitBtn.disabled = false;
+          rsvpSubmitBtn.textContent = 'RSVP Now';
+        }
+      }
+
+      entry.id = apiData.rsvpId || null;
       lastSubmittedRsvp = entry;
 
       try {
@@ -1542,7 +1617,10 @@
       if (rsvpReceiptNote) {
         if (guestEmailVal) {
           rsvpReceiptNote.textContent = '';
-          rsvpReceiptNote.appendChild(document.createTextNode('A confirmation receipt will be sent to '));
+          const receiptPrefix = apiData.emailSent
+            ? 'A confirmation receipt has been sent to '
+            : 'Your confirmation email address has been saved: ';
+          rsvpReceiptNote.appendChild(document.createTextNode(receiptPrefix));
           const emailStrong = document.createElement('strong');
           emailStrong.textContent = guestEmailVal;
           rsvpReceiptNote.appendChild(emailStrong);
@@ -1596,6 +1674,7 @@
       rsvpConcernToggleBtn.classList.add('is-hidden');
       rsvpConcernForm.classList.remove('is-hidden');
       if (rsvpConcernSent) rsvpConcernSent.classList.add('is-hidden');
+      showFormError(rsvpConcernError, '');
       if (rsvpConcernMessage) rsvpConcernMessage.focus();
     });
   }
@@ -1603,14 +1682,18 @@
   if (rsvpConcernCancelBtn && rsvpConcernForm && rsvpConcernToggleBtn) {
     rsvpConcernCancelBtn.addEventListener('click', function () {
       rsvpConcernForm.reset();
+      showFormError(rsvpConcernError, '');
       rsvpConcernForm.classList.add('is-hidden');
       rsvpConcernToggleBtn.classList.remove('is-hidden');
     });
   }
 
   if (rsvpConcernForm) {
-    rsvpConcernForm.addEventListener('submit', function (e) {
+    rsvpConcernForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (isSubmittingConcern) return;
+
+      showFormError(rsvpConcernError, '');
       const message = rsvpConcernMessage ? rsvpConcernMessage.value.trim() : '';
       if (!message) {
         if (rsvpConcernMessage) rsvpConcernMessage.focus();
@@ -1618,6 +1701,7 @@
       }
 
       const concernEntry = {
+        rsvpId: lastSubmittedRsvp ? lastSubmittedRsvp.id : null,
         primaryName: lastSubmittedRsvp ? lastSubmittedRsvp.primaryName : '',
         guestNames: lastSubmittedRsvp ? lastSubmittedRsvp.guestNames : [],
         messengerName: lastSubmittedRsvp ? lastSubmittedRsvp.messengerName : '',
@@ -1625,6 +1709,37 @@
         message: message,
         submittedAt: new Date().toISOString()
       };
+
+      isSubmittingConcern = true;
+      if (rsvpConcernSendBtn) {
+        rsvpConcernSendBtn.disabled = true;
+        rsvpConcernSendBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const res = await fetch('/api/concerns', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(concernEntry)
+        });
+        const data = await res.json().catch(function () {
+          return null;
+        });
+
+        if (!res.ok || !data || !data.ok) {
+          showFormError(rsvpConcernError, (data && data.error) || 'Unable to send your message right now. Please try again.');
+          return;
+        }
+      } catch (_) {
+        showFormError(rsvpConcernError, 'Connection issue while sending your concern. Please try again.');
+        return;
+      } finally {
+        isSubmittingConcern = false;
+        if (rsvpConcernSendBtn) {
+          rsvpConcernSendBtn.disabled = false;
+          rsvpConcernSendBtn.textContent = 'Send Concern';
+        }
+      }
 
       try {
         const existingConcerns = JSON.parse(localStorage.getItem('mike_meg_rsvp_concerns') || '[]');

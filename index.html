@@ -893,7 +893,9 @@
             </select>
           </div>
 
-          <button type="submit" class="rsvp-submit-btn">RSVP Now</button>
+          <p class="rsvp-submit-error is-hidden" id="rsvpSubmitError" role="alert"></p>
+
+          <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">RSVP Now</button>
         </form>
 
         <div class="rsvp-success-card is-hidden" id="rsvpSuccessCard" role="status" aria-live="polite">
@@ -927,9 +929,10 @@
                 maxlength="500"
                 required
               ></textarea>
+              <p class="rsvp-submit-error is-hidden" id="rsvpConcernError" role="alert"></p>
               <div class="rsvp-concern-actions">
                 <button type="button" class="rsvp-concern-cancel-btn" id="rsvpConcernCancelBtn">Cancel</button>
-                <button type="submit" class="rsvp-concern-send-btn">Send Concern</button>
+                <button type="submit" class="rsvp-concern-send-btn" id="rsvpConcernSendBtn">Send Concern</button>
               </div>
             </form>
 
