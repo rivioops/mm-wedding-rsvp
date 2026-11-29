@@ -145,8 +145,8 @@
           role: 'Ninang',
           color: 'Dusty Pink',
           hex: '#D8A1A6',
-          cut: 'Short-Sleeve Silk',
-          img: 'assets/attire/ninang-dusty-pink-sleeve.png'
+          cut: 'Short-Sleeve Gown',
+          img: 'assets/attire/ninang-dusty-pink-short-sleeve.png'
         },
         {
           role: 'Ninang',
@@ -159,8 +159,8 @@
           role: 'Ninang',
           color: 'Burgundy',
           hex: '#6B1D2F',
-          cut: 'Short-Sleeve Gown',
-          img: 'assets/attire/ninang-burgundy-sleeve.png'
+          cut: 'Long-Sleeve Wrap',
+          img: 'assets/attire/ladies-burgundy-long-sleeve.png'
         },
         {
           role: 'Ninang',
@@ -220,15 +220,22 @@
           role: 'Ninong',
           color: 'Navy Blue',
           hex: '#1F2A44',
-          cut: 'Midnight Suit',
-          img: 'assets/attire/ninong-navy.png'
+          cut: 'Linen Dress Shirt',
+          img: 'assets/attire/ninong-navy-shirt.png'
         },
         {
           role: 'Ninong',
           color: 'Navy Blue',
           hex: '#1F2A44',
-          cut: 'Linen Dress Shirt',
-          img: 'assets/attire/ninong-navy-shirt.png'
+          cut: 'Midnight Suit',
+          img: 'assets/attire/ninong-navy.png'
+        },
+        {
+          role: 'Ninong',
+          color: 'Charcoal',
+          hex: '#3B3E42',
+          cut: 'Fine-Knit Polo',
+          img: 'assets/attire/ninong-charcoal-polo.png'
         },
         {
           role: 'Ninong',
@@ -239,10 +246,10 @@
         },
         {
           role: 'Ninong',
-          color: 'Charcoal',
-          hex: '#3B3E42',
-          cut: 'Fine-Knit Long Polo',
-          img: 'assets/attire/ninong-charcoal-polo.png'
+          color: 'Deep Neutral',
+          hex: '#4B3D33',
+          cut: 'Short-Sleeve Polo',
+          img: 'assets/attire/ninong-espresso-polo.png'
         },
         {
           role: 'Ninong',
@@ -259,18 +266,26 @@
       badge: '03 · Guests',
       name: 'Ladies',
       subtitle: 'Chic & Elegant · Modern Semi-Formal',
-      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Sage Green, or Eucalypt</strong>.',
+      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Eucalypt, or Sage Green</strong>.',
       palette: [
         { name: 'Dusty Rose', hex: '#C98A94' },
         { name: 'Mauve Pink', hex: '#B37282' },
         { name: 'Burgundy', hex: '#681827' },
         { name: 'Crimson', hex: '#8C1D2E' },
         { name: 'Deep Wine', hex: '#4B101E' },
-        { name: 'Sage Green', hex: '#9CAF88' },
-        { name: 'Eucalypt', hex: '#5F7153' }
+        { name: 'Eucalypt', hex: '#5F7153' },
+        { name: 'Sage Green', hex: '#9CAF88' }
       ],
       slotClass: 'slot-midi',
       items: [
+        {
+          role: 'Ladies',
+          color: 'Dusty Rose',
+          hex: '#C98A94',
+          cut: 'Cashmere Pashmina',
+          slotClass: 'slot-shawl',
+          img: 'assets/attire/ladies-rose-pashmina.png'
+        },
         {
           role: 'Ladies',
           color: 'Dusty Rose',
@@ -289,9 +304,9 @@
           role: 'Ladies',
           color: 'Burgundy',
           hex: '#681827',
-          cut: 'Long-Sleeve Wrap',
+          cut: 'Short-Sleeve Gown',
           slotClass: 'slot-gown',
-          img: 'assets/attire/ladies-burgundy-long-sleeve.png'
+          img: 'assets/attire/ninang-burgundy-sleeve.png'
         },
         {
           role: 'Ladies',
@@ -299,6 +314,13 @@
           hex: '#8C1D2E',
           cut: 'Bias V-Neck Midi',
           img: 'assets/attire/ladies-crimson.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Eucalypt',
+          hex: '#5F7153',
+          cut: 'Structured Midi',
+          img: 'assets/attire/ladies-eucalypt.png'
         },
         {
           role: 'Ladies',
@@ -315,21 +337,6 @@
           cut: 'Cropped Bolero',
           slotClass: 'slot-bolero',
           img: 'assets/attire/ladies-sage-bolero.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Eucalypt',
-          hex: '#5F7153',
-          cut: 'Structured Midi',
-          img: 'assets/attire/ladies-eucalypt.png'
-        },
-        {
-          role: 'Ladies',
-          color: 'Dusty Rose',
-          hex: '#C98A94',
-          cut: 'Cashmere Pashmina',
-          slotClass: 'slot-shawl',
-          img: 'assets/attire/ladies-rose-pashmina.png'
         }
       ]
     },
@@ -353,22 +360,15 @@
           role: 'Gentlemen',
           color: 'Jet Black',
           hex: '#1E1E1E',
-          cut: 'Modern Slim Suit',
-          img: 'assets/attire/gents-black.png'
+          cut: 'Linen Dress Shirt',
+          img: 'assets/attire/gents-black-linen-shirt.png'
         },
         {
           role: 'Gentlemen',
           color: 'Slate Charcoal',
           hex: '#4A4F57',
-          cut: 'Tailored Blazer',
-          img: 'assets/attire/gents-charcoal.png'
-        },
-        {
-          role: 'Gentlemen',
-          color: 'Modern Navy',
-          hex: '#233554',
-          cut: 'Smart Blazer',
-          img: 'assets/attire/gents-navy.png'
+          cut: 'Relaxed Linen Blazer',
+          img: 'assets/attire/gents-charcoal-relaxed.png'
         },
         {
           role: 'Gentlemen',
@@ -379,10 +379,31 @@
         },
         {
           role: 'Gentlemen',
+          color: 'Modern Navy',
+          hex: '#233554',
+          cut: 'Linen-Knit Blazer',
+          img: 'assets/attire/gents-navy-relaxed.png'
+        },
+        {
+          role: 'Gentlemen',
           color: 'Sage Green',
           hex: '#9CAF88',
-          cut: 'Tailored Linen Shirt',
+          cut: 'Short-Sleeve Polo',
+          img: 'assets/attire/gents-sage-polo.png'
+        },
+        {
+          role: 'Gentlemen',
+          color: 'Sage Green',
+          hex: '#9CAF88',
+          cut: 'Linen Dress Shirt',
           img: 'assets/attire/gents-sage-shirt.png'
+        },
+        {
+          role: 'Gentlemen',
+          color: 'Warm Neutral',
+          hex: '#9E8E7E',
+          cut: 'Short-Sleeve Linen',
+          img: 'assets/attire/gents-taupe-short-sleeve.png'
         },
         {
           role: 'Gentlemen',
