@@ -1,3 +1,6 @@
 .DS_Store
 assets/photos/
-
+node_modules/
+.env
+.env.local
+.vercel
