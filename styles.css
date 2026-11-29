@@ -2476,7 +2476,7 @@ button {
   background-image: url('assets/media/paper-seamless.png');
   background-size: 512px auto;
   color: var(--burgundy-primary);
-  padding: 7.5rem 1.5rem 8.5rem;
+  padding: 7.5rem 1.5rem 5.5rem;
 }
 
 .kindly-note-section .script-heading {
@@ -2534,13 +2534,51 @@ button {
 }
 
 /* ==========================================================================
+   Arched Stationery Transition (Reminders -> RSVP)
+   ========================================================================== */
+.rsvp-arch-transition {
+  position: relative;
+  width: 100%;
+  height: clamp(64px, 7vw, 104px);
+  background-color: var(--cream-warm);
+  background-image: url('assets/media/paper-seamless.png');
+  background-size: 512px auto;
+  margin-bottom: -1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rsvp-arch-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rsvp-arch-ornament {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: clamp(92px, 11vw, 124px);
+  height: auto;
+  filter: drop-shadow(0 3px 8px rgba(24, 3, 8, 0.25));
+}
+
+.rsvp-arch-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
    Section 8: RSVP & Footer ("See you!")
    ========================================================================== */
 .rsvp-section {
   position: relative;
   background: linear-gradient(180deg, #3d0c14 0%, #2b060c 100%);
   color: var(--cream-light);
-  padding: 7.5rem 1.5rem 6.5rem;
+  padding: 5.5rem 1.5rem 6.5rem;
   text-align: center;
   overflow: hidden;
 }
