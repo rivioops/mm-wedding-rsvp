@@ -9,34 +9,44 @@
   const loginError = document.getElementById('loginError');
   const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 
-  const rsvpModeSelect = document.getElementById('rsvpModeSelect');
+  const openSettingsBtn = document.getElementById('openSettingsBtn');
+  const statusDot = document.getElementById('statusDot');
+  const statusShortLabel = document.getElementById('statusShortLabel');
   const refreshBtn = document.getElementById('refreshBtn');
   const logoutBtn = document.getElementById('logoutBtn');
-  const statusDot = document.getElementById('statusDot');
-  const statusText = document.getElementById('statusText');
 
   const kpiAttending = document.getElementById('kpiAttending');
-  const kpiParties = document.getElementById('kpiParties');
-  const kpiCeremony = document.getElementById('kpiCeremony');
-  const kpiReception = document.getElementById('kpiReception');
-  const kpiOverseas = document.getElementById('kpiOverseas');
-  const kpiOverseasParties = document.getElementById('kpiOverseasParties');
+  const kpiVenueSplit = document.getElementById('kpiVenueSplit');
   const kpiDeclined = document.getElementById('kpiDeclined');
   const kpiDeclinedParties = document.getElementById('kpiDeclinedParties');
+  const kpiOverseas = document.getElementById('kpiOverseas');
+  const kpiOverseasParties = document.getElementById('kpiOverseasParties');
   const kpiConcerns = document.getElementById('kpiConcerns');
-  const kpiConcernsBtn = document.getElementById('kpiConcernsBtn');
+  const kpiConcernsSub = document.getElementById('kpiConcernsSub');
+  const summaryMessageDot = document.getElementById('summaryMessageDot');
+
+  const summaryComingBtn = document.getElementById('summaryComingBtn');
+  const summaryDeclinedBtn = document.getElementById('summaryDeclinedBtn');
+  const summaryOverseasBtn = document.getElementById('summaryOverseasBtn');
+  const summaryMessagesBtn = document.getElementById('summaryMessagesBtn');
 
   const tabRsvpCount = document.getElementById('tabRsvpCount');
   const tabConcernCount = document.getElementById('tabConcernCount');
-  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabButtons = document.querySelectorAll('.seg-tab');
   const rsvpsPanel = document.getElementById('rsvpsPanel');
   const concernsPanel = document.getElementById('concernsPanel');
   const searchInput = document.getElementById('searchInput');
 
-  const rsvpFilterPills = document.querySelectorAll('#rsvpFilterPills .filter-pill');
-  const concernFilterPills = document.querySelectorAll('#concernFilterPills .filter-pill');
+  const rsvpFilterPills = document.querySelectorAll('#rsvpFilterPills .filter-chip');
+  const concernFilterPills = document.querySelectorAll('#concernFilterPills .filter-chip');
+  const rsvpListCaption = document.getElementById('rsvpListCaption');
   const rsvpsList = document.getElementById('rsvpsList');
   const concernsList = document.getElementById('concernsList');
+
+  // RSVP Settings Modal
+  const settingsModalBackdrop = document.getElementById('settingsModalBackdrop');
+  const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+  const modeOptionCards = document.querySelectorAll('#modeOptions .mode-option-card');
 
   // Edit Modal
   const editModalBackdrop = document.getElementById('editModalBackdrop');
@@ -90,7 +100,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toastEl.classList.add('is-hidden');
-    }, 2800);
+    }, 2600);
   }
 
   function escapeHtml(str) {
@@ -102,17 +112,17 @@
       .replace(/'/g, '&#39;');
   }
 
-  function formatSgt(isoString) {
+  function formatFriendlyDate(isoString) {
     if (!isoString) return '';
     try {
       return new Date(isoString).toLocaleString('en-SG', {
         timeZone: 'Asia/Singapore',
-        year: 'numeric',
         month: 'short',
         day: 'numeric',
-        hour: '2-digit',
+        year: 'numeric',
+        hour: 'numeric',
         minute: '2-digit'
-      }) + ' SGT';
+      });
     } catch (_) {
       return isoString;
     }
@@ -135,41 +145,73 @@
     dashboardShell.classList.toggle('is-hidden', view !== 'dashboard');
   }
 
-  function attendanceBadgeClass(att) {
-    if (att === 'Joyfully Accepts') return 'badge-accept';
-    if (att === 'Regretfully Declines') return 'badge-decline';
-    return 'badge-partial';
+  function friendlyAttendanceLabel(attendance, guestCount) {
+    const people = guestCount === 1 ? '1 guest' : guestCount + ' guests';
+    if (attendance === 'Joyfully Accepts') return 'Coming · ' + people;
+    if (attendance === 'Ceremony Only') return 'Ceremony Only · ' + people;
+    if (attendance === 'Reception Only') return 'Reception Only · ' + people;
+    return 'Can’t Make It';
+  }
+
+  function attendancePillClass(attendance) {
+    if (attendance === 'Joyfully Accepts') return 'pill-coming';
+    if (attendance === 'Regretfully Declines') return 'pill-decline';
+    return 'pill-partial';
+  }
+
+  function setRsvpFilter(nextFilter) {
+    state.rsvpFilter = nextFilter;
+    rsvpFilterPills.forEach(function (pill) {
+      pill.classList.toggle('is-active', pill.dataset.filter === nextFilter);
+    });
+    renderRsvpList();
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    tabButtons.forEach(function (btn) {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    rsvpsPanel.classList.toggle('is-hidden', tabName !== 'rsvps');
+    concernsPanel.classList.toggle('is-hidden', tabName !== 'concerns');
   }
 
   function renderDashboard() {
     const s = state.stats || {};
     kpiAttending.textContent = String(s.attendingGuests || 0);
-    kpiParties.textContent = (s.attendingParties || 0) + ' attending parties (' + (s.totalParties || 0) + ' total)';
-    kpiCeremony.textContent = String(s.ceremonyGuests || 0);
-    kpiReception.textContent = String(s.receptionGuests || 0);
-    kpiOverseas.textContent = String(s.overseasGuests || 0);
-    kpiOverseasParties.textContent = (s.overseasParties || 0) + ' overseas parties';
+    kpiVenueSplit.textContent =
+      (s.ceremonyGuests || 0) + ' Ceremony · ' + (s.receptionGuests || 0) + ' Reception';
+
     kpiDeclined.textContent = String(s.declinedGuests || 0);
-    kpiDeclinedParties.textContent = (s.decliningParties || 0) + ' declined parties';
-    kpiConcerns.textContent = String(s.openConcerns || 0);
+    const declParties = s.decliningParties || 0;
+    kpiDeclinedParties.textContent = declParties === 1 ? '1 reply' : declParties + ' replies';
+
+    kpiOverseas.textContent = String(s.overseasGuests || 0);
+    const ovParties = s.overseasParties || 0;
+    kpiOverseasParties.textContent = ovParties === 1 ? '1 travelling group' : ovParties + ' travelling groups';
+
+    const openMsg = s.openConcerns || 0;
+    kpiConcerns.textContent = String(openMsg);
+    kpiConcernsSub.textContent = openMsg > 0
+      ? (openMsg === 1 ? '1 needs attention' : openMsg + ' need attention')
+      : 'All caught up';
+    summaryMessageDot.classList.toggle('is-hidden', openMsg === 0);
 
     tabRsvpCount.textContent = String(state.rsvps.length);
-    tabConcernCount.textContent = String(s.openConcerns || 0);
-    tabConcernCount.classList.toggle('has-open', (s.openConcerns || 0) > 0);
+    tabConcernCount.textContent = String(openMsg);
+    tabConcernCount.classList.toggle('has-open', openMsg > 0);
 
     if (state.rsvpStatus) {
-      rsvpModeSelect.value = state.rsvpStatus.mode || 'auto';
       const isOpen = Boolean(state.rsvpStatus.isOpen);
+      const mode = state.rsvpStatus.mode || 'auto';
       statusDot.classList.toggle('is-closed', !isOpen);
-      if (state.rsvpStatus.mode === 'force_open') {
-        statusText.textContent = 'RSVP Form is Manually Open (override active)';
-      } else if (state.rsvpStatus.mode === 'force_closed') {
-        statusText.textContent = 'RSVP Form is Manually Closed (guests see closure notice)';
-      } else {
-        statusText.textContent = isOpen
-          ? 'RSVP Form is Open (Auto-closes 28 February 2027, 11:59 PM SGT)'
-          : 'RSVP Form is Closed (Deadline passed)';
-      }
+      statusShortLabel.textContent = isOpen ? 'RSVP Open' : 'RSVP Closed';
+
+      modeOptionCards.forEach(function (card) {
+        card.classList.toggle('is-selected', card.dataset.mode === mode);
+      });
     }
 
     renderRsvpList();
@@ -186,10 +228,6 @@
       if (filter === 'Reception Only' && r.attendance !== 'Reception Only') return false;
       if (filter === 'Regretfully Declines' && r.attendance !== 'Regretfully Declines') return false;
       if (filter === 'overseas' && r.origin !== 'Outside Singapore') return false;
-      if (filter === 'concerns') {
-        const hasOpen = (r.concerns || []).some(function (c) { return c.status === 'open'; });
-        if (!hasOpen) return false;
-      }
 
       if (!q) return true;
       const haystack = [
@@ -206,68 +244,103 @@
       return haystack.includes(q);
     });
 
+    const totalPeopleShown = filtered.reduce(function (sum, r) {
+      return sum + (Number(r.guest_count) || 1);
+    }, 0);
+
+    if (rsvpListCaption) {
+      if (!state.rsvps.length) {
+        rsvpListCaption.textContent = '';
+      } else {
+        rsvpListCaption.textContent =
+          'Showing ' + filtered.length + (filtered.length === 1 ? ' reply' : ' replies') +
+          ' (' + totalPeopleShown + (totalPeopleShown === 1 ? ' person' : ' people') + ')';
+      }
+    }
+
     if (!filtered.length) {
-      rsvpsList.innerHTML = '<div class="empty-state">No RSVP entries match your current filter.</div>';
+      rsvpsList.innerHTML =
+        '<div class="empty-state">' +
+          '<p class="empty-state-title">' + (state.rsvps.length ? 'No matching guests found' : 'No replies yet') + '</p>' +
+          '<p class="empty-state-sub">' +
+            (state.rsvps.length
+              ? 'Try clearing your search or switching to “Everyone”.'
+              : 'As soon as guests reply on your invitation, they will appear right here.') +
+          '</p>' +
+        '</div>';
       return;
     }
 
+    const pinIcon = '<svg class="detail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+    const chatIcon = '<svg class="detail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+    const mailIcon = '<svg class="detail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>';
+
     rsvpsList.innerHTML = filtered.map(function (r) {
       const names = Array.isArray(r.guest_names) ? r.guest_names : [r.primary_name];
+      const companions = names.slice(1);
       const openConcernCount = (r.concerns || []).filter(function (c) { return c.status === 'open'; }).length;
       const messengerHref = parseMessengerHref(r.messenger_name);
 
-      let emailBadge = '<span class="badge badge-email-none">No email provided</span>';
-      if (r.email) {
-        emailBadge = r.email_status === 'sent'
-          ? '<span class="badge badge-email-sent">Receipt Sent</span>'
-          : '<span class="badge badge-email-failed">Saved (Receipt Not Sent)</span>';
+      let travelText = 'From Singapore';
+      if (r.origin === 'Outside Singapore') {
+        travelText = 'Flying from ' + (r.country || 'Abroad');
+        if (r.accommodation_location) {
+          travelText += ' · ' + r.accommodation_location;
+        } else if (r.accommodation_type) {
+          travelText += ' · ' + r.accommodation_type;
+        }
       }
 
-      const travelSummary = r.origin === 'Outside Singapore'
-        ? escapeHtml(r.country || 'Outside SG') + ' &bull; ' + escapeHtml(r.accommodation_type || '') +
-          (r.accommodation_location ? ' (' + escapeHtml(r.accommodation_location) + ')' : '')
-        : 'Singapore Resident';
-
-      const chipsHtml = names.map(function (n) {
-        return '<span class="guest-chip">' + escapeHtml(n) + '</span>';
-      }).join('');
-
       const messengerHtml = messengerHref
-        ? '<a class="contact-link" href="' + escapeHtml(messengerHref) + '" target="_blank" rel="noopener">' + escapeHtml(r.messenger_name) + ' &nearr;</a>'
+        ? '<a class="detail-link" href="' + escapeHtml(messengerHref) + '" target="_blank" rel="noopener">' + escapeHtml(r.messenger_name) + ' &nearr;</a>'
         : '<span>' + escapeHtml(r.messenger_name) + '</span>' +
-          '<button type="button" class="copy-inline-btn" data-copy="' + escapeHtml(r.messenger_name) + '">Copy</button>';
+          '<button type="button" class="copy-mini" data-copy="' + escapeHtml(r.messenger_name) + '">Copy</button>';
+
+      const emailHtml = r.email
+        ? '<span class="detail-item">' + mailIcon + '<span>' + escapeHtml(r.email) + '</span>' +
+            (r.email_status === 'sent' ? '<span class="receipt-tag">· Receipt sent</span>' : '') +
+          '</span>'
+        : '';
 
       const notesHtml = (r.accommodation_notes || r.admin_notes)
-        ? '<div class="rsvp-notes-box">' +
-            (r.accommodation_notes ? '<div><strong>Travel Notes:</strong> ' + escapeHtml(r.accommodation_notes) + '</div>' : '') +
-            (r.admin_notes ? '<div><strong>Couple Note:</strong> ' + escapeHtml(r.admin_notes) + '</div>' : '') +
+        ? '<div class="guest-note-strip">' +
+            (r.admin_notes ? '<div><strong>Your Note:</strong> ' + escapeHtml(r.admin_notes) + '</div>' : '') +
+            (r.accommodation_notes ? '<div><strong>Travel Note:</strong> ' + escapeHtml(r.accommodation_notes) + '</div>' : '') +
           '</div>'
         : '';
 
       return (
-        '<article class="rsvp-card">' +
-          '<div class="rsvp-card-top">' +
-            '<div class="rsvp-party-title">' +
-              '<h3 class="rsvp-primary-name">' + escapeHtml(r.primary_name) + '</h3>' +
-              '<span class="party-count-badge">' + escapeHtml(r.guest_count) + ' ' + (r.guest_count === 1 ? 'Guest' : 'Guests') + '</span>' +
-              (openConcernCount > 0 ? '<span class="badge badge-concern">' + openConcernCount + ' Open Concern</span>' : '') +
+        '<article class="guest-card">' +
+          '<div class="guest-card-head">' +
+            '<div class="guest-name-block">' +
+              '<h3 class="guest-primary-name">' + escapeHtml(r.primary_name) + '</h3>' +
+              (companions.length
+                ? '<p class="guest-companions">With ' + escapeHtml(companions.join(', ')) + '</p>'
+                : '') +
             '</div>' +
-            '<span class="badge ' + attendanceBadgeClass(r.attendance) + '">' + escapeHtml(r.attendance) + '</span>' +
-          '</div>' +
-          '<div class="rsvp-guest-chips">' + chipsHtml + '</div>' +
-          '<div class="rsvp-meta-grid">' +
-            '<div><span class="meta-label">Facebook / Messenger</span>' + messengerHtml + '</div>' +
-            '<div><span class="meta-label">Email &amp; Receipt</span>' +
-              (r.email ? '<div>' + escapeHtml(r.email) + '</div>' : '') + emailBadge +
+            '<div class="guest-badges">' +
+              (openConcernCount > 0
+                ? '<button type="button" class="status-pill pill-message" data-jump-messages="true">' + openConcernCount + (openConcernCount === 1 ? ' Message' : ' Messages') + '</button>'
+                : '') +
+              '<span class="status-pill ' + attendancePillClass(r.attendance) + '">' +
+                escapeHtml(friendlyAttendanceLabel(r.attendance, r.guest_count || names.length)) +
+              '</span>' +
             '</div>' +
-            '<div><span class="meta-label">Origin &amp; Stay</span><span>' + travelSummary + '</span></div>' +
           '</div>' +
+
+          '<div class="guest-details-row">' +
+            '<span class="detail-item">' + pinIcon + '<span>' + escapeHtml(travelText) + '</span></span>' +
+            '<span class="detail-item">' + chatIcon + messengerHtml + '</span>' +
+            emailHtml +
+          '</div>' +
+
           notesHtml +
-          '<div class="rsvp-card-footer">' +
-            '<span>Submitted ' + escapeHtml(formatSgt(r.created_at)) + '</span>' +
-            '<div class="card-actions">' +
-              '<button type="button" class="btn-secondary btn-xs" data-edit-rsvp="' + escapeHtml(r.id) + '">Edit / Notes</button>' +
-              '<button type="button" class="btn-danger-outline btn-xs" data-delete-rsvp="' + escapeHtml(r.id) + '">Delete</button>' +
+
+          '<div class="guest-card-foot">' +
+            '<span>Replied ' + escapeHtml(formatFriendlyDate(r.created_at)) + '</span>' +
+            '<div class="foot-actions">' +
+              '<button type="button" class="btn-text-action" data-edit-rsvp="' + escapeHtml(r.id) + '">Edit / Add Note</button>' +
+              '<button type="button" class="btn-text-danger" data-delete-rsvp="' + escapeHtml(r.id) + '">Remove</button>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -294,39 +367,48 @@
     });
 
     if (!filtered.length) {
-      concernsList.innerHTML = '<div class="empty-state">No concerns in this view.</div>';
+      concernsList.innerHTML =
+        '<div class="empty-state">' +
+          '<p class="empty-state-title">' + (filter === 'open' ? 'You’re all caught up!' : 'No messages yet') + '</p>' +
+          '<p class="empty-state-sub">When guests send a question or update after submitting their RSVP, it will appear here.</p>' +
+        '</div>';
       return;
     }
 
     concernsList.innerHTML = filtered.map(function (c) {
-      const isResolved = c.status === 'resolved';
+      const isDone = c.status === 'resolved';
       const who = (Array.isArray(c.guest_names) && c.guest_names.length)
         ? c.guest_names.join(', ')
-        : (c.primary_name || 'Guest');
+        : (c.primary_name || 'Wedding Guest');
+
+      const contactParts = [];
+      if (c.messenger_name) contactParts.push('FB: ' + c.messenger_name);
+      if (c.email) contactParts.push(c.email);
 
       return (
-        '<article class="concern-card ' + (isResolved ? 'is-resolved' : '') + '">' +
-          '<div class="rsvp-card-top">' +
-            '<div class="rsvp-party-title">' +
-              '<h3 class="rsvp-primary-name">' + escapeHtml(who) + '</h3>' +
-              '<span class="badge ' + (isResolved ? 'badge-accept' : 'badge-concern') + '">' +
-                (isResolved ? 'Resolved' : 'Open Concern') +
-              '</span>' +
+        '<article class="message-card ' + (isDone ? 'is-done' : '') + '">' +
+          '<div class="guest-card-head">' +
+            '<div class="guest-name-block">' +
+              '<h3 class="guest-primary-name">' + escapeHtml(who) + '</h3>' +
+              (contactParts.length ? '<p class="guest-companions">' + escapeHtml(contactParts.join(' · ')) + '</p>' : '') +
             '</div>' +
-            '<span class="party-count-badge">' + escapeHtml(formatSgt(c.created_at)) + '</span>' +
+            '<span class="status-pill ' + (isDone ? 'pill-coming' : 'pill-message') + '">' +
+              (isDone ? 'Done' : 'Needs Attention') +
+            '</span>' +
           '</div>' +
-          '<div class="rsvp-meta-grid">' +
-            '<div><span class="meta-label">Messenger</span>' + escapeHtml(c.messenger_name || 'Not specified') + '</div>' +
-            '<div><span class="meta-label">Email</span>' + escapeHtml(c.email || 'Not specified') + '</div>' +
-            '<div><span class="meta-label">Linked RSVP</span>' + (c.rsvp_id ? 'Matched' : 'Standalone') + '</div>' +
-          '</div>' +
-          '<p class="concern-msg">' + escapeHtml(c.message) + '</p>' +
-          '<div class="concern-admin-row">' +
-            '<input type="text" class="concern-note-input" data-concern-note="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.admin_note || '') + '" placeholder="Add internal note (e.g. Updated table / Messaged on FB)..." />' +
-            '<button type="button" class="btn-secondary btn-xs" data-toggle-concern="' + escapeHtml(c.id) + '" data-next-status="' + (isResolved ? 'open' : 'resolved') + '">' +
-              (isResolved ? 'Reopen' : 'Mark Resolved') +
+
+          '<p class="message-quote">' + escapeHtml(c.message) + '</p>' +
+
+          '<div class="message-reply-bar">' +
+            '<input type="text" class="message-note-input" data-concern-note="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.admin_note || '') + '" placeholder="Add a quick note for yourself (optional)..." />' +
+            '<button type="button" class="btn-stationery" data-toggle-concern="' + escapeHtml(c.id) + '" data-next-status="' + (isDone ? 'open' : 'resolved') + '">' +
+              (isDone ? 'Mark Unread' : 'Mark as Done') +
             '</button>' +
-            '<button type="button" class="btn-danger-outline btn-xs" data-delete-concern="' + escapeHtml(c.id) + '">Delete</button>' +
+            '<button type="button" class="btn-text-danger" data-delete-concern="' + escapeHtml(c.id) + '">Remove</button>' +
+          '</div>' +
+
+          '<div class="guest-card-foot">' +
+            '<span>Sent ' + escapeHtml(formatFriendlyDate(c.created_at)) + '</span>' +
           '</div>' +
         '</article>'
       );
@@ -341,7 +423,7 @@
     }
     const data = await res.json();
     if (!res.ok || !data.ok) {
-      throw new Error(data.error || 'Failed to load dashboard data.');
+      throw new Error(data.error || 'Could not load guestbook.');
     }
 
     state.stats = data.stats;
@@ -353,15 +435,14 @@
     return true;
   }
 
-  function switchTab(tabName) {
-    state.activeTab = tabName;
-    tabButtons.forEach(function (btn) {
-      const active = btn.dataset.tab === tabName;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    rsvpsPanel.classList.toggle('is-hidden', tabName !== 'rsvps');
-    concernsPanel.classList.toggle('is-hidden', tabName !== 'concerns');
+  function syncEditTravelUI() {
+    const isOutside = editOrigin.value === 'Outside Singapore';
+    const isStillPlanning = editAccommodationType.value === 'Still Planning';
+    editTravelFields.classList.toggle('is-hidden', !isOutside);
+    const locField = editAccommodationLocation.closest('.modal-field');
+    if (locField) {
+      locField.classList.toggle('is-hidden', !isOutside || isStillPlanning);
+    }
   }
 
   function openEditModal(rsvpId) {
@@ -386,18 +467,11 @@
     editModalBackdrop.classList.remove('is-hidden');
   }
 
-  function syncEditTravelUI() {
-    const isOutside = editOrigin.value === 'Outside Singapore';
-    const isStillPlanning = editAccommodationType.value === 'Still Planning';
-    editTravelFields.classList.toggle('is-hidden', !isOutside);
-    const locField = editAccommodationLocation.closest('.modal-field');
-    if (locField) {
-      locField.classList.toggle('is-hidden', !isOutside || isStillPlanning);
-    }
-  }
-
-  function closeEditModal() {
+  function closeAllModals() {
     editModalBackdrop.classList.add('is-hidden');
+    confirmModalBackdrop.classList.add('is-hidden');
+    settingsModalBackdrop.classList.add('is-hidden');
+    state.pendingDelete = null;
   }
 
   function openConfirmModal(title, copy, pending) {
@@ -407,12 +481,32 @@
     confirmModalBackdrop.classList.remove('is-hidden');
   }
 
-  function closeConfirmModal() {
-    state.pendingDelete = null;
-    confirmModalBackdrop.classList.add('is-hidden');
+  // Clickable Summary Sheet Shortcuts
+  if (summaryComingBtn) {
+    summaryComingBtn.addEventListener('click', function () {
+      switchTab('rsvps');
+      setRsvpFilter('attending');
+    });
+  }
+  if (summaryDeclinedBtn) {
+    summaryDeclinedBtn.addEventListener('click', function () {
+      switchTab('rsvps');
+      setRsvpFilter('Regretfully Declines');
+    });
+  }
+  if (summaryOverseasBtn) {
+    summaryOverseasBtn.addEventListener('click', function () {
+      switchTab('rsvps');
+      setRsvpFilter('overseas');
+    });
+  }
+  if (summaryMessagesBtn) {
+    summaryMessagesBtn.addEventListener('click', function () {
+      switchTab('concerns');
+    });
   }
 
-  // Event Bindings
+  // Login Gate Events
   if (togglePassBtn && passcodeInput) {
     togglePassBtn.addEventListener('click', function () {
       const showing = passcodeInput.type === 'text';
@@ -426,7 +520,7 @@
       e.preventDefault();
       loginError.classList.add('is-hidden');
       loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = 'Signing In...';
+      loginSubmitBtn.textContent = 'Opening...';
 
       try {
         const res = await fetch('/api/admin/login', {
@@ -437,7 +531,7 @@
         });
         const data = await res.json().catch(function () { return {}; });
         if (!res.ok || !data.ok) {
-          loginError.textContent = data.error || 'Incorrect passcode.';
+          loginError.textContent = data.error || 'That passcode did not match. Please try again.';
           loginError.classList.remove('is-hidden');
           return;
         }
@@ -448,7 +542,7 @@
         loginError.classList.remove('is-hidden');
       } finally {
         loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = 'Unlock Dashboard';
+        loginSubmitBtn.textContent = 'Open Guestbook';
       }
     });
   }
@@ -465,16 +559,27 @@
     refreshBtn.addEventListener('click', async function () {
       try {
         await loadDashboardData();
-        showToast('Ledger refreshed');
+        showToast('Guestbook refreshed');
       } catch (err) {
-        showToast(err.message || 'Refresh failed');
+        showToast(err.message || 'Could not refresh');
       }
     });
   }
 
-  if (rsvpModeSelect) {
-    rsvpModeSelect.addEventListener('change', async function () {
-      const nextMode = rsvpModeSelect.value;
+  // RSVP Settings Modal
+  if (openSettingsBtn) {
+    openSettingsBtn.addEventListener('click', function () {
+      settingsModalBackdrop.classList.remove('is-hidden');
+    });
+  }
+  if (settingsCloseBtn) {
+    settingsCloseBtn.addEventListener('click', function () {
+      settingsModalBackdrop.classList.add('is-hidden');
+    });
+  }
+  modeOptionCards.forEach(function (card) {
+    card.addEventListener('click', async function () {
+      const nextMode = card.dataset.mode;
       try {
         const res = await fetch('/api/admin/rsvps', {
           method: 'PATCH',
@@ -483,21 +588,16 @@
           body: JSON.stringify({ action: 'set_rsvp_mode', mode: nextMode })
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to update mode');
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Update failed');
         state.rsvpStatus = data.rsvpStatus;
         renderDashboard();
-        showToast('RSVP availability updated');
+        settingsModalBackdrop.classList.add('is-hidden');
+        showToast('RSVP availability saved');
       } catch (err) {
-        showToast(err.message || 'Failed to update status');
+        showToast(err.message || 'Could not update setting');
       }
     });
-  }
-
-  if (kpiConcernsBtn) {
-    kpiConcernsBtn.addEventListener('click', function () {
-      switchTab('concerns');
-    });
-  }
+  });
 
   tabButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -515,10 +615,7 @@
 
   rsvpFilterPills.forEach(function (pill) {
     pill.addEventListener('click', function () {
-      rsvpFilterPills.forEach(function (p) { p.classList.remove('is-active'); });
-      pill.classList.add('is-active');
-      state.rsvpFilter = pill.dataset.filter;
-      renderRsvpList();
+      setRsvpFilter(pill.dataset.filter);
     });
   });
 
@@ -531,8 +628,14 @@
     });
   });
 
-  // Delegated Actions on RSVP List
+  // Delegated Actions on Guest List
   rsvpsList.addEventListener('click', function (e) {
+    const jumpMsg = e.target.closest('[data-jump-messages]');
+    if (jumpMsg) {
+      switchTab('concerns');
+      return;
+    }
+
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
       const val = copyBtn.getAttribute('data-copy');
@@ -555,14 +658,14 @@
       const id = delBtn.getAttribute('data-delete-rsvp');
       const r = state.rsvps.find(function (item) { return item.id === id; });
       openConfirmModal(
-        'Delete RSVP Entry?',
-        'Permanently remove the RSVP for ' + (r ? r.primary_name : 'this party') + '? This cannot be undone.',
+        'Remove Guest?',
+        'This will permanently remove the reply from ' + (r ? r.primary_name : 'this guest') + '.',
         { type: 'rsvp', id: id }
       );
     }
   });
 
-  // Delegated Actions on Concerns List
+  // Delegated Actions on Guest Messages
   concernsList.addEventListener('click', async function (e) {
     const toggleBtn = e.target.closest('[data-toggle-concern]');
     if (toggleBtn) {
@@ -584,11 +687,11 @@
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Update failed');
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Could not update message');
         await loadDashboardData();
-        showToast(nextStatus === 'resolved' ? 'Marked as resolved' : 'Reopened concern');
+        showToast(nextStatus === 'resolved' ? 'Marked as done' : 'Marked as unread');
       } catch (err) {
-        showToast(err.message || 'Unable to update concern');
+        showToast(err.message || 'Unable to update message');
       }
       return;
     }
@@ -597,31 +700,25 @@
     if (delBtn) {
       const id = delBtn.getAttribute('data-delete-concern');
       openConfirmModal(
-        'Delete Concern Message?',
-        'Permanently delete this guest concern message? This cannot be undone.',
+        'Remove Message?',
+        'Are you sure you want to permanently remove this guest message?',
         { type: 'concern', id: id }
       );
     }
   });
 
-  if (editOrigin) {
-    editOrigin.addEventListener('change', syncEditTravelUI);
-  }
-
-  if (editAccommodationType) {
-    editAccommodationType.addEventListener('change', syncEditTravelUI);
-  }
-
-  if (editModalCloseBtn) editModalCloseBtn.addEventListener('click', closeEditModal);
-  if (editModalCancelBtn) editModalCancelBtn.addEventListener('click', closeEditModal);
+  if (editOrigin) editOrigin.addEventListener('change', syncEditTravelUI);
+  if (editAccommodationType) editAccommodationType.addEventListener('change', syncEditTravelUI);
+  if (editModalCloseBtn) editModalCloseBtn.addEventListener('click', closeAllModals);
+  if (editModalCancelBtn) editModalCancelBtn.addEventListener('click', closeAllModals);
 
   if (deleteFromModalBtn) {
     deleteFromModalBtn.addEventListener('click', function () {
       const id = editRsvpId.value;
-      closeEditModal();
+      editModalBackdrop.classList.add('is-hidden');
       openConfirmModal(
-        'Delete RSVP Entry?',
-        'Permanently delete this RSVP entry? This cannot be undone.',
+        'Remove Guest?',
+        'This will permanently remove this RSVP from your guestbook.',
         { type: 'rsvp', id: id }
       );
     });
@@ -667,11 +764,11 @@
           editModalError.classList.remove('is-hidden');
           return;
         }
-        closeEditModal();
+        closeAllModals();
         await loadDashboardData();
         showToast('Changes saved');
       } catch (err) {
-        editModalError.textContent = err.message || 'Network error while saving.';
+        editModalError.textContent = err.message || 'Connection issue while saving.';
         editModalError.classList.remove('is-hidden');
       } finally {
         editModalSaveBtn.disabled = false;
@@ -680,8 +777,8 @@
     });
   }
 
-  if (confirmCloseBtn) confirmCloseBtn.addEventListener('click', closeConfirmModal);
-  if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeConfirmModal);
+  if (confirmCloseBtn) confirmCloseBtn.addEventListener('click', closeAllModals);
+  if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeAllModals);
   if (confirmProceedBtn) {
     confirmProceedBtn.addEventListener('click', async function () {
       if (!state.pendingDelete) return;
@@ -695,23 +792,28 @@
           body: JSON.stringify(target)
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Delete failed');
-        closeConfirmModal();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Could not remove entry');
+        closeAllModals();
         await loadDashboardData();
-        showToast('Entry deleted');
+        showToast('Entry removed');
       } catch (err) {
-        showToast(err.message || 'Failed to delete entry');
+        showToast(err.message || 'Could not remove entry');
       } finally {
         confirmProceedBtn.disabled = false;
       }
     });
   }
 
+  // Close modals when clicking backdrop or pressing Escape
+  [settingsModalBackdrop, editModalBackdrop, confirmModalBackdrop].forEach(function (backdrop) {
+    if (!backdrop) return;
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeAllModals();
+    });
+  });
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closeEditModal();
-      closeConfirmModal();
-    }
+    if (e.key === 'Escape') closeAllModals();
   });
 
   // Boot: Check active admin session
