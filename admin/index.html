@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mike &amp; Meg — Wedding RSVP Admin Ledger</title>
+  <link rel="icon" href="/assets/images/monogram-m.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+
+  <!-- Loading Overlay (shown briefly while checking session cookie) -->
+  <div class="admin-boot-screen" id="bootScreen">
+    <div class="boot-spinner" aria-hidden="true"></div>
+    <p>Opening guest ledger&hellip;</p>
+  </div>
+
+  <!-- Passcode Login Gate -->
+  <main class="login-gate is-hidden" id="loginGate" aria-label="Admin Sign In">
+    <section class="login-card">
+      <div class="login-seal-wrap">
+        <img src="/assets/media/monogram-wax-seal.png" alt="Mike &amp; Meg Wax Seal" class="login-seal" />
+      </div>
+      <p class="login-kicker">The Wedding Of</p>
+      <h1 class="login-title">Mike &amp; Meg</h1>
+      <p class="login-sub">Guest RSVP &amp; Logistics Ledger</p>
+
+      <form id="loginForm" class="login-form">
+        <label for="passcodeInput" class="sr-only">Admin Passcode</label>
+        <div class="passcode-field">
+          <input
+            type="password"
+            id="passcodeInput"
+            name="passcode"
+            placeholder="Enter wedding admin passcode"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Show passcode">Show</button>
+        </div>
+        <p class="login-error is-hidden" id="loginError" role="alert"></p>
+        <button type="submit" class="btn-primary btn-full" id="loginSubmitBtn">Unlock Dashboard</button>
+      </form>
+
+      <a href="/" class="login-back-link">&larr; Return to Invitation</a>
+    </section>
+  </main>
+
+  <!-- Main Admin Dashboard -->
+  <div class="dashboard-shell is-hidden" id="dashboardShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img src="/assets/media/monogram-wax-seal.png" alt="" class="topbar-seal" aria-hidden="true" />
+          <div>
+            <p class="topbar-kicker">Guest Ledger &bull; 22 May 2027</p>
+            <h1 class="topbar-title">Mike &amp; Meg</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="mode-control" title="Control public RSVP form availability">
+            <label for="rsvpModeSelect" class="mode-label">RSVP Form</label>
+            <select id="rsvpModeSelect" class="mode-select">
+              <option value="auto">Auto (Ends 28 Feb 2027)</option>
+              <option value="force_open">Manually Open</option>
+              <option value="force_closed">Manually Closed</option>
+            </select>
+          </div>
+          <a href="/api/admin/export" class="btn-gold-outline" id="exportCsvBtn">Export CSV</a>
+          <button type="button" class="btn-ghost-light" id="refreshBtn" title="Refresh data">Refresh</button>
+          <a href="/" class="btn-ghost-light" target="_blank" rel="noopener">Invitation &nearr;</a>
+          <button type="button" class="btn-ghost-light" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Live Status Banner -->
+      <div class="status-strip" id="statusStrip">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking RSVP form status&hellip;</span>
+      </div>
+
+      <!-- KPI Headcount Grid -->
+      <section class="kpi-grid" aria-label="Headcount summary">
+        <article class="kpi-card kpi-card-highlight">
+          <p class="kpi-label">Attending Guests</p>
+          <p class="kpi-value" id="kpiAttending">0</p>
+          <p class="kpi-sub" id="kpiParties">0 parties responded</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Ceremony (2:00 PM)</p>
+          <p class="kpi-value" id="kpiCeremony">0</p>
+          <p class="kpi-sub">Church of St Teresa</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Reception (5:30 PM)</p>
+          <p class="kpi-value" id="kpiReception">0</p>
+          <p class="kpi-sub">JW Marriott Britannia</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Overseas Guests</p>
+          <p class="kpi-value" id="kpiOverseas">0</p>
+          <p class="kpi-sub" id="kpiOverseasParties">0 travelling parties</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Declined</p>
+          <p class="kpi-value" id="kpiDeclined">0</p>
+          <p class="kpi-sub" id="kpiDeclinedParties">0 parties unable</p>
+        </article>
+        <button type="button" class="kpi-card kpi-card-btn" id="kpiConcernsBtn">
+          <p class="kpi-label">Open Concerns</p>
+          <p class="kpi-value" id="kpiConcerns">0</p>
+          <p class="kpi-sub">View messages &rarr;</p>
+        </button>
+      </section>
+
+      <!-- Workspace Navigation Tabs -->
+      <div class="tabs-bar">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="rsvps">
+            RSVP Entries <span class="tab-badge" id="tabRsvpCount">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="concerns">
+            Concerns &amp; Changes <span class="tab-badge tab-badge-alert" id="tabConcernCount">0</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search guest name, Messenger, email, country, hotel..."
+            aria-label="Search guest responses"
+          />
+        </div>
+      </div>
+
+      <!-- TAB 1: RSVP Entries -->
+      <section id="rsvpsPanel" class="tab-panel" role="tabpanel">
+        <div class="filter-pills" id="rsvpFilterPills">
+          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="attending">Attending (Any)</button>
+          <button type="button" class="filter-pill" data-filter="Ceremony Only">Ceremony Only</button>
+          <button type="button" class="filter-pill" data-filter="Reception Only">Reception Only</button>
+          <button type="button" class="filter-pill" data-filter="Regretfully Declines">Declines</button>
+          <button type="button" class="filter-pill" data-filter="overseas">Outside Singapore</button>
+          <button type="button" class="filter-pill" data-filter="concerns">Has Open Concern</button>
+        </div>
+
+        <div class="entries-container" id="rsvpsList"></div>
+      </section>
+
+      <!-- TAB 2: Concerns Inbox -->
+      <section id="concernsPanel" class="tab-panel is-hidden" role="tabpanel">
+        <div class="filter-pills" id="concernFilterPills">
+          <button type="button" class="filter-pill is-active" data-concern-filter="open">Open</button>
+          <button type="button" class="filter-pill" data-concern-filter="all">All Messages</button>
+          <button type="button" class="filter-pill" data-concern-filter="resolved">Resolved</button>
+        </div>
+
+        <div class="entries-container" id="concernsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit / Inspect RSVP Modal -->
+  <div class="modal-backdrop is-hidden" id="editModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Guest Party Details</p>
+          <h2 class="modal-title" id="editModalTitle">Edit RSVP</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="editModalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="editRsvpForm" class="modal-body">
+        <input type="hidden" id="editRsvpId" />
+
+        <div class="modal-field">
+          <label for="editGuestNames">Guest Full Name(s) <span class="hint">(One per line, max 4)</span></label>
+          <textarea id="editGuestNames" rows="3" maxlength="260" required></textarea>
+        </div>
+
+        <div class="modal-row-two">
+          <div class="modal-field">
+            <label for="editAttendance">Attendance</label>
+            <select id="editAttendance">
+              <option value="Joyfully Accepts">Joyfully Accepts — Ceremony &amp; Reception</option>
+              <option value="Ceremony Only">Ceremony Only (St Teresa)</option>
+              <option value="Reception Only">Reception Only (JW Marriott)</option>
+              <option value="Regretfully Declines">Regretfully Declines</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="editMessenger">Facebook / Messenger</label>
+            <input type="text" id="editMessenger" maxlength="60" required />
+          </div>
+        </div>
+
+        <div class="modal-row-two">
+          <div class="modal-field">
+            <label for="editEmail">Email Address</label>
+            <input type="email" id="editEmail" maxlength="80" placeholder="Optional" />
+          </div>
+          <div class="modal-field">
+            <label for="editOrigin">Origin</label>
+            <select id="editOrigin">
+              <option value="From Singapore">From Singapore</option>
+              <option value="Outside Singapore">Outside Singapore</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-travel-fields is-hidden" id="editTravelFields">
+          <div class="modal-row-two">
+            <div class="modal-field">
+              <label for="editCountry">Country</label>
+              <input type="text" id="editCountry" maxlength="60" />
+            </div>
+            <div class="modal-field">
+              <label for="editAccommodationType">Accommodation Type</label>
+              <select id="editAccommodationType">
+                <option value="Hotel">Hotel</option>
+                <option value="Residential">Residential</option>
+                <option value="Serviced Residence">Serviced Residence</option>
+                <option value="Still Planning">Still Planning</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-field">
+            <label for="editAccommodationLocation">Hotel / Address</label>
+            <input type="text" id="editAccommodationLocation" maxlength="80" />
+          </div>
+          <div class="modal-field">
+            <label for="editAccommodationNotes">Travel Notes</label>
+            <textarea id="editAccommodationNotes" rows="2" maxlength="500"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="editAdminNotes">Private Couple Notes <span class="hint">(Table #, VIP, transport, etc.)</span></label>
+          <textarea id="editAdminNotes" rows="2" maxlength="1000" placeholder="Visible only to Mike &amp; Meg..."></textarea>
+        </div>
+
+        <p class="modal-error is-hidden" id="editModalError" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger-outline" id="deleteFromModalBtn">Delete Entry</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-secondary" id="editModalCancelBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="editModalSaveBtn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-backdrop is-hidden" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Delete Entry?</h2>
+        <button type="button" class="modal-close-btn" id="confirmCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-copy" id="confirmModalCopy">Are you sure you want to permanently remove this record?</p>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="confirmCancelBtn">Keep Entry</button>
+          <button type="button" class="btn-danger" id="confirmProceedBtn">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
