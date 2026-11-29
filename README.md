@@ -16,7 +16,7 @@ flowchart LR
     Guest["Guest Browser (/)"] -->|"POST /api/rsvp & /api/concerns"| API["Vercel Serverless (/api/*)"]
     Admin["Couple Admin Browser (/admin)"] -->|"HMAC Cookie + CRUD & CSV Export"| API
     API -->|"Service Role (Server-Only + RLS)"| DB[("Supabase PostgreSQL")]
-    API -->|"Branded Receipt Email"| Email["Resend API / Gmail SMTP"]
+    API -->|"Branded Receipt Email"| Email["Gmail SMTP (Nodemailer)"]
 ```
 
 ---
@@ -29,8 +29,8 @@ flowchart LR
 | **Admin Portal (`/admin`)** | Vanilla HTML5, CSS Grid/Flexbox, Vanilla ES6+ | Passcode-gated guest ledger (`noindex, nofollow`), live headcount KPIs, filtering, editing, concern inbox, RSVP override switch |
 | **Backend API (`/api/*`)** | Node.js Serverless Functions on **Vercel** | Input validation, deadline & override enforcement, timing-safe passcode login, HMAC cookie auth, CRUD & CSV export |
 | **Database** | **Supabase (PostgreSQL)** + Row-Level Security | Persists `rsvps`, `rsvp_concerns`, and `app_settings` with strict server-only access policies |
-| **Email Delivery** | **Resend** SDK & **Nodemailer** (SMTP) | Dual-provider confirmation email engine sending burgundy-and-gold HTML receipts based on configured env vars |
-| **Testing** | Node.js built-in Test Runner (`node --test`) | 16 unit and mocked-handler integration tests covering validation, HMAC cookies, headcount math, CSV safety, and API routes |
+| **Email Delivery** | **Nodemailer** (Gmail SMTP) | Branded burgundy-and-gold HTML confirmation receipts via Gmail App Password (zero custom domain required) |
+| **Testing** | Node.js built-in Test Runner (`node --test`) | 17 unit and mocked-handler integration tests covering validation, HMAC cookies, headcount math, SMTP email receipts, CSV safety, and API routes |
 | **Hosting & CI/CD** | **Vercel** + GitHub multi-branch workflow | Automatic deployments across `client-frontend`, `backend`, `admin`, and `main` |
 
 ---
@@ -56,9 +56,9 @@ flowchart LR
 - **Stateless Signed Sessions:** Admin login (`api/admin/login.js`) performs SHA-256 timing-safe passcode verification (`crypto.timingSafeEqual`) and issues a 7-day **HMAC-SHA256 signed `HttpOnly`, `SameSite=Lax`, `Secure` cookie** (`api/_lib/auth.js`).
 - **Export Hardening:** CSV downloads (`api/admin/export.js`) prepend a UTF-8 BOM (`\uFEFF`) for clean Excel rendering and neutralize spreadsheet formula injection (`=`, `+`, `-`, `@`).
 
-### 6. Dual-Provider Branded Email Receipts
+### 6. Automated Gmail SMTP Branded Email Receipts
 - `api/_lib/email.js` builds bespoke burgundy & ivory HTML + plain-text confirmation emails tailored to the guest's attendance (`Joyfully Accepts`, `Ceremony Only`, `Reception Only`, or `Regretfully Declines`) with venue addresses and travel details.
-- Automatically selects **Resend** (`RESEND_API_KEY`) or **Gmail/Nodemailer SMTP** (`SMTP_USER` + `SMTP_PASS`) based on configured environment variables without blocking RSVP persistence if email delivery fails.
+- Sends receipts via **Nodemailer** + **Gmail SMTP** (`SMTP_USER` + Google App Password `SMTP_PASS`) with zero custom domain purchase needed — never blocking RSVP persistence if email delivery fails.
 
 ### 7. Dedicated Couple Admin Ledger (`/admin`)
 - Tracks **Attending Guests**, **Ceremony Headcount (2:00 PM)**, **Reception Headcount (5:30 PM)**, **Overseas Guests**, **Declined**, and **Open Concerns**.
@@ -79,7 +79,7 @@ flowchart LR
 ├── api/
 │   ├── _lib/
 │   │   ├── auth.js         # Timing-safe passcode check & HMAC session cookies
-│   │   ├── email.js        # Dual-provider (Resend / SMTP) HTML confirmation receipts
+│   │   ├── email.js        # Nodemailer Gmail SMTP HTML confirmation receipts
 │   │   ├── http.js         # JSON body parser, HTML escaping & safe CSV serializer
 │   │   ├── stats.js        # Party vs. individual ceremony/reception headcount math
 │   │   ├── supabase.js     # Server-only Supabase client
@@ -143,9 +143,9 @@ Configure the following under **Vercel Project Settings → Environment Variable
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-side Supabase key (never exposed to clients) |
 | `ADMIN_PASSCODE` | Yes | Couple passcode used to sign into `/admin` |
 | `SESSION_SECRET` | Yes | Long random string used to sign `HttpOnly` admin cookies |
-| `RESEND_API_KEY` | Optional* | Resend API key for confirmation receipts |
-| `SMTP_USER` & `SMTP_PASS` | Optional* | Gmail address & Google App Password (alternative to Resend) |
-| `EMAIL_FROM` | Optional | Custom sender display name/address |
+| `SMTP_USER` & `SMTP_PASS` | Optional* | Gmail address & 16-character Google App Password for RSVP confirmation receipts |
+| `SMTP_HOST` & `SMTP_PORT` | Optional | Defaults to `smtp.gmail.com` and `465` |
+| `EMAIL_FROM` | Optional | Custom sender display name & address (e.g. `Mike & Meg Wedding <...@gmail.com>`) |
 | `SITE_URL` | Optional | Canonical URL used inside confirmation email links |
 
-*\*Configure either `RESEND_API_KEY` or `SMTP_USER` + `SMTP_PASS` to enable automated confirmation receipts.*
+*\*Configure `SMTP_USER` + `SMTP_PASS` to enable automated confirmation receipts.*
