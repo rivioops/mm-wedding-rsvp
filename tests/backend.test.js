@@ -14,7 +14,7 @@ const {
   requireAdmin
 } = require('../api/_lib/auth');
 const { computeDashboardStats } = require('../api/_lib/stats');
-const { buildReceiptEmail } = require('../api/_lib/email');
+const { buildReceiptEmail, sendRsvpReceiptEmail } = require('../api/_lib/email');
 const { escapeCsvCell } = require('../api/_lib/http');
 const { createStatusHandler } = require('../api/status');
 const { createRsvpHandler } = require('../api/rsvp');
@@ -218,6 +218,77 @@ describe('Stats, CSV export & email formatting', () => {
     assert.equal(email.html.includes('<script>'), false);
     assert.ok(email.html.includes('&lt;script&gt;'));
     assert.ok(email.html.includes('Church of St Teresa'));
+  });
+
+  it('sends confirmation receipt via Gmail SMTP and handles transport errors gracefully', async () => {
+    const prevHost = process.env.SMTP_HOST;
+    const prevPort = process.env.SMTP_PORT;
+    const prevUser = process.env.SMTP_USER;
+    const prevPass = process.env.SMTP_PASS;
+
+    process.env.SMTP_HOST = 'smtp.gmail.com';
+    process.env.SMTP_PORT = '465';
+    process.env.SMTP_USER = 'mikeandmeg2027@gmail.com';
+    process.env.SMTP_PASS = 'abcd efgh ijkl mnop';
+
+    try {
+      let transportConfig = null;
+      let mailedPayload = null;
+      const okRes = await sendRsvpReceiptEmail(
+        {
+          guest_names: ['Elena Cruz'],
+          guest_count: 1,
+          attendance: 'Joyfully Accepts',
+          origin: 'From Singapore',
+          messenger_name: 'Elena Cruz',
+          email: 'elena@example.com'
+        },
+        {
+          createTransport: (cfg) => {
+            transportConfig = cfg;
+            return {
+              sendMail: async (msg) => {
+                mailedPayload = msg;
+                return { messageId: 'ok-1' };
+              }
+            };
+          }
+        }
+      );
+
+      assert.equal(okRes.status, 'sent');
+      assert.equal(okRes.provider, 'smtp');
+      assert.equal(transportConfig.host, 'smtp.gmail.com');
+      assert.equal(transportConfig.port, 465);
+      assert.equal(transportConfig.secure, true);
+      assert.equal(transportConfig.auth.pass, 'abcdefghijklmnop');
+      assert.equal(mailedPayload.to, 'elena@example.com');
+
+      const failRes = await sendRsvpReceiptEmail(
+        {
+          guest_names: ['Elena Cruz'],
+          guest_count: 1,
+          attendance: 'Joyfully Accepts',
+          origin: 'From Singapore',
+          messenger_name: 'Elena Cruz',
+          email: 'elena@example.com'
+        },
+        {
+          createTransport: () => ({
+            sendMail: async () => {
+              throw new Error('Invalid login');
+            }
+          })
+        }
+      );
+      assert.equal(failRes.status, 'failed');
+      assert.equal(failRes.sent, false);
+    } finally {
+      process.env.SMTP_HOST = prevHost;
+      process.env.SMTP_PORT = prevPort;
+      process.env.SMTP_USER = prevUser;
+      process.env.SMTP_PASS = prevPass;
+    }
   });
 });
 
