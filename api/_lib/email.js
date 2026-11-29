@@ -1,5 +1,4 @@
 const nodemailer = require('nodemailer');
-const { Resend } = require('resend');
 const { escapeHtml } = require('./http');
 
 const SITE_URL = (process.env.SITE_URL || 'https://mm-wedding-rsvp.vercel.app').replace(/\/+$/, '');
@@ -116,71 +115,53 @@ function buildReceiptEmail(rsvp) {
 }
 
 /**
- * Sends RSVP confirmation email via Resend or SMTP depending on configured env vars.
+ * Sends RSVP confirmation email via Nodemailer SMTP (Gmail App Password by default).
  * Never throws so the RSVP DB write stays intact.
  */
-async function sendRsvpReceiptEmail(rsvp) {
+async function sendRsvpReceiptEmail(rsvp, deps = {}) {
   if (!rsvp || !rsvp.email) {
     return { status: 'not_provided', sent: false };
   }
 
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const rawPass = process.env.SMTP_PASS || '';
+  if (!smtpUser || !rawPass) {
+    console.warn('[email] SMTP credentials not configured (SMTP_USER and SMTP_PASS).');
+    return { status: 'failed', sent: false };
+  }
+
   const { subject, html, text } = buildReceiptEmail(rsvp);
+  const createTransport = deps.createTransport || nodemailer.createTransport.bind(nodemailer);
 
-  // Provider 1: Resend
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      const from = process.env.EMAIL_FROM || 'Mike & Meg Wedding <onboarding@resend.dev>';
-      const result = await resend.emails.send({
-        from,
-        to: [rsvp.email],
-        subject,
-        html,
-        text
-      });
+  try {
+    const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
+    const port = Number(process.env.SMTP_PORT || 465);
+    const pass = host.includes('gmail.com') ? rawPass.replace(/\s+/g, '') : rawPass;
 
-      if (result && result.error) {
-        console.error('[email] Resend error:', result.error);
-        return { status: 'failed', sent: false };
+    const transporter = createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: {
+        user: smtpUser,
+        pass
       }
-      return { status: 'sent', sent: true, provider: 'resend' };
-    } catch (err) {
-      console.error('[email] Resend exception:', err.message);
-      return { status: 'failed', sent: false };
-    }
+    });
+
+    const from = process.env.EMAIL_FROM || `Mike & Meg Wedding <${smtpUser}>`;
+    await transporter.sendMail({
+      from,
+      to: rsvp.email,
+      subject,
+      html,
+      text
+    });
+
+    return { status: 'sent', sent: true, provider: 'smtp' };
+  } catch (err) {
+    console.error('[email] SMTP exception:', err.message);
+    return { status: 'failed', sent: false };
   }
-
-  // Provider 2: Nodemailer SMTP (Gmail App Password or custom SMTP)
-  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
-    try {
-      const port = Number(process.env.SMTP_PORT || 465);
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || 'smtp.gmail.com',
-        port,
-        secure: port === 465,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS
-        }
-      });
-
-      const from = process.env.EMAIL_FROM || `Mike & Meg Wedding <${process.env.SMTP_USER}>`;
-      await transporter.sendMail({
-        from,
-        to: rsvp.email,
-        subject,
-        html,
-        text
-      });
-      return { status: 'sent', sent: true, provider: 'smtp' };
-    } catch (err) {
-      console.error('[email] SMTP exception:', err.message);
-      return { status: 'failed', sent: false };
-    }
-  }
-
-  console.warn('[email] No email provider credentials configured (RESEND_API_KEY or SMTP_USER/SMTP_PASS).');
-  return { status: 'failed', sent: false };
 }
 
 module.exports = {
