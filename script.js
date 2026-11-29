@@ -1131,7 +1131,6 @@
   const attireModalContent = attireModal ? attireModal.querySelector('.attire-modal-content') : null;
   const openAttireGuideBtn = document.getElementById('openAttireGuideBtn');
   const closeAttireModalBtn = document.getElementById('closeAttireModalBtn');
-  const backFromModalBtn = document.getElementById('backFromModalBtn');
   let isAttireModalOpen = false;
   let savedModalScrollY = 0;
 
@@ -1187,7 +1186,6 @@
 
   if (openAttireGuideBtn) openAttireGuideBtn.addEventListener('click', openModal);
   if (closeAttireModalBtn) closeAttireModalBtn.addEventListener('click', closeModal);
-  if (backFromModalBtn) backFromModalBtn.addEventListener('click', closeModal);
 
   if (attireModal) {
     attireModal.addEventListener('click', function (e) {
