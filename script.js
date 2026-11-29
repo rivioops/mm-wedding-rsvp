@@ -449,7 +449,7 @@
       badge: '02 · Principal Sponsors',
       name: 'Ninong',
       subtitle: 'Chic & Elegant · Modern Semi-Formal',
-      description: 'Modern suits, tailored blazers, dress shirts, refined knit polos, and smart trousers in <strong>black or other dark colours</strong> (navy blue, charcoal, or deep neutrals).',
+      description: 'Modern suits, tailored blazers, formal dress shirts, and smart trousers in <strong>black or other dark colours</strong> (navy blue, charcoal, or deep neutrals).',
       palette: [
         { name: 'Black', hex: '#181818' },
         { name: 'Navy Blue', hex: '#1F2A44' },
@@ -483,8 +483,8 @@
           role: 'Ninong',
           color: 'Charcoal',
           hex: '#3B3E42',
-          cut: 'Fine-Knit Polo',
-          img: 'assets/attire/ninong-charcoal-polo.png'
+          cut: 'Tailored Dress Shirt',
+          img: 'assets/attire/ninong-charcoal-shirt.png'
         },
         {
           role: 'Ninong',
@@ -497,8 +497,8 @@
           role: 'Ninong',
           color: 'Deep Neutral',
           hex: '#4B3D33',
-          cut: 'Short-Sleeve Polo',
-          img: 'assets/attire/ninong-espresso-polo.png'
+          cut: 'Linen Dress Shirt',
+          img: 'assets/attire/ninong-espresso-linen-shirt.png'
         },
         {
           role: 'Ninong',
@@ -515,7 +515,7 @@
       badge: '03 · Guests',
       name: 'Ladies',
       subtitle: 'Chic & Elegant · Modern Semi-Formal',
-      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Eucalypt, or Sage Green</strong>.',
+      description: 'Elegant cocktail dresses, chic midi dresses, or sophisticated evening attire in <strong>Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Eucalypt, Sage Green, or Champagne</strong>.',
       palette: [
         { name: 'Dusty Rose', hex: '#C98A94' },
         { name: 'Mauve Pink', hex: '#B37282' },
@@ -523,7 +523,8 @@
         { name: 'Crimson', hex: '#8C1D2E' },
         { name: 'Deep Wine', hex: '#4B101E' },
         { name: 'Eucalypt', hex: '#5F7153' },
-        { name: 'Sage Green', hex: '#9CAF88' }
+        { name: 'Sage Green', hex: '#9CAF88' },
+        { name: 'Champagne', hex: '#E8D8C0' }
       ],
       slotClass: 'slot-midi',
       items: [
@@ -586,6 +587,21 @@
           cut: 'Cropped Bolero',
           slotClass: 'slot-bolero',
           img: 'assets/attire/ladies-sage-bolero.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Champagne',
+          hex: '#E8D8C0',
+          cut: 'Satin Slip Midi',
+          img: 'assets/attire/ladies-champagne.png'
+        },
+        {
+          role: 'Ladies',
+          color: 'Champagne & Espresso',
+          hex: '#E8D8C0',
+          cut: 'Blazer + Slip Dress',
+          slotClass: 'slot-gown',
+          img: 'assets/attire/ladies-champagne-blazer-set.png'
         }
       ]
     },
