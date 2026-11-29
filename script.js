@@ -800,15 +800,15 @@
         slots.push(slot);
       });
 
-      // Exact Catenary Curve Geometry + 5-Garments-At-A-Time Sizing on Desktop
+      // Exact Catenary Curve Geometry + Device-Responsive Garments-Per-View Sizing
       function updateWireAndHooks() {
         const vpW = viewport.clientWidth;
-        if (vpW >= 768) {
-          // Size every slot so exactly 5 garments display at a time across every rack
-          const trackPad = 56; // 1.75rem left + 1.75rem right
-          const gap = 18;      // ~1.15rem gap between slots
-          const visibleCount = 5;
-          const slotW = Math.max(132, Math.min(240, Math.floor((vpW - trackPad - gap * (visibleCount - 1)) / visibleCount)));
+        if (vpW >= 520) {
+          // Desktop: 5 across | iPad Landscape / Large Tablet: 4 across | iPad Portrait / Tablet: 3 across
+          const visibleCount = vpW >= 1000 ? 5 : (vpW >= 800 ? 4 : 3);
+          const trackPad = vpW >= 640 ? 56 : 40;
+          const gap = vpW >= 640 ? 18 : 14;
+          const slotW = Math.max(152, Math.min(240, Math.floor((vpW - trackPad - gap * (visibleCount - 1)) / visibleCount)));
           slots.forEach(function (slot) {
             slot.style.width = slotW + 'px';
           });
@@ -1048,6 +1048,9 @@
       }
       railLayoutUpdaters.forEach(function (fn) { fn(); });
       if (activeRailFilter === 'all') {
+        if (railCarouselWindow && currentDeckIndex > 0) {
+          railCarouselWindow.scrollLeft = currentDeckIndex * getDeckStepWidth();
+        }
         syncDeckIndicators(currentDeckIndex);
       }
     }
@@ -1055,6 +1058,9 @@
     requestAnimationFrame(refreshAllRails);
     window.addEventListener('load', refreshAllRails);
     window.addEventListener('resize', refreshAllRails);
+    window.addEventListener('orientationchange', function () {
+      setTimeout(refreshAllRails, 140);
+    });
 
     // Filter pill bar switching (All Racks | Ninang | Ladies | Ninong | Gentlemen)
     railFilterPills.forEach(function (pill) {
