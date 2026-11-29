@@ -294,7 +294,7 @@
     // Step 2: Once flap crosses 90deg, hand off z-index behind the rising letter
     splashTimers.push(setTimeout(function () {
       splashOverlay.classList.add('flap-behind');
-    }, 260));
+    }, 275));
 
     // Step 3: Glide the invitation card gracefully up out of the envelope pocket
     splashTimers.push(setTimeout(function () {
@@ -592,8 +592,8 @@
           role: 'Ladies',
           color: 'Champagne',
           hex: '#E8D8C0',
-          cut: 'Satin Slip Midi',
-          img: 'assets/attire/ladies-champagne.png'
+          cut: 'Corset Flutter Midi',
+          img: 'assets/attire/ladies-champagne-corset-midi.png'
         },
         {
           role: 'Ladies',

@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mike &amp; Meg — 22 May 2027 | Wedding Invitation &amp; RSVP</title>
   <meta name="description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Britannia, Singapore." />
+
+  <!-- Open Graph / Social Link Preview (WhatsApp, Messenger, iMessage, Telegram, Viber, Instagram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mike &amp; Meg — 22 May 2027" />
+  <meta property="og:url" content="https://mm-wedding-rsvp.vercel.app/" />
+  <meta property="og:title" content="Mike &amp; Meg — 22 May 2027 | Wedding Invitation &amp; RSVP" />
+  <meta property="og:description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Britannia, Singapore." />
+  <meta property="og:image" content="https://mm-wedding-rsvp.vercel.app/assets/images/og-preview.jpg?v=3" />
+  <meta property="og:image:secure_url" content="https://mm-wedding-rsvp.vercel.app/assets/images/og-preview.jpg?v=3" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mike &amp; Meg — 22 May 2027 Wedding Invitation" />
+
+  <!-- X / Twitter / Universal Large Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mike &amp; Meg — 22 May 2027 | Wedding Invitation &amp; RSVP" />
+  <meta name="twitter:description" content="You are invited to the wedding of Mike &amp; Meg on 22 May 2027 at Church of St Teresa and JW Marriott NCO Club, Britannia, Singapore." />
+  <meta name="twitter:image" content="https://mm-wedding-rsvp.vercel.app/assets/images/og-preview.jpg?v=3" />
+  <link rel="image_src" href="https://mm-wedding-rsvp.vercel.app/assets/images/og-preview.jpg?v=3" />
+
   <link rel="icon" href="assets/images/monogram-m.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,7 +170,7 @@
 
                   <!-- Scalloped Lace Outer Trim along V-edges (extending softly past the paper triangle) -->
                   <path
-                    d="M 0,0 L 480,0 L 480,14
+                    d="M 0,1 L 480,1 L 480,14
                        Q 468,36 452,36 Q 444,58 424,58 Q 416,80 396,80 Q 388,102 368,102
                        Q 360,124 340,124 Q 332,146 312,146 Q 304,168 284,168
                        Q 270,192 254,196 Q 240,210 226,196 Q 210,192 196,168
@@ -158,7 +179,6 @@
                     fill="url(#laceCream)"
                     stroke="rgba(196, 174, 146, 0.55)"
                     stroke-width="1"
-                    filter="url(#laceSoftShadow)"
                   />
 
                   <!-- Delicate Lace Filigree Eyelets along Left & Right Scallops -->
@@ -175,13 +195,18 @@
                     <circle cx="294" cy="156" r="4.5" /><circle cx="266" cy="178" r="4.5" />
                   </g>
 
+                  <!-- Soft drop shadow triangle underneath paper flap (filter-free for old iPad Safari) -->
+                  <path
+                    d="M 2,3 L 478,3 L 256,180 Q 240,192 224,180 Z"
+                    fill="rgba(71, 40, 34, 0.14)"
+                  />
+
                   <!-- Crisp Ivory Cotton Main V-Flap -->
                   <path
-                    d="M 0,0 L 480,0 L 256,174 Q 240,186 224,174 Z"
+                    d="M 0,1 L 480,1 L 256,174 Q 240,186 224,174 Z"
                     fill="url(#flapPaper)"
-                    stroke="rgba(160, 134, 112, 0.2)"
+                    stroke="rgba(160, 134, 112, 0.22)"
                     stroke-width="1"
-                    filter="url(#flapDropShadow)"
                   />
 
                   <!-- Fine Lace Embroidery Stitch along Inner V Seam -->
@@ -200,13 +225,24 @@
                 </span>
               </span>
 
-              <!-- Back Side of Flap (base welded at y=232 so after rotateX(180deg) it hinges seamlessly at y=0 and points UP when opened!) -->
+              <!-- Back Side of Flap (base welded directly at y=0..1 so top crease never detaches on any iPad/WebKit!) -->
               <span class="envelope-flap-face envelope-flap-back">
                 <svg class="envelope-flap-svg" viewBox="0 0 480 232" preserveAspectRatio="none">
                   <path
-                    d="M 0,232 L 480,232 L 256,58 Q 240,46 224,58 Z"
+                    d="M 0,1 L 480,1 L 480,14
+                       Q 468,36 452,36 Q 444,58 424,58 Q 416,80 396,80 Q 388,102 368,102
+                       Q 360,124 340,124 Q 332,146 312,146 Q 304,168 284,168
+                       Q 270,192 254,196 Q 240,210 226,196 Q 210,192 196,168
+                       Q 176,168 168,146 Q 148,146 140,124 Q 120,124 112,102
+                       Q 92,102 84,80 Q 64,80 56,58 Q 36,58 28,36 Q 12,36 0,14 Z"
+                    fill="#f4ead9"
+                    stroke="rgba(182, 156, 126, 0.45)"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M 0,1 L 480,1 L 256,174 Q 240,186 224,174 Z"
                     fill="#ebe0cf"
-                    stroke="rgba(140, 112, 92, 0.22)"
+                    stroke="rgba(140, 112, 92, 0.24)"
                     stroke-width="1"
                   />
                 </svg>
@@ -454,7 +490,7 @@
             <p class="entourage-name">Stefie Danes Cadeliña</p>
 
             <p class="entourage-name">Amgad Isaiah Cadeliña</p>
-            <p class="entourage-name">Julian Leigh Maaba</p>
+            <p class="entourage-name">Julianne Leigh Maaba</p>
 
             <p class="entourage-name">John Matthew Maaba Vinuya</p>
             <p class="entourage-name">Regina Angeli Cadeliña</p>
@@ -944,12 +980,16 @@
           <h4>Principal Sponsors · Ninang — Dusty Pink, Mauve Pink, Burgundy, Crimson &amp; Deep Wine</h4>
         </div>
         <div class="modal-gallery-item">
+          <img src="assets/images/lookbook-ninong.jpg" alt="Principal Sponsors — Ninong Chic &amp; Elegant Modern Semi-Formal Lookbook" />
+          <h4>Principal Sponsors · Ninong — Classic Black, Navy Blue, Charcoal &amp; Deep Neutrals</h4>
+        </div>
+        <div class="modal-gallery-item">
           <img src="assets/images/lookbook-ladies.jpg" alt="Guests — Ladies Chic &amp; Elegant Modern Semi-Formal Lookbook" />
           <h4>Guests · Ladies — Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Eucalypt, Sage Green &amp; Champagne</h4>
         </div>
         <div class="modal-gallery-item">
           <img src="assets/images/lookbook-gentlemen.jpg" alt="Guests — Gentlemen Chic &amp; Elegant Modern Semi-Formal Lookbook" />
-          <h4>Gentlemen &amp; Ninong — Jet Black, Slate Charcoal, Modern Navy, Sage Green &amp; Warm Neutrals</h4>
+          <h4>Guests · Gentlemen — Jet Black, Slate Charcoal, Modern Navy, Sage Green &amp; Warm Neutrals</h4>
         </div>
       </div>
     </div>
