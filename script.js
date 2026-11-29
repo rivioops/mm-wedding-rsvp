@@ -6,10 +6,257 @@
   const openEnvelopeTextBtn = document.getElementById('openEnvelopeTextBtn');
   const reopenCoverBtn = document.getElementById('reopenCoverBtn');
   const floatingNav = document.getElementById('floatingNav');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const musicToggleLabel = document.getElementById('musicToggleLabel');
   const reduceSplashMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let splashTimers = [];
   let isEnvelopeAnimating = false;
+
+  // =========================================================================
+  // Background Music Autoplay & Mute / Unmute Controller
+  // =========================================================================
+  const MUSIC_TARGET_VOLUME = 0.42;
+  let userMutedMusic = false;
+  let musicFadeRaf = null;
+  let musicUnlockBound = false;
+
+  function cancelMusicFade() {
+    if (musicFadeRaf !== null) {
+      cancelAnimationFrame(musicFadeRaf);
+      musicFadeRaf = null;
+    }
+  }
+
+  function fadeMusicTo(targetVolume, durationMs) {
+    if (!bgMusic) return;
+    cancelMusicFade();
+    const startVolume = bgMusic.volume;
+    const startTime = performance.now ? performance.now() : Date.now();
+    if (durationMs <= 0) {
+      bgMusic.volume = targetVolume;
+      return;
+    }
+    function step(now) {
+      const t = Math.min(1, ((now || Date.now()) - startTime) / durationMs);
+      bgMusic.volume = Math.max(0, Math.min(1, startVolume + (targetVolume - startVolume) * t));
+      if (t < 1 && !bgMusic.paused && !bgMusic.muted) {
+        musicFadeRaf = requestAnimationFrame(step);
+      } else {
+        musicFadeRaf = null;
+      }
+    }
+    musicFadeRaf = requestAnimationFrame(step);
+  }
+
+  function syncMusicButtonUI() {
+    if (!musicToggleBtn || !bgMusic) return;
+    const isPlaying = !bgMusic.paused && !bgMusic.muted;
+    musicToggleBtn.classList.toggle('is-playing', isPlaying);
+    musicToggleBtn.classList.toggle('is-muted', !isPlaying);
+    musicToggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    musicToggleBtn.setAttribute('aria-label', isPlaying ? 'Mute background music' : 'Unmute background music');
+    if (musicToggleLabel) {
+      musicToggleLabel.textContent = isPlaying ? 'Sound' : 'Muted';
+    }
+  }
+
+  function removeMusicUnlockListeners() {
+    if (!musicUnlockBound) return;
+    musicUnlockBound = false;
+    document.removeEventListener('pointerdown', handleFirstGestureMusicUnlock, true);
+    document.removeEventListener('touchstart', handleFirstGestureMusicUnlock, true);
+    document.removeEventListener('keydown', handleFirstGestureMusicUnlock, true);
+    document.removeEventListener('click', handleFirstGestureMusicUnlock, true);
+  }
+
+  function startBackgroundMusic(withFade) {
+    if (!bgMusic || userMutedMusic) return;
+    bgMusic.muted = false;
+    if (withFade) {
+      bgMusic.volume = 0.02;
+    } else {
+      bgMusic.volume = MUSIC_TARGET_VOLUME;
+    }
+
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(function () {
+        removeMusicUnlockListeners();
+        if (withFade) {
+          fadeMusicTo(MUSIC_TARGET_VOLUME, 750);
+        }
+        syncMusicButtonUI();
+      }).catch(function () {
+        // Browser blocked unmuted autoplay prior to user interaction; unlock on first gesture
+        bindMusicUnlockListeners();
+        syncMusicButtonUI();
+      });
+    } else {
+      removeMusicUnlockListeners();
+      if (withFade) {
+        fadeMusicTo(MUSIC_TARGET_VOLUME, 750);
+      }
+      syncMusicButtonUI();
+    }
+  }
+
+  function handleFirstGestureMusicUnlock(e) {
+    if (userMutedMusic) {
+      removeMusicUnlockListeners();
+      return;
+    }
+    if (musicToggleBtn && (e.target === musicToggleBtn || musicToggleBtn.contains(e.target))) {
+      return;
+    }
+    startBackgroundMusic(true);
+  }
+
+  function bindMusicUnlockListeners() {
+    if (musicUnlockBound || userMutedMusic) return;
+    musicUnlockBound = true;
+    document.addEventListener('pointerdown', handleFirstGestureMusicUnlock, { capture: true, passive: true });
+    document.addEventListener('touchstart', handleFirstGestureMusicUnlock, { capture: true, passive: true });
+    document.addEventListener('keydown', handleFirstGestureMusicUnlock, { capture: true });
+    document.addEventListener('click', handleFirstGestureMusicUnlock, { capture: true });
+  }
+
+  if (bgMusic) {
+    bgMusic.addEventListener('play', syncMusicButtonUI);
+    bgMusic.addEventListener('pause', syncMusicButtonUI);
+    bgMusic.addEventListener('volumechange', syncMusicButtonUI);
+    // Attempt automatic playback right as the site opens
+    startBackgroundMusic(false);
+  }
+
+  if (musicToggleBtn && bgMusic) {
+    musicToggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isPlaying = !bgMusic.paused && !bgMusic.muted;
+      if (isPlaying) {
+        userMutedMusic = true;
+        removeMusicUnlockListeners();
+        cancelMusicFade();
+        bgMusic.muted = true;
+        bgMusic.pause();
+        syncMusicButtonUI();
+      } else {
+        userMutedMusic = false;
+        startBackgroundMusic(true);
+      }
+    });
+  }
+
+  // =========================================================================
+  // Floating Navigation Auto-Hide (Idle Hide + Fast-Scroll Reveal)
+  // =========================================================================
+  const NAV_IDLE_HIDE_MS = 2000;
+  const NAV_INITIAL_SHOW_MS = 2400;
+  const FAST_SCROLL_WINDOW_MS = 200;
+  const FAST_SCROLL_MIN_DISTANCE = 260;
+  const FAST_SCROLL_MIN_VELOCITY = 1350; // px/s
+  const FAST_SCROLL_JUMP_PX = 300;
+
+  let navIdleTimer = null;
+  let isNavHovered = false;
+  let isNavFocused = false;
+  let scrollSamples = [];
+  let lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+  function isInvitationOpened() {
+    return !splashOverlay || splashOverlay.classList.contains('opened');
+  }
+
+  function clearNavIdleTimer() {
+    if (navIdleTimer !== null) {
+      clearTimeout(navIdleTimer);
+      navIdleTimer = null;
+    }
+  }
+
+  function hideFloatingNav() {
+    clearNavIdleTimer();
+    if (floatingNav) {
+      floatingNav.classList.add('hidden');
+    }
+  }
+
+  function scheduleFloatingNavHide(delayMs) {
+    clearNavIdleTimer();
+    if (!floatingNav || isNavHovered || isNavFocused) return;
+    navIdleTimer = setTimeout(function () {
+      if (!isNavHovered && !isNavFocused) {
+        hideFloatingNav();
+      }
+    }, typeof delayMs === 'number' ? delayMs : NAV_IDLE_HIDE_MS);
+  }
+
+  function showFloatingNav(idleDelayMs) {
+    if (!floatingNav || !isInvitationOpened()) return;
+    floatingNav.classList.remove('hidden');
+    scheduleFloatingNavHide(idleDelayMs);
+  }
+
+  if (floatingNav) {
+    floatingNav.addEventListener('pointerenter', function () {
+      isNavHovered = true;
+      clearNavIdleTimer();
+    });
+    floatingNav.addEventListener('pointerleave', function () {
+      isNavHovered = false;
+      if (!floatingNav.classList.contains('hidden')) {
+        scheduleFloatingNavHide(1600);
+      }
+    });
+    floatingNav.addEventListener('focusin', function () {
+      isNavFocused = true;
+      showFloatingNav(NAV_IDLE_HIDE_MS);
+      clearNavIdleTimer();
+    });
+    floatingNav.addEventListener('focusout', function (e) {
+      isNavFocused = Boolean(e.relatedTarget && floatingNav.contains(e.relatedTarget));
+      if (!isNavFocused && !floatingNav.classList.contains('hidden')) {
+        scheduleFloatingNavHide(1600);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    const now = performance.now ? performance.now() : Date.now();
+    const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const stepDelta = Math.abs(currentY - lastScrollY);
+    lastScrollY = currentY;
+
+    if (!floatingNav || !isInvitationOpened() || document.body.classList.contains('modal-open')) {
+      scrollSamples = [];
+      return;
+    }
+
+    scrollSamples.push({ t: now, y: currentY });
+    const cutoff = now - FAST_SCROLL_WINDOW_MS;
+    while (scrollSamples.length > 1 && scrollSamples[0].t < cutoff) {
+      scrollSamples.shift();
+    }
+
+    const isVisible = !floatingNav.classList.contains('hidden');
+    if (isVisible) {
+      scheduleFloatingNavHide(NAV_IDLE_HIDE_MS);
+      return;
+    }
+
+    const oldest = scrollSamples[0];
+    const windowDelta = Math.abs(currentY - oldest.y);
+    const elapsed = Math.max(16, now - oldest.t);
+    const velocity = (windowDelta / elapsed) * 1000;
+
+    if (
+      stepDelta >= FAST_SCROLL_JUMP_PX ||
+      (windowDelta >= FAST_SCROLL_MIN_DISTANCE && velocity >= FAST_SCROLL_MIN_VELOCITY)
+    ) {
+      showFloatingNav(NAV_IDLE_HIDE_MS);
+    }
+  }, { passive: true });
 
   function clearSplashTimers() {
     splashTimers.forEach(function (id) { clearTimeout(id); });
@@ -21,15 +268,18 @@
     if (splashOverlay) {
       splashOverlay.classList.add('opened');
     }
-    if (floatingNav) {
-      floatingNav.classList.remove('hidden');
-    }
+    scrollSamples = [];
+    lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    showFloatingNav(NAV_INITIAL_SHOW_MS);
     document.body.style.overflow = '';
     isEnvelopeAnimating = false;
   }
 
   function openInvitation(instant) {
     if (!splashOverlay) return;
+    if (!userMutedMusic && bgMusic && bgMusic.paused) {
+      startBackgroundMusic(true);
+    }
     if (instant || reduceSplashMotion) {
       clearSplashTimers();
       finishOpenInvitation();
@@ -62,9 +312,8 @@
     if (splashOverlay) {
       splashOverlay.classList.remove('opened', 'is-opening', 'flap-behind', 'letter-rising');
     }
-    if (floatingNav) {
-      floatingNav.classList.add('hidden');
-    }
+    hideFloatingNav();
+    scrollSamples = [];
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -297,8 +546,8 @@
           role: 'Ladies',
           color: 'Mauve Pink',
           hex: '#B37282',
-          cut: 'Pleated Midi',
-          img: 'assets/attire/ladies-mauve.png'
+          cut: 'Short-Sleeve Wrap Midi',
+          img: 'assets/attire/ladies-mauve-short-sleeve.png'
         },
         {
           role: 'Ladies',
@@ -513,12 +762,11 @@
               '<span class="garment-tag">' +
                 '<span class="garment-tag-role"><span class="garment-tag-dot" style="background:' + item.hex + ';"></span>' + item.role + '</span>' +
                 '<span class="garment-tag-color">' + item.color + '</span>' +
-                '<span class="garment-tag-cut">' + item.cut + '</span>' +
               '</span>' +
             '</div>' +
           '</div>' +
           '<div class="garment-shadow" aria-hidden="true"></div>' +
-          '<span class="garment-floor-label">' + item.color + '</span>';
+          '<span class="garment-floor-label">' + item.cut + '</span>';
 
         const pieceEl = slot.querySelector('.rail-garment-piece');
         const node = {
@@ -880,20 +1128,61 @@
   // Sample Attire Lookbook Modal (Original Collage Guide)
   // =========================================================================
   const attireModal = document.getElementById('attireModal');
+  const attireModalContent = attireModal ? attireModal.querySelector('.attire-modal-content') : null;
   const openAttireGuideBtn = document.getElementById('openAttireGuideBtn');
   const closeAttireModalBtn = document.getElementById('closeAttireModalBtn');
   const backFromModalBtn = document.getElementById('backFromModalBtn');
+  let isAttireModalOpen = false;
+  let savedModalScrollY = 0;
 
   function openModal() {
-    if (!attireModal) return;
+    if (!attireModal || isAttireModalOpen) return;
+    isAttireModalOpen = true;
+    savedModalScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + savedModalScrollY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = scrollbarW + 'px';
+    }
+
+    hideFloatingNav();
+    if (attireModalContent) {
+      attireModalContent.scrollTop = 0;
+    }
     attireModal.classList.add('open');
     attireModal.setAttribute('aria-hidden', 'false');
   }
 
   function closeModal() {
-    if (!attireModal) return;
+    if (!attireModal || !isAttireModalOpen) return;
+    isAttireModalOpen = false;
     attireModal.classList.remove('open');
     attireModal.setAttribute('aria-hidden', 'true');
+
+    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.paddingRight = '';
+
+    window.scrollTo(0, savedModalScrollY);
+    lastScrollY = savedModalScrollY;
+    scrollSamples = [];
+    requestAnimationFrame(function () {
+      document.documentElement.style.scrollBehavior = prevScrollBehavior;
+    });
   }
 
   if (openAttireGuideBtn) openAttireGuideBtn.addEventListener('click', openModal);

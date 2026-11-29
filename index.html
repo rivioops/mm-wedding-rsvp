@@ -26,6 +26,34 @@
     <a href="#rsvp" class="nav-rsvp-pill">RSVP</a>
   </nav>
 
+  <!-- Background Music & Floating Mute / Unmute Control -->
+  <audio id="bgMusic" src="assets/audio/collide-piano.mp3" loop preload="auto" playsinline></audio>
+  <button
+    type="button"
+    class="music-toggle-btn is-muted"
+    id="musicToggleBtn"
+    aria-label="Unmute background music"
+    aria-pressed="false"
+    title="Toggle background music"
+  >
+    <span class="music-icon-wrap" aria-hidden="true">
+      <svg class="music-icon music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="music-icon music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-toggle-label" id="musicToggleLabel">Muted</span>
+  </button>
+
   <!-- ========================================================================
        Page 0: Splash Invitation Cover (Interactive Lace Wedding Envelope)
        ======================================================================== -->
@@ -875,7 +903,11 @@
        ======================================================================== -->
   <div class="attire-modal-backdrop" id="attireModal" aria-hidden="true" role="dialog" aria-label="Full Attire Lookbook">
     <div class="attire-modal-content">
-      <button type="button" class="modal-close-btn" id="closeAttireModalBtn" aria-label="Close Attire Guide">&times;</button>
+      <button type="button" class="modal-close-btn" id="closeAttireModalBtn" aria-label="Close Attire Guide">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
       <h2 class="script-heading" style="font-size: clamp(2.6rem, 6vw, 4rem);">Attire Lookbook</h2>
       <p style="color: var(--text-muted); margin-top: 0.75rem; letter-spacing: 0.08em;">
         Dusty Rose • Mauve Pink • Burgundy • Crimson • Deep Wine • Eucalypt • Sage Green
@@ -883,20 +915,16 @@
 
       <div class="modal-gallery-stack">
         <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-1.jpg" alt="Dress Code Sample 1" />
-          <h4>Chic &amp; Elegant · Modern Semi-Formal Lookbook I</h4>
+          <img src="assets/images/lookbook-ninang.jpg" alt="Principal Sponsors — Ninang Chic &amp; Elegant Modern Semi-Formal Lookbook" />
+          <h4>Principal Sponsors · Ninang — Dusty Pink, Mauve Pink, Burgundy, Crimson &amp; Deep Wine</h4>
         </div>
         <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-2.jpg" alt="Dress Code Sample 2" />
-          <h4>Chic &amp; Elegant · Modern Semi-Formal Lookbook II</h4>
+          <img src="assets/images/lookbook-ladies.jpg" alt="Guests — Ladies Chic &amp; Elegant Modern Semi-Formal Lookbook" />
+          <h4>Guests · Ladies — Dusty Rose, Mauve Pink, Burgundy, Crimson, Deep Wine, Eucalypt &amp; Sage Green</h4>
         </div>
         <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-collage.jpg" alt="Guests Chic &amp; Elegant Sample Outfits" />
-          <h4>Guests — Chic &amp; Elegant Cocktail, Midi &amp; Suit Inspiration</h4>
-        </div>
-        <div class="modal-gallery-item">
-          <img src="assets/images/dress-code-men.jpg" alt="Gentlemen Color Theme Sample Outfits" />
-          <h4>Gentlemen — Smart Trousers &amp; Dress Shirts Inspiration</h4>
+          <img src="assets/images/lookbook-gentlemen.jpg" alt="Guests — Gentlemen Chic &amp; Elegant Modern Semi-Formal Lookbook" />
+          <h4>Gentlemen &amp; Ninong — Jet Black, Slate Charcoal, Modern Navy, Sage Green &amp; Warm Neutrals (No White)</h4>
         </div>
       </div>
 
