@@ -97,7 +97,7 @@ function buildReceiptEmail(rsvp) {
           <p style="margin:0 0 3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#8b1e2f;font-weight:700;">Ceremony &bull; 2:00 P.M.</p>
           <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;color:#43111b;">Church of St Teresa</p>
           <p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1.5;color:#532630;">510 Kampong Bahru Road, Singapore 099446</p>
-          <a href="${CEREMONY_MAP_URL}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;color:#521420;text-decoration:underline;">View Location &nearr;</a>
+          <a href="${CEREMONY_MAP_URL}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;color:#521420;text-decoration:underline;">View Location &#8599;</a>
         </td>
       </tr>`
     : '';
@@ -109,7 +109,7 @@ function buildReceiptEmail(rsvp) {
           <p style="margin:0 0 3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#8b1e2f;font-weight:700;">Reception &bull; Following Ceremony</p>
           <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;color:#43111b;">JW Marriott NCO Club, Britannia Level 3</p>
           <p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1.5;color:#532630;">32 Beach Road, Singapore 189764</p>
-          <a href="${RECEPTION_MAP_URL}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;color:#521420;text-decoration:underline;">View Location &nearr;</a>
+          <a href="${RECEPTION_MAP_URL}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;color:#521420;text-decoration:underline;">View Location &#8599;</a>
         </td>
       </tr>`
     : '';
