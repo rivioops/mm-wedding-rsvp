@@ -739,6 +739,23 @@ button {
   color: var(--cream-light);
 }
 
+.filter-chip-warn {
+  border-color: #e6be7a;
+  color: #8c4d08;
+  background: #fff7e6;
+}
+
+.filter-chip-warn:hover {
+  border-color: #c27816;
+  color: #703b04;
+}
+
+.filter-chip-warn.is-active {
+  background: #9c5609;
+  border-color: #9c5609;
+  color: #fffdf9;
+}
+
 .list-caption {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -787,6 +804,10 @@ button {
 .guest-card:hover {
   border-color: rgba(212, 175, 55, 0.7);
   box-shadow: var(--shadow-soft);
+}
+
+.guest-card.is-duplicate {
+  border-left: 3.5px solid #d4942a;
 }
 
 .guest-card-head {
@@ -846,6 +867,26 @@ button {
 .pill-decline {
   background: #faecee;
   color: #932530;
+}
+
+.pill-duplicate {
+  background: #fff4de;
+  color: #8c4d08;
+  border: 1px solid #ecc67f;
+}
+
+.pill-duplicate:hover {
+  background: #fde9c2;
+}
+
+.duplicate-flag-note {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  color: #8c4d08;
+  background: #fff8eb;
+  border: 1px solid #f2dbb0;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
 }
 
 .pill-message {
