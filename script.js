@@ -1050,20 +1050,6 @@
       return (firstTier ? firstTier.offsetWidth : railCarouselWindow.clientWidth) + gap;
     }
 
-    function syncCarouselHeight(index) {
-      if (!railCarouselWindow || !railTiersWrap) return;
-      if (activeRailFilter !== 'all') {
-        railCarouselWindow.style.height = '';
-        return;
-      }
-      const tierEls = railTiersWrap.querySelectorAll('.rail-tier');
-      const activeEl = tierEls[index];
-      if (activeEl && activeEl.offsetHeight > 0) {
-        // Include top/bottom breathing room for the card's soft drop shadow
-        railCarouselWindow.style.height = (activeEl.offsetHeight + 24) + 'px';
-      }
-    }
-
     function syncDeckIndicators(index) {
       currentDeckIndex = Math.max(0, Math.min(RAIL_TIERS.length - 1, index));
       const tier = RAIL_TIERS[currentDeckIndex];
@@ -1077,7 +1063,6 @@
         dot.classList.toggle('active', active);
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      syncCarouselHeight(currentDeckIndex);
     }
 
     function goToDeckSlide(index) {
@@ -1186,15 +1171,10 @@
           railCarouselWindow.scrollLeft = currentDeckIndex * getDeckStepWidth();
         }
         syncDeckIndicators(currentDeckIndex);
-      } else if (railCarouselWindow) {
-        railCarouselWindow.style.height = '';
       }
     }
 
     requestAnimationFrame(refreshAllRails);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(refreshAllRails);
-    }
     window.addEventListener('load', refreshAllRails);
     window.addEventListener('resize', refreshAllRails);
     window.addEventListener('orientationchange', function () {
