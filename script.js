@@ -1727,7 +1727,10 @@
           const emailStrong = document.createElement('strong');
           emailStrong.textContent = guestEmailVal;
           rsvpReceiptNote.appendChild(emailStrong);
-          rsvpReceiptNote.appendChild(document.createTextNode('.'));
+          const receiptSuffix = apiData.emailSent
+            ? '. If you don’t see it in your inbox, please check your Spam or Junk folder.'
+            : '.';
+          rsvpReceiptNote.appendChild(document.createTextNode(receiptSuffix));
           rsvpReceiptNote.classList.remove('is-hidden');
         } else {
           rsvpReceiptNote.textContent = '';
