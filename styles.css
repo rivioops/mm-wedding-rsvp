@@ -1994,14 +1994,13 @@ button {
 /* Horizontal Swipeable Carousel ("All Racks" active — works on both Desktop & Mobile!) */
 .rail-carousel-shell.is-all-racks .rail-carousel-window {
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
   cursor: grab;
   padding: 0.25rem 0 0.75rem;
-  transition: height 0.28s ease;
 }
 
 .rail-carousel-shell.is-all-racks .rail-carousel-window::-webkit-scrollbar {
@@ -2017,7 +2016,7 @@ button {
 .rail-carousel-shell.is-all-racks .rail-tiers-wrap {
   flex-direction: row;
   flex-wrap: nowrap;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.5rem;
 }
 
@@ -3967,7 +3966,7 @@ body.modal-open {
 
   .rail-tier {
     border-radius: 20px;
-    padding: 1.25rem 0 0.85rem;
+    padding: 1.35rem 0 1.15rem;
   }
 
   .rail-tier-top {
@@ -3994,7 +3993,7 @@ body.modal-open {
   }
 
   .rail-track {
-    padding: 0 1rem 0.9rem;
+    padding: 0 1rem 1.35rem;
     gap: 0.85rem;
   }
 
@@ -4048,14 +4047,13 @@ body.modal-open {
   }
 
   .rail-tier-bottom {
-    padding: 0.5rem 1.15rem 0;
-    gap: 0.45rem 0.65rem;
+    padding: 0.55rem 1.15rem 0;
+    gap: 0.6rem;
     flex-wrap: wrap;
   }
 
   .rail-hint-text {
     font-size: 0.7rem;
-    width: 100%;
   }
 
   .rail-hint-line {
@@ -4063,7 +4061,7 @@ body.modal-open {
   }
 
   .rail-progress-track {
-    width: 72px;
+    width: 64px;
   }
 
   .rail-deck-nav {
@@ -4250,6 +4248,7 @@ body.modal-open {
   }
 
   .rail-hint-text {
+    width: 100%;
     justify-content: center;
   }
 }
