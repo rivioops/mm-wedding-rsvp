@@ -1352,6 +1352,14 @@ button {
   margin-bottom: 0.3rem;
 }
 
+.venue-mobile-break {
+  display: none;
+}
+
+.venue-nowrap {
+  white-space: nowrap;
+}
+
 .venue-address {
   font-family: var(--font-serif);
   font-size: clamp(1.1rem, 2.3vw, 1.48rem);
@@ -1986,13 +1994,14 @@ button {
 /* Horizontal Swipeable Carousel ("All Racks" active — works on both Desktop & Mobile!) */
 .rail-carousel-shell.is-all-racks .rail-carousel-window {
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
   cursor: grab;
   padding: 0.25rem 0 0.75rem;
+  transition: height 0.28s ease;
 }
 
 .rail-carousel-shell.is-all-racks .rail-carousel-window::-webkit-scrollbar {
@@ -2008,7 +2017,7 @@ button {
 .rail-carousel-shell.is-all-racks .rail-tiers-wrap {
   flex-direction: row;
   flex-wrap: nowrap;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 1.5rem;
 }
 
@@ -3952,9 +3961,13 @@ body.modal-open {
     padding: 0.48rem 0.88rem;
   }
 
+  .venue-mobile-break {
+    display: inline;
+  }
+
   .rail-tier {
     border-radius: 20px;
-    padding: 1.35rem 0 1.15rem;
+    padding: 1.25rem 0 0.85rem;
   }
 
   .rail-tier-top {
@@ -3981,7 +3994,7 @@ body.modal-open {
   }
 
   .rail-track {
-    padding: 0 1rem 1.35rem;
+    padding: 0 1rem 0.9rem;
     gap: 0.85rem;
   }
 
@@ -4035,13 +4048,14 @@ body.modal-open {
   }
 
   .rail-tier-bottom {
-    padding: 0.55rem 1.15rem 0;
-    gap: 0.6rem;
+    padding: 0.5rem 1.15rem 0;
+    gap: 0.45rem 0.65rem;
     flex-wrap: wrap;
   }
 
   .rail-hint-text {
     font-size: 0.7rem;
+    width: 100%;
   }
 
   .rail-hint-line {
@@ -4049,23 +4063,35 @@ body.modal-open {
   }
 
   .rail-progress-track {
-    width: 64px;
+    width: 72px;
   }
 
   .rail-deck-nav {
-    gap: 0.65rem;
+    gap: 0.65rem 0.75rem;
     width: 100%;
-    justify-content: space-between;
+    max-width: 360px;
+    margin: 0.95rem auto 0;
+    justify-content: center;
+  }
+
+  .rail-carousel-shell.is-all-racks .rail-deck-nav {
+    display: flex;
   }
 
   .rail-deck-btn {
+    flex: 1 1 0;
     font-size: 0.74rem;
     letter-spacing: 0.1em;
-    padding: 0.55rem 0.95rem;
+    padding: 0.58rem 0.85rem;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .rail-deck-center {
+    order: -1;
+    width: 100%;
     min-width: 0;
+    margin-bottom: 0.1rem;
   }
 
   .rail-deck-status {
@@ -4218,19 +4244,12 @@ body.modal-open {
     letter-spacing: 0.1em;
   }
 
-  .rail-deck-nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .rail-deck-center {
-    order: -1;
-    width: 100%;
-    margin-bottom: 0.25rem;
+  .rail-deck-btn {
+    font-size: 0.7rem;
+    padding: 0.54rem 0.7rem;
   }
 
   .rail-hint-text {
-    width: 100%;
     justify-content: center;
   }
 }
