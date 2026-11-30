@@ -19,8 +19,22 @@
   // =========================================================================
   const MUSIC_TARGET_VOLUME = 0.42;
   let userMutedMusic = false;
+  let resumeMusicOnReturn = false;
   let musicFadeRaf = null;
   let musicUnlockBound = false;
+
+  const isMobileOrInAppBrowser = (function () {
+    const ua = navigator.userAgent || '';
+    const isInApp = /FBAN|FBAV|Messenger|Instagram|Line\/|MicroMessenger|Viber|WhatsApp/i.test(ua);
+    const isMobileUa = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(ua);
+    const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const isIpadDesktopMode = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    return isInApp || isMobileUa || isCoarsePointer || isIpadDesktopMode;
+  })();
+
+  function isPageHidden() {
+    return Boolean(document.hidden || document.webkitHidden || document.visibilityState === 'hidden');
+  }
 
   function cancelMusicFade() {
     if (musicFadeRaf !== null) {
@@ -39,6 +53,10 @@
       return;
     }
     function step(now) {
+      if (isPageHidden()) {
+        musicFadeRaf = null;
+        return;
+      }
       const t = Math.min(1, ((now || Date.now()) - startTime) / durationMs);
       bgMusic.volume = Math.max(0, Math.min(1, startVolume + (targetVolume - startVolume) * t));
       if (t < 1 && !bgMusic.paused && !bgMusic.muted) {
@@ -71,8 +89,36 @@
     document.removeEventListener('click', handleFirstGestureMusicUnlock, true);
   }
 
+  function suspendBackgroundMusic(isHardExit) {
+    if (!bgMusic) return;
+    cancelMusicFade();
+    const currentlyPlaying = !bgMusic.paused && !bgMusic.muted;
+    if (isHardExit) {
+      resumeMusicOnReturn = false;
+    } else if (currentlyPlaying && !userMutedMusic) {
+      resumeMusicOnReturn = true;
+    }
+    bgMusic.muted = true;
+    bgMusic.pause();
+    if (isHardExit) {
+      try {
+        bgMusic.currentTime = 0;
+      } catch (_) {
+        // Ignore seek errors if audio metadata is not loaded yet
+      }
+    }
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.playbackState = 'none';
+      } catch (_) {
+        // Ignore unsupported mediaSession state changes
+      }
+    }
+    syncMusicButtonUI();
+  }
+
   function startBackgroundMusic(withFade) {
-    if (!bgMusic || userMutedMusic) return;
+    if (!bgMusic || userMutedMusic || isPageHidden()) return;
     bgMusic.muted = false;
     if (withFade) {
       bgMusic.volume = 0.02;
@@ -83,6 +129,10 @@
     const playPromise = bgMusic.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise.then(function () {
+        if (isPageHidden() || userMutedMusic) {
+          suspendBackgroundMusic(false);
+          return;
+        }
         removeMusicUnlockListeners();
         if (withFade) {
           fadeMusicTo(MUSIC_TARGET_VOLUME, 750);
@@ -100,6 +150,12 @@
       }
       syncMusicButtonUI();
     }
+  }
+
+  function resumeBackgroundMusicIfAllowed() {
+    if (!bgMusic || userMutedMusic || !resumeMusicOnReturn || isPageHidden()) return;
+    resumeMusicOnReturn = false;
+    startBackgroundMusic(true);
   }
 
   function handleFirstGestureMusicUnlock(e) {
@@ -123,9 +179,55 @@
   }
 
   if (bgMusic) {
-    bgMusic.addEventListener('play', syncMusicButtonUI);
+    bgMusic.addEventListener('play', function () {
+      if (isPageHidden() || userMutedMusic) {
+        suspendBackgroundMusic(false);
+        return;
+      }
+      syncMusicButtonUI();
+    });
     bgMusic.addEventListener('pause', syncMusicButtonUI);
     bgMusic.addEventListener('volumechange', syncMusicButtonUI);
+
+    // Stop music immediately when leaving, minimizing, switching apps, or closing in-app browsers
+    function handleVisibilityChange() {
+      if (isPageHidden()) {
+        suspendBackgroundMusic(false);
+      } else {
+        resumeBackgroundMusicIfAllowed();
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('webkitvisibilitychange', handleVisibilityChange);
+    document.addEventListener('freeze', function () {
+      suspendBackgroundMusic(true);
+    });
+    window.addEventListener('pagehide', function (e) {
+      suspendBackgroundMusic(!e || !e.persisted);
+    });
+    window.addEventListener('beforeunload', function () {
+      suspendBackgroundMusic(true);
+    });
+    window.addEventListener('unload', function () {
+      suspendBackgroundMusic(true);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e && e.persisted) {
+        resumeBackgroundMusicIfAllowed();
+      }
+    });
+
+    // Catch mobile / iPad / Messenger & Facebook WebView close/minimize where visibilitychange may lag
+    if (isMobileOrInAppBrowser) {
+      window.addEventListener('blur', function () {
+        suspendBackgroundMusic(false);
+      });
+      window.addEventListener('focus', function () {
+        resumeBackgroundMusicIfAllowed();
+      });
+    }
+
     // Attempt automatic playback right as the site opens
     startBackgroundMusic(false);
   }
@@ -136,6 +238,7 @@
       const isPlaying = !bgMusic.paused && !bgMusic.muted;
       if (isPlaying) {
         userMutedMusic = true;
+        resumeMusicOnReturn = false;
         removeMusicUnlockListeners();
         cancelMusicFade();
         bgMusic.muted = true;
@@ -947,6 +1050,20 @@
       return (firstTier ? firstTier.offsetWidth : railCarouselWindow.clientWidth) + gap;
     }
 
+    function syncCarouselHeight(index) {
+      if (!railCarouselWindow || !railTiersWrap) return;
+      if (activeRailFilter !== 'all') {
+        railCarouselWindow.style.height = '';
+        return;
+      }
+      const tierEls = railTiersWrap.querySelectorAll('.rail-tier');
+      const activeEl = tierEls[index];
+      if (activeEl && activeEl.offsetHeight > 0) {
+        // Include top/bottom breathing room for the card's soft drop shadow
+        railCarouselWindow.style.height = (activeEl.offsetHeight + 24) + 'px';
+      }
+    }
+
     function syncDeckIndicators(index) {
       currentDeckIndex = Math.max(0, Math.min(RAIL_TIERS.length - 1, index));
       const tier = RAIL_TIERS[currentDeckIndex];
@@ -960,6 +1077,7 @@
         dot.classList.toggle('active', active);
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
+      syncCarouselHeight(currentDeckIndex);
     }
 
     function goToDeckSlide(index) {
@@ -1068,10 +1186,15 @@
           railCarouselWindow.scrollLeft = currentDeckIndex * getDeckStepWidth();
         }
         syncDeckIndicators(currentDeckIndex);
+      } else if (railCarouselWindow) {
+        railCarouselWindow.style.height = '';
       }
     }
 
     requestAnimationFrame(refreshAllRails);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshAllRails);
+    }
     window.addEventListener('load', refreshAllRails);
     window.addEventListener('resize', refreshAllRails);
     window.addEventListener('orientationchange', function () {
