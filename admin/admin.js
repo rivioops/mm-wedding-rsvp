@@ -38,6 +38,7 @@
   const searchInput = document.getElementById('searchInput');
 
   const rsvpFilterPills = document.querySelectorAll('#rsvpFilterPills .filter-chip');
+  const duplicatesFilterChip = document.getElementById('duplicatesFilterChip');
   const concernFilterPills = document.querySelectorAll('#concernFilterPills .filter-chip');
   const rsvpListCaption = document.getElementById('rsvpListCaption');
   const rsvpsList = document.getElementById('rsvpsList');
@@ -88,8 +89,50 @@
     rsvpFilter: 'all',
     concernFilter: 'open',
     searchQuery: '',
+    duplicateMap: new Map(),
     pendingDelete: null
   };
+
+  function normalizeGuestName(raw) {
+    return String(raw || '')
+      .toLowerCase()
+      .replace(/\./g, ' ')
+      .replace(/^(?:mr|mrs|ms|miss|dr|engr|atty|arch|prof|rev|fr|sr|bro|sis)\s+/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function computeDuplicateMap(rsvps) {
+    const nameToRsvpIds = new Map();
+    rsvps.forEach(function (r) {
+      const names = Array.isArray(r.guest_names) && r.guest_names.length ? r.guest_names : [r.primary_name];
+      names.forEach(function (name) {
+        const key = normalizeGuestName(name);
+        if (!key) return;
+        if (!nameToRsvpIds.has(key)) {
+          nameToRsvpIds.set(key, new Set());
+        }
+        nameToRsvpIds.get(key).add(r.id);
+      });
+    });
+
+    const dupMap = new Map();
+    rsvps.forEach(function (r) {
+      const names = Array.isArray(r.guest_names) && r.guest_names.length ? r.guest_names : [r.primary_name];
+      const matchedNames = [];
+      names.forEach(function (name) {
+        const key = normalizeGuestName(name);
+        const ids = key ? nameToRsvpIds.get(key) : null;
+        if (ids && ids.size > 1 && matchedNames.indexOf(name) === -1) {
+          matchedNames.push(name);
+        }
+      });
+      if (matchedNames.length) {
+        dupMap.set(r.id, matchedNames);
+      }
+    });
+    return dupMap;
+  }
 
   let toastTimer = null;
 
@@ -214,6 +257,19 @@
       });
     }
 
+    state.duplicateMap = computeDuplicateMap(state.rsvps);
+    const dupCount = state.duplicateMap.size;
+    if (duplicatesFilterChip) {
+      duplicatesFilterChip.classList.toggle('is-hidden', dupCount === 0);
+      duplicatesFilterChip.textContent = dupCount > 0 ? 'Possible Duplicates (' + dupCount + ')' : 'Possible Duplicates';
+    }
+    if (state.rsvpFilter === 'duplicates' && dupCount === 0) {
+      state.rsvpFilter = 'all';
+      rsvpFilterPills.forEach(function (pill) {
+        pill.classList.toggle('is-active', pill.dataset.filter === 'all');
+      });
+    }
+
     renderRsvpList();
     renderConcernList();
   }
@@ -228,6 +284,7 @@
       if (filter === 'Reception Only' && r.attendance !== 'Reception Only') return false;
       if (filter === 'Regretfully Declines' && r.attendance !== 'Regretfully Declines') return false;
       if (filter === 'overseas' && r.origin !== 'Outside Singapore') return false;
+      if (filter === 'duplicates' && !state.duplicateMap.has(r.id)) return false;
 
       if (!q) return true;
       const haystack = [
@@ -279,6 +336,8 @@
       const names = Array.isArray(r.guest_names) ? r.guest_names : [r.primary_name];
       const companions = names.slice(1);
       const openConcernCount = (r.concerns || []).filter(function (c) { return c.status === 'open'; }).length;
+      const duplicateNames = state.duplicateMap.get(r.id) || [];
+      const isDuplicate = duplicateNames.length > 0;
       const messengerHref = parseMessengerHref(r.messenger_name);
 
       let travelText = 'From Singapore';
@@ -309,8 +368,14 @@
           '</div>'
         : '';
 
+      const duplicateNoteHtml = isDuplicate
+        ? '<p class="duplicate-flag-note">Possible duplicate name: <strong>' +
+            escapeHtml(duplicateNames.join(', ')) +
+            '</strong> (also listed in another reply)</p>'
+        : '';
+
       return (
-        '<article class="guest-card">' +
+        '<article class="guest-card' + (isDuplicate ? ' is-duplicate' : '') + '">' +
           '<div class="guest-card-head">' +
             '<div class="guest-name-block">' +
               '<h3 class="guest-primary-name">' + escapeHtml(r.primary_name) + '</h3>' +
@@ -319,6 +384,9 @@
                 : '') +
             '</div>' +
             '<div class="guest-badges">' +
+              (isDuplicate
+                ? '<button type="button" class="status-pill pill-duplicate" data-filter-duplicates="true" title="Same guest name appears in another reply">Possible Duplicate</button>'
+                : '') +
               (openConcernCount > 0
                 ? '<button type="button" class="status-pill pill-message" data-jump-messages="true">' + openConcernCount + (openConcernCount === 1 ? ' Message' : ' Messages') + '</button>'
                 : '') +
@@ -334,6 +402,7 @@
             emailHtml +
           '</div>' +
 
+          duplicateNoteHtml +
           notesHtml +
 
           '<div class="guest-card-foot">' +
@@ -630,6 +699,12 @@
 
   // Delegated Actions on Guest List
   rsvpsList.addEventListener('click', function (e) {
+    const dupPill = e.target.closest('[data-filter-duplicates]');
+    if (dupPill) {
+      setRsvpFilter('duplicates');
+      return;
+    }
+
     const jumpMsg = e.target.closest('[data-jump-messages]');
     if (jumpMsg) {
       switchTab('concerns');
